@@ -3,7 +3,7 @@ updated: 2026-05-06
 valid_until: 2026-06-06
 category: macro
 sources: [redirect]
-confidence: high
+confidence: redirect
 last_synced_from_db: 2026-05-06
 note: "permanently redirected to macro/korea_economy.md (SSOT). 본 파일은 레거시 호환용 포인터입니다."
 ---
