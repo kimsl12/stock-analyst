@@ -1,6 +1,6 @@
 ---
-updated: 2026-11-22
-valid_until: 2026-12-22
+updated: 2026-11-29
+valid_until: 2026-12-29
 sector: science_tech
 sources:
   [
@@ -397,6 +397,7 @@ db_records: 1242
 | **Amylyx avexitide Phase 3 충족 + 바이오 M&A 급증** [8/23 신규] | **Amylyx LUCIDITY(avexitide, 비만수술후 저혈당) 8/18 1차종점 충족 = Level2/3 저혈당 복합률 -55%**. 2026 바이오 M&A 급증 지속 = **Vertex-Crinetics $10B(7/6)·Actio Biosciences 선급 $820M·Scribe Therapeutics $129M IPO**(7월, 2026년 14번째 VC바이오 상장) | 2026.08 | BioSpace / STAT News / MedCity News / BioPharma Dive |
 | **Lilly-AtaiBeckley 사이키델릭 ~$3.8B + 9월 FDA PDUFA 밀집** [9/13 신규] | **Eli Lilly, AtaiBeckley $6.75/주 현금 인수(~$2.8B)+마일스톤 CVR 최대 $2.50/주(~$1.0B)=총 최대 ~$3.8B, 9월말 클로징 목표**(2026.07.16 발표). 리드 BPL-003(DMT계, 치료저항성 우울증 Phase 3)=사상 최대 사이키델릭 딜·Lilly 신경정신 진출. 9월 FDA 결정 = **UX111(MPS IIIA AAV9 유전자치료) PDUFA 9/19**·zilganersen(알렉산더병 안티센스)·levacetylleucine(A-T 우선심사) | 2026.09 | CNBC / BioPharma Dive / STAT News / BiopharmaWatch |
 
+> **2026.11.29 갱신**: ★ **FDA 승인 delta(직전 run 미인덱스 해소)** = **Nuvalent 넬라달킵(neladalkib·상품명 Nelkarmi) 11/17 FDA 가속승인** — 전처치 ALK 양성 국소진행/전이성 비소세포폐암(최소 1종 ALK TKI 경험), 반응률 근거 가속승인(OS/PFS/두개내반응 미입증·확증임상 요구)·Pfizer Lorbrena 경쟁·GSK 판권딜 '2번째 폐암약'. (직전 11/22 run이 ivonescimab CRL·Beren adrabetadex(Lembaz) I-NPC 승인만 인덱스하고 neladalkib 11/17 승인은 누락 → 보완.) **신규 window 전방 캘린더**: 11/30(月) 더블헤더 = **Vertex 포베타시셉트(povetacicept) IgA신증 가속승인 심사 + Roche 지레데스트란트(giredestrant)** 결정일 도래(11/29 현재 미결)·12월 Vanda imsidolimab 12/12·relutrigine 12/27. 11/22 더블(Capricor deramiocel DMD심근병증·Savara molgramostim PAP) outcome 11/29 현재 공식 미확인(deramiocel Roth 승인확률 25% 비관). (양자/SMR·핵융합/첨단소재 = 11/22~29 신규 discrete 돌파 미확인 — early-Nov 마일스톤만, frontier 소관.)
 > **2026.09.13 갱신**: 신규 대형 딜 = **Lilly-AtaiBeckley 사이키델릭 인수 ~$3.8B**(9월말 클로징 목표, 2026.07.16 발표, BPL-003 DMT계 치료저항성 우울증 Phase 3)=사상 최대 사이키델릭 M&A·Lilly 신경정신 진출. **9월 FDA PDUFA 밀집** = UX111(rebisufligene etisparvovec, MPS IIIA AAV9 유전자치료) 9/19(2025.07 CRL 후 재제출)·zilganersen(알렉산더병 안티센스)·levacetylleucine(모세혈관확장성 실조증 A-T 우선심사). (GLP-1·Intellia lonvo-z는 9/6 이후 신규 촉매 없음, 재확인.)
 > **2026.08.23 갱신**: ★ **8월 FDA 승인 확정** — 8/9 '결과 미확정'이던 **Moderna mFLUSIVA(mRNA-1010) 독감 mRNA백신 8/5 승인**(50~64 정식+65+ 가속)·**Replimune TUDRIQEV(RP1)+nivolumab 진행성 흑색종 승인**(7/30 자문위 10:3→승인, 60일 내 출시) 모두 해소. 8월말 PDUFA 잔여 밀집(Ultragenyx DTX401 8/23·피하 lecanemab 8/24·Gilead 단일정 8/27·ITM 177Lu 8/28). 임상 = **Amylyx avexitide Phase 3 -55% 저혈당** 충족. **바이오 M&A 급증 지속**(Vertex-Crinetics $10B·Actio $820M·Scribe $129M IPO). GLP-1 신규 대형딜 부재(Viking VK2735 인수후보 유지).
 > **2026.08.09 갱신**: 신규 확정 딜/임상 촉매 제한적 — **FDA 8월 결정 밀집**(Moderna mRNA-1010 독감백신 PDUFA 8/5·Replimune RP1 흑색종 8/2, 결과 미확정)이 근접 이벤트. GLP-1 신규 대형딜 부재(Viking VK2735 인수후보 유지). AstraZeneca-Algen·Scribe IPO(8/2 반영) 이후 신규 유전자편집 딜 없음.
