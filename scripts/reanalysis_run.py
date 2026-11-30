@@ -33,6 +33,11 @@ KB_FRESH_DAYS = 45  # 산업 KB 는 이 기간 안에 갱신된 것만 사용
 GRADES = ("강력매수", "매수", "중립", "매도", "강력매도")
 
 
+def grade_for(score):
+    """점수 → 등급 구간표 (reference/reanalysis_blind_spec.md 와 같은 기준)."""
+    return "강력매수" if score >= 80 else "매수" if score >= 65 else "중립" if score >= 50 else "매도" if score >= 35 else "강력매도"
+
+
 # ───────────────────────────── 공통 ─────────────────────────────
 
 def load_plan(run):
@@ -884,6 +889,8 @@ def check_outputs(it, data, html_path, parsed, date):
             warns.append(f"분석일 {ps.get('analysis_date')} ≠ 회차 날짜 {date} — 맨 위에 `분석일: {date}` 줄 필요 (timeline 날짜가 어긋남)")
     if data.get("grade") not in GRADES:
         warns.append(f"_report_data grade '{data.get('grade')}' 이 5단계 밖")
+    elif isinstance(data.get("score"), int) and data["grade"] != grade_for(data["score"]):
+        warns.append(f"등급 '{data['grade']}' 이 구간표와 다름 — {data['score']}점은 '{grade_for(data['score'])}' (두 파일의 등급을 고칠 것)")
     for sec in data.get("custom_sections", []) or []:
         if isinstance(sec, dict) and re.search(r"^\s*\|.*\|\s*$", str(sec.get("content") or ""), re.M):
             warns.append(f"custom_sections '{sec.get('title')}' 에 마크다운 표 → 화면에 | 문자 그대로 노출")
