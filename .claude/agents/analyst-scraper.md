@@ -69,9 +69,11 @@ tools: Read, Write, Bash, Grep, Glob, WebSearch, WebFetch
    - price_result 가 있으면 가격 사실은 그 notes 를 그대로 쓴다 (가격 재조회·WebSearch 로 주가 찾기 금지, hit 미기재)
    - price_result 가 null 이면(매크로·섹터) hit 도 판정: true / false / "partial" / null
    - 근거: 항목 내용 + 저장소 현재 자료(market_snapshot.json·fred_snapshot.json·research/{섹터}/_meta.md·regime.json)
-   - WebSearch 는 묶음 파일의 web_search_budget 횟수까지 (0 이면 쓰지 않는다. 기사 발행 연도 확인)
+   - WebSearch 는 묶음 파일의 web_search_budget 횟수까지 (항목당 1회꼴, 기사 발행 연도 확인).
+     주가 방향만 보고 판정하지 않는다 — 리포트의 핵심 논거가 실제로 맞았는지 확인한다
    - thesis_validity: logic_chain_correct | logic_chain_partial | logic_chain_incorrect
-     확인할 근거가 없으면 partial 로 두지 말고 null + notes "근거 부족: …" (점수에 넣지 않고 30일 뒤 다시 뽑힌다)
+     확인할 근거를 못 찾았으면 partial 로 두지 말고 null + notes "근거 부족: …" (점수에 넣지 않고 30일 뒤 다시 뽑힌다)
+     리포트에 확인할 논거 자체가 없으면 null + notes "논거 없음: …" (다시 뽑지 않는다)
    - notes: 한국어 2~4문장, 수치·날짜로 구체적으로
 3. Write: 묶음 파일의 result_file 경로에 {"<id>": {"thesis_validity","notes","hit"(null 항목만)}} JSON 하나
 4. 보고: "correct N / partial N / incorrect N" 한 줄

@@ -33,7 +33,9 @@ from analyst_lib import ITEMS_DIR, render_summary_html, write_meta  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 EVAL_DIR = ROOT / "analysis/_analyst_eval"  # 묶음·결과 파일 (로컬 전용)
-DEFERRED = EVAL_DIR / "deferred.json"  # 근거 부족으로 판정을 미룬 항목 {id: 날짜} — 30일 뒤 다시 뽑는다
+DEFERRED = EVAL_DIR / "deferred.json"  # 판정을 미룬 항목 {id: 날짜 | "na"} — 날짜는 30일 뒤 다시 뽑고, "na" 는 다시 뽑지 않는다
+# 리포트에 확인할 논거 자체가 없는 경우(의견·목표가 변경만 인용한 기사 등) — 논리 판정 대상이 아니다
+NO_THESIS = re.compile(r"^논거 없음|원문에[^.]{0,40}(논거|근거)[^.]{0,20}(없|명시되지|제시되지|밝히지)")
 THESIS = ("logic_chain_correct", "logic_chain_partial", "logic_chain_incorrect")
 BULL = {"buy", "strong buy", "outperform", "overweight", "add", "accumulate", "positive", "매수", "강력매수", "비중확대"}
 BEAR = {"sell", "strong sell", "underperform", "underweight", "reduce", "negative", "매도", "비중축소"}
@@ -254,7 +256,7 @@ def cmd_batch(args):
     n = int(args[args.index("--n") + 1]) if "--n" in args else 8
     size = int(args[args.index("--size") + 1]) if "--size" in args else 25
     today = dt.date.today()
-    deferred = {k for k, v in load_deferred().items() if (today - dt.date.fromisoformat(v)).days < 30}
+    deferred = {k for k, v in load_deferred().items() if v == "na" or (today - dt.date.fromisoformat(v)).days < 30}
     universe = {json.loads(p.read_text(encoding="utf-8")).get("ticker") for p in (ROOT / "analysis/_history").glob("*_timeline.json")}
     pool = []
     for item_dir, meta in load_items():
@@ -273,7 +275,8 @@ def cmd_batch(args):
             "price_result": ({"hit": oc.get("hit"), "notes": oc.get("notes")} if oc else None)}))
     pool.sort(key=lambda x: x[0])
     picked = [it for _, it in pool[: n * size]]
-    # 가격 판정이 있는 항목과 없는 항목을 따로 묶는다 — 없는 쪽은 사실 확인에 웹검색이 필요하다
+    # 가격 판정이 있는 항목과 없는 항목을 따로 묶는다 (없는 쪽은 hit 도 에이전트가 판정).
+    # 웹검색은 양쪽 모두 항목당 1회꼴로 허용 — 검색 없이 판정하면 논리 판정이 주가 결과를 따라간다 [2026-12-01 사용자 결정]
     groups = [[it for it in picked if it["price_result"]], [it for it in picked if not it["price_result"]]]
     EVAL_DIR.mkdir(parents=True, exist_ok=True)
     stamp = today.strftime("%Y%m%d")
@@ -285,7 +288,7 @@ def cmd_batch(args):
             k += 1
             p = EVAL_DIR / f"batch_{stamp}_{k}.json"
             p.write_text(json.dumps({"result_file": f"analysis/_analyst_eval/result_{stamp}_{k}.json",
-                                     "web_search_budget": 0 if gi == 0 else 25,
+                                     "web_search_budget": 25,
                                      "items": group[i:i + size]}, ensure_ascii=False, indent=1), encoding="utf-8")
             files.append(p)
     print(f"논리 판정 대기 {len(pool)}건 중 {len(picked)}건을 {len(files)}개 묶음으로 만듦")
@@ -310,8 +313,8 @@ def cmd_apply(args):
                 bad.append(f"{item_id}: 항목 없음")
                 continue
             tv, notes = r.get("thesis_validity"), str(r.get("notes") or "").strip()
-            if tv is None or "근거 부족" in notes:  # 판정을 미룬 항목 — 점수에 넣지 않고 30일 뒤 다시 뽑는다
-                held[item_id] = today.isoformat()
+            if tv is None or "근거 부족" in notes or NO_THESIS.search(notes):  # 점수에 넣지 않는다
+                held[item_id] = "na" if NO_THESIS.search(notes) else today.isoformat()
                 continue
             if tv not in THESIS or not notes:
                 bad.append(f"{item_id}: thesis_validity '{tv}' 또는 notes 누락")
@@ -334,7 +337,9 @@ def cmd_apply(args):
     EVAL_DIR.mkdir(parents=True, exist_ok=True)
     DEFERRED.write_text(json.dumps(held, ensure_ascii=False, indent=1), encoding="utf-8")
     rebuild_index()
-    print(f"논리 판정 반영 {done}건 · 근거 부족으로 보류 {len(held) - held_before}건" + (f" · 반영 못 한 것 {len(bad)}건" if bad else ""))
+    na = sum(1 for v in held.values() if v == "na")
+    print(f"논리 판정 반영 {done}건 · 보류 누계 {len(held)}건(이번 {len(held) - held_before}건, 그중 논거 없음 누계 {na}건)"
+          + (f" · 반영 못 한 것 {len(bad)}건" if bad else ""))
     for b in bad[:20]:
         print(f"  - {b}")
 
