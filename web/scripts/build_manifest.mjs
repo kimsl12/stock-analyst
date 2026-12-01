@@ -434,7 +434,11 @@ async function main() {
         const summaryRel = `reports/analyst/items/${sub.name}/summary.html`;
         const metaRel = `reports/analyst/items/${sub.name}/meta.json`;
         const candidatePath = gitTimes.has(summaryRel) ? summaryRel : metaRel;
-        const sortKey = deriveSortKey(candidatePath, gitTimes) ||
+        // 정렬은 수집 시각(meta.collected_at) 우선 — summary.html 은 사후평가 때마다 다시 렌더되므로
+        // commit time 으로 정렬하면 평가한 옛 리포트가 최근 목록 맨 위로 올라온다 [2026-12-01]
+        const collectedEpoch = meta.collected_at ? Math.floor(Date.parse(meta.collected_at) / 1000) : NaN;
+        const sortKey = (Number.isFinite(collectedEpoch) && collectedEpoch) ||
+          deriveSortKey(candidatePath, gitTimes) ||
           // fallback to meta.date YYYY-MM-DD + 12:00 UTC
           (meta.date ? Math.floor(new Date(`${meta.date}T12:00:00Z`).getTime() / 1000) : 0);
         if (gitTimes.has(summaryRel) || gitTimes.has(metaRel)) gitHits++; else gitMisses++;
