@@ -12,6 +12,7 @@
 #   12. 브리핑 발행 점검 (앱 스케줄 생존 카나리아)
 #   13. 점수 이력 원장 append
 #   14. 목표 비중 동기화 지연(10일)
+#   15. 시장 스냅샷 신선도(26시간)
 #
 # 알림: scripts/notify.sh (macOS 알림센터)
 # 로그: scripts/launchd/watchdog.log
@@ -200,6 +201,11 @@ if [ -f "$BRIEF_FILE" ]; then
     log "WARN: ${BRIEF_LABEL}에 '지표 미발표·블랙아웃' 서술 잔존"
     notify_warn "${BRIEF_LABEL}에 '지표 미발표·블랙아웃' 서술 잔존 — FRED 는 발표 지속 (scripts/check_data_blackout.py 로 확인)"
   fi
+  # 채점 가능한 판단 기록(calls 블록) 유무 — 없으면 추천 로그가 다시 멈춘다 (2026-09-24~12-01 65일 정지 재발 차단)
+  if ! grep -qE "calls:(begin|none)" "analysis/briefing/lead_$(basename "$BRIEF_FILE" .html).md" 2>/dev/null; then
+    log "WARN: ${BRIEF_LABEL}에 판단 기록(calls 블록) 없음"
+    notify_warn "${BRIEF_LABEL}에 판단 기록 없음 — 추천 로그 미기록 (scripts/log_calls.py)"
+  fi
 else
   log "WARN: ${BRIEF_LABEL} 미발행 ($BRIEF_FILE 없음)"
   notify_warn "${BRIEF_LABEL} 미발행 — Claude 앱 스케줄 중단 의심 (앱 실행·로그인 상태 확인)" high
@@ -237,6 +243,25 @@ else
   else
     log "OK: 목표 비중 동기화 정상 (기준 $TGT_DATE, ${TGT_DAYS}일 전)"
   fi
+fi
+
+# 15. 시장 스냅샷 신선도 — 브리핑이 시장 자료를 저장하지 않고 발행만 하는 상태 감지
+#     (2026-11-22~12-01 열흘간 daily_snapshot.md 미갱신·엔진 환율 고정 무감지 재발 차단)
+SNAP_AGE=$(python3 - <<'PY' 2>/dev/null || echo ""
+import json
+from datetime import datetime
+g = json.load(open("knowledge-base/market/market_snapshot.json"))["generated_at"]
+print(int((datetime.now() - datetime.fromisoformat(g)).total_seconds() // 3600))
+PY
+)
+if [ -z "$SNAP_AGE" ]; then
+  log "WARN: market_snapshot.json 읽기 실패"
+  notify_warn "시장 스냅샷 파일 없음 — python3 scripts/market_snapshot.py 실행 필요"
+elif [ "$SNAP_AGE" -gt 26 ]; then
+  log "WARN: 시장 스냅샷 ${SNAP_AGE}시간 경과"
+  notify_warn "시장 스냅샷 ${SNAP_AGE}시간째 미갱신 — 브리핑이 scripts/market_snapshot.py 를 건너뜀"
+else
+  log "OK: 시장 스냅샷 ${SNAP_AGE}시간 전 갱신"
 fi
 
 log "=== watchdog 완료 ==="

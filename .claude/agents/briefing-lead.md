@@ -414,9 +414,9 @@ touch analysis/briefing/correlation_{YYYYMMDD}.md
 
 ### 시장 데이터 선행 수집
 
-`/모닝브리핑`, `/주간리포트` 실행 시 market-data-collector 호출 전에
-`python scripts/fetch_price.py --market --save`를 먼저 실행하여
-daily_snapshot.md를 최신화한다 (FAILED 방지).
+모든 브리핑 명령은 첫 단계로 `python3 scripts/market_snapshot.py` 를 실행해
+`market_snapshot.json` · `daily_snapshot.md` 를 갱신한다 (각 커맨드 명세의 "시장 자료 수집" 절). [2026-12-01]
+시세 수치는 이 결과를 쓰고, market-data-collector 는 스크립트가 다루지 않는 항목(뉴스·캘린더·거물 포지션)만 수집한다.
 
 ### FRED 매크로 스냅샷 선행 갱신 [v3.5 신규, 2026-05-07]
 

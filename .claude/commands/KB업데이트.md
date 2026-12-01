@@ -36,7 +36,7 @@ $ARGUMENTS 를 대상으로 **KB 업데이트** 를 실행해줘.
 
 | 토픽 키 | knowledge-base 대상 | knowledge-db 축적 파일 |
 |---|---|---|
-| `semiconductor` | `semiconductor.md` (루트) | `semiconductor_{YYYY}.jsonl` |
+| `semiconductor` | `industry/semiconductor.md` | `semiconductor_{YYYY}.jsonl` |
 | `ai` | `industry/ai.md` | `ai_{YYYY}.jsonl` |
 | `auto` | `industry/auto.md` | `auto_{YYYY}.jsonl` |
 | `energy` | `industry/energy.md` | `energy_{YYYY}.jsonl` |
