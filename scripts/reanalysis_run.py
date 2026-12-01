@@ -26,6 +26,7 @@ RUNS = OUT_ROOT / "analysis/_reanalysis_runs"
 SPEC_TEMPLATE = ROOT / "reference/reanalysis_blind_spec.md"
 KB_RESEARCH = ROOT / "knowledge-base/research"
 KB_INDUSTRY = ROOT / "knowledge-base/industry"
+ANALYST_ITEMS = ROOT / "reports/analyst/items"
 
 EXCLUDE = {"ANTHROPIC"}  # 비상장 — 자동 재분석 대상 아님
 SYMBOL_OVERRIDE = {"BRKB": "BRK-B"}
@@ -575,6 +576,26 @@ def _clean(text, limit):
     return out
 
 
+def analyst_lines(ticker, today_d, days=60, limit=8):
+    """이 종목을 다룬 최근 애널리스트 리포트(수집 아카이브). 외부 의견만 — 이 시스템의 평가(ai_assessment·outcome)는 넣지 않는다."""
+    rows = []
+    for p in ANALYST_ITEMS.glob("*/meta.json"):
+        try:
+            m = json.loads(p.read_text(encoding="utf-8"))
+            d = datetime.date.fromisoformat(str(m.get("date"))[:10])
+        except Exception:
+            continue
+        if str(m.get("target") or "").upper() != ticker.upper() or not (0 <= (today_d - d).days <= days):
+            continue
+        tp, prior = m.get("target_price"), m.get("prior_target_price")
+        price = f" · 제시가 {prior}→{tp}" if tp and prior and str(prior) != str(tp) else f" · 제시가 {tp}" if tp else ""
+        bullets = m.get("summary_bullets") or []
+        gist = _cut(str(bullets[0]) if isinstance(bullets, list) and bullets else str(m.get("title") or ""), 220)
+        rows.append((d.isoformat(), f"- ({d.isoformat()}) {m.get('source_full') or m.get('source') or '?'} · 의견 {m.get('rating') or 'N/A'}{price} — {gist}"))
+    rows.sort(reverse=True)
+    return [r for _, r in rows[:limit]]
+
+
 def build_kb_context(item, data, today):
     """analysis/{folder}/kb_context.md 작성. 반환: 사용한 출처 요약."""
     ticker, name_ko = item["ticker"], item.get("name_ko") or ""
@@ -632,6 +653,11 @@ def build_kb_context(item, data, today):
                 used.append(f"industry/{industry_kb}.md")
             else:
                 parts.append(f"## 산업 KB — {industry_kb}.md 제외\n\n마지막 갱신 {upd or '불명'} ({age}일 전) — {KB_FRESH_DAYS}일 초과로 최신 자료가 아니어서 넣지 않음.")
+
+    reports = analyst_lines(ticker, today_d)
+    if reports:
+        parts.insert(0, "## 최근 60일 애널리스트 리포트 (수집 아카이브, 최신순)\n\n" + "\n".join(reports))
+        used.append(f"애널리스트 리포트 {len(reports)}건")
 
     head = (f"# KB 컨텍스트 — {ticker} {name_ko} ({today})\n\n"
             "> 재분석용 발췌. 이 시스템이 모은 1차 자료 요약이며 이 종목의 과거 분석 결론은 포함하지 않는다.\n"

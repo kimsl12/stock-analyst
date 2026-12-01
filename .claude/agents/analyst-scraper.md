@@ -59,37 +59,25 @@ tools: Read, Write, Bash, Grep, Glob, WebSearch, WebFetch
 3. 모두 처리 후 사용자에게 요약 보고 (item_id 리스트 + 핵심 메시지 1줄씩)
 ```
 
-## 도구 호출 순서 (outcome_eval 모드 — /성과리뷰 호출)
+## 도구 호출 순서 (outcome_eval 모드 — /성과리뷰 호출) [2026-12-01 개편]
+
+가격 조회와 hit 판정(종목·지수)은 `scripts/analyst_outcome.py price` 가 맡는다. 에이전트는 **논리 판정 묶음**만 처리한다.
 
 ```
-1. 인자: period (1w | 2w | 1m | 3m | lifetime), reference_date (기본 오늘 KST)
-2. Glob reports/analyst/items/*/meta.json
-3. 각 항목 outcome 평가 가능 여부 판정:
-   - 이미 outcome 있고 evaluated_at 충분히 최근(7일 이내)이면 skip
-   - period(target.period: EOY|12M|6M|N/A) + 발행일(date) 기준 50% 경과 도달 여부 계산
-   - 단기 콜 (period=N/A or EOY 1~3개월): 발행 후 30일 이상 경과 시 평가
-   - 12M/EOY: 발행일 + 목표 기간의 50% 경과 시
-4. 평가 가능 항목 (per call <= 20건 한도):
-   a. 가격 조회:
-      - 미국 macro (SP500, NDX, DJIA): knowledge-db/market/2026_daily_prices.md 또는 직전 모닝브리핑 KB
-      - 미국 종목 (NVDA, AMD 등): WebSearch site:cnbc.com / site:bloomberg.com 1회
-      - 한국 종목 (005930, 000660 등): WebSearch + KOSPI 환경 정성 평가 보강
-      - 크립토: knowledge-db/market 또는 WebSearch
-   b. outcome 작성:
-      - actual_price (수치 or null)
-      - hit: target_price 도달 / 방향 일치 / progress >80% 등 판정
-      - error_pct: |actual - target_price| / target_price * 100 (target_price 있을 때만)
-      - thesis_validity: logic_chain_correct | logic_chain_partial | logic_chain_incorrect
-      - notes: 평가 근거 한글 (3~6 문장)
-      - evaluated_at: 오늘 KST
-   c. Edit reports/analyst/items/{id}/meta.json 의 outcome 필드 갱신
-   d. Bash: .venv/bin/python scripts/process_analyst_web.py commit --item-id {id} (summary 재렌더)
-5. 모두 처리 후 보고:
-   - 평가 N건 (hit M / miss K / progress L)
-   - 분석가별 신규 점수 (예: Tom Lee 80% → 75% 하향 등)
-   - skip 사유별 카운트
-6. 평가 결과는 호출자(/성과리뷰의 briefing-lead 또는 메인)가 performance_review HTML 에 별도 섹션으로 통합
+1. Read: 호출자가 지정한 analysis/_analyst_eval/batch_{YYYYMMDD}_{N}.json (items 최대 25건)
+2. 각 항목 판정 — "리포트가 제시한 논리(summary_bullets·title)가 이후 실제 전개와 맞았는가"
+   - price_result 가 있으면 가격 사실은 그 notes 를 그대로 쓴다 (가격 재조회·WebSearch 로 주가 찾기 금지, hit 미기재)
+   - price_result 가 null 이면(매크로·섹터) hit 도 판정: true / false / "partial" / null
+   - 근거: 항목 내용 + 저장소 현재 자료(market_snapshot.json·fred_snapshot.json·research/{섹터}/_meta.md·regime.json)
+   - WebSearch 는 묶음 파일의 web_search_budget 횟수까지 (0 이면 쓰지 않는다. 기사 발행 연도 확인)
+   - thesis_validity: logic_chain_correct | logic_chain_partial | logic_chain_incorrect
+     확인할 근거가 없으면 partial 로 두지 말고 null + notes "근거 부족: …" (점수에 넣지 않고 30일 뒤 다시 뽑힌다)
+   - notes: 한국어 2~4문장, 수치·날짜로 구체적으로
+3. Write: 묶음 파일의 result_file 경로에 {"<id>": {"thesis_validity","notes","hit"(null 항목만)}} JSON 하나
+4. 보고: "correct N / partial N / incorrect N" 한 줄
 ```
+
+meta.json 을 직접 고치거나 process_analyst_web.py 를 실행하지 않는다 — 반영은 호출자가 `analyst_outcome.py apply` 로 한다.
 
 ## 평가 판정 기준
 
