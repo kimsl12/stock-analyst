@@ -304,3 +304,6 @@ read_owners: [briefing-lead, briefing-report-generator, global-macro-analyst]
 | 2026-12-01 | evening | ETF | SMH (VanEck Semiconductor ETF) | Bull | 단기 | 중간 | 아시아 반도체 진앙 3세션째 녹색 + HY 3.68% 축소 = 되돌림 정착 초입(debate-card 결론) | reports/briefing/evening_20261201.html | 진행중 |
 | 2026-12-01 | evening | ETF | TLT (iShares 20+ Year Treasury Bond) | Bear | 중기 | 중간 | 12/9 FOMC 인상 base·10Y 4.92% 하락 없는 랠리·Core PCE 3.26% = 매파 장기화(HV1·HV2) | reports/briefing/evening_20261201.html | 진행중 |
 | 2026-12-01 | evening | 토큰 | BTC (Bitcoin USD) | Bear | 단기 | 낮음 | $60K 복귀는 1일·크립토 F&G 12 극공포·HV6 하방 민감 비대칭 = 되밀림 위험(contrarian-card) | reports/briefing/evening_20261201.html | 진행중 |
+| 2026-12-02 | morning | ETF | SMH (VanEck Semiconductor ETF) | Bull | 단기 | 중간 | 10Y +13bp 5% 재돌파에도 SOX +4.71% 3세션째 = 반등 내구성 실증(debate-card 결론) | reports/briefing/morning_20261202.html | 진행중 |
+| 2026-12-02 | morning | ETF | TLT (iShares 20+ Year Treasury Bond) | Bear | 중기 | 중간 | 10Y 5.05%·30Y 5.42%·WTI +4.59% 동반 상승·12/9 FOMC 인상 base = 매파 재강화(HV1) | reports/briefing/morning_20261202.html | 진행중 |
+| 2026-12-02 | morning | ETF | IGV (iShares Expanded Tech-Software) | Bull | 중기 | 낮음 | 반도체 편중 랠리 속 소프트웨어 소외·TEAM 공동창업자 $2.0M 매수 = 상대 반등 여지(contrarian-card) | reports/briefing/morning_20261202.html | 진행중 |
