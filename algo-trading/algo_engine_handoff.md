@@ -572,6 +572,7 @@ stock_scores.json 의 각 종목에 `sector`(엔진 11종 분류) + `sector_raw`
 - `risk_reference` `{risk_regime, trend, vol_regime, as_of, source}` — 브리핑용 리스크온/오프 레짐(`knowledge-base/market/regime.json`)을 나란히 노출. 엔진용 4레짐(`regime`)과 별개 체계이며 Gate 판정에 쓰이지 않는다.
 - `indicators.fear_greed_cnn` / `fear_greed_crypto` — 필드명 오독으로 상시 null 이던 것 복구 (스키마 동일).
 - earnings_calendar.json (스키마 동일) — `ticker` 는 stock_scores 유니버스 티커만, `date` 는 빌드일(KST) 이후만 출력. 한 줄에 유니버스 티커가 여럿이면 티커별 1건. 해당 일정이 없으면 `event_count: 0`.
+- earnings_calendar.json 소스 추가 [2026-12-02] (스키마 동일) — 재분석이 종목별로 수집한 다음 실적일(`data.json` 의 `recent.calendar.next_earnings_date`, yfinance·거래소 현지 날짜)을 함께 출력. 이전에는 economic_calendar.md 만 읽어 사실상 상시 0건이었다. `raw` 는 `"{티커} {종목명} 실적 발표 예정 (재분석 수집 {수집일})"` 형식. 수집일은 재분석 주기(7~10일)만큼 묵을 수 있다. 이벤트가 없는 티커는 "실적 임박 아님"이 아니라 "수집분 없음"일 수 있다(12/2 이전 수집 종목·ETF). `events` 는 날짜순 정렬.
 
 ---
 

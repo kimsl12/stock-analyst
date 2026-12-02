@@ -84,7 +84,7 @@ node /Volumes/외장SSD/클로드\ AI\ 폴더/작업폴더/종목분석\ 에이�
 | --------------------------- | --------------------------- | ------------------------------------------ |
 | data/macro_regime.json      | FRED + daily_snapshot + F&G | 알고 엔진 Gate 2 (매크로 필터)             |
 | data/stock_scores.json      | analysis/\*/scorecard.md    | 알고 엔진 Gate 1 (종목 필터) + 포지션 크기 |
-| data/earnings_calendar.json | economic_calendar.md        | 실적 발표 전 포지션 보호                   |
+| data/earnings_calendar.json | economic_calendar.md + 재분석 수집분 | 실적 발표 전 포지션 보호                   |
 
 **의존 데이터 (종목분석 시스템에서 읽는 파일):**
 
@@ -215,6 +215,7 @@ node /Volumes/외장SSD/클로드\ AI\ 폴더/작업폴더/종목분석\ 에이�
 **경로:** `/Volumes/외장SSD/클로드 AI 폴더/작업폴더/종목분석 에이전트/algo-trading/data/earnings_calendar.json`
 **갱신:** build_signals.mjs 실행 시
 **역할:** 보유 종목의 실적 발표일 → 바이너리 이벤트 보호
+**소스:** ① `knowledge-base/market/economic_calendar.md` 의 실적 줄 ② 재분석 수집분 — 각 종목 최신 버전 폴더 `data.json` 의 `recent.calendar.next_earnings_date` (yfinance, 거래소 현지 날짜) [2026-12-02 추가]. ②는 `raw` 에 수집일을 적는다 — 재분석 주기(7~10일)만큼 묵을 수 있고, 12/2 이전에 수집된 종목은 다음 재분석 때부터 들어온다. ETF 는 실적일이 없다.
 
 **스키마:**
 

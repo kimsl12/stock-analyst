@@ -375,6 +375,29 @@ function buildEarningsCalendar(scores) {
     }
   }
 
+  // 재분석 수집분 — scripts/reanalysis_run.py collect 가 analysis/{dir}/data.json 의
+  // recent.calendar.next_earnings_date 에 남긴 다음 실적일 (yfinance, 거래소 현지 날짜) [2026-12-02]
+  // economic_calendar.md 는 개별 종목 실적일을 거의 담지 않아 상시 0건이었다.
+  // 수집일은 재분석 주기(7~10일)만큼 묵을 수 있어 raw 에 적는다. 12/2 이전 수집분에는 recent 가 없다.
+  const fromCalendarMd = events.length;
+  const seen = new Set(events.map(e => `${e.ticker}|${e.date}`));
+  let withRecent = 0;
+  for (const s of scores?.stocks ?? []) {
+    if (!s.dir) continue;
+    let recent;
+    try { recent = JSON.parse(readFileSync(join(ROOT, 'analysis', s.dir, 'data.json'), 'utf8')).recent; } catch { continue; }
+    if (!recent) continue;
+    withRecent++;
+    const date = recent.calendar?.next_earnings_date;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '') || date < today || seen.has(`${s.ticker}|${date}`)) continue;
+    events.push({
+      raw: `${s.ticker} ${s.name} 실적 발표 예정 (재분석 수집 ${recent.as_of ?? s.analysis_date})`,
+      date,
+      ticker: s.ticker,
+    });
+  }
+  events.sort((a, b) => a.date.localeCompare(b.date) || a.ticker.localeCompare(b.ticker));
+
   const result = {
     generated_at: timestamp,
     event_count: events.length,
@@ -383,7 +406,7 @@ function buildEarningsCalendar(scores) {
 
   const outPath = join(OUT, 'earnings_calendar.json');
   writeFileSync(outPath, JSON.stringify(result, null, 2));
-  console.log(`OK: earnings_calendar.json (${events.length} events)`);
+  console.log(`OK: earnings_calendar.json (${events.length} events — 캘린더 ${fromCalendarMd}건 + 재분석 수집 ${events.length - fromCalendarMd}건, 수집분 있는 종목 ${withRecent}/${scores?.stocks?.length ?? 0})`);
   return result;
 }
 
