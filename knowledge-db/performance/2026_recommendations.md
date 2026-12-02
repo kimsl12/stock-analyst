@@ -307,3 +307,6 @@ read_owners: [briefing-lead, briefing-report-generator, global-macro-analyst]
 | 2026-12-02 | morning | ETF | SMH (VanEck Semiconductor ETF) | Bull | 단기 | 중간 | 10Y +13bp 5% 재돌파에도 SOX +4.71% 3세션째 = 반등 내구성 실증(debate-card 결론) | reports/briefing/morning_20261202.html | 진행중 |
 | 2026-12-02 | morning | ETF | TLT (iShares 20+ Year Treasury Bond) | Bear | 중기 | 중간 | 10Y 5.05%·30Y 5.42%·WTI +4.59% 동반 상승·12/9 FOMC 인상 base = 매파 재강화(HV1) | reports/briefing/morning_20261202.html | 진행중 |
 | 2026-12-02 | morning | ETF | IGV (iShares Expanded Tech-Software) | Bull | 중기 | 낮음 | 반도체 편중 랠리 속 소프트웨어 소외·TEAM 공동창업자 $2.0M 매수 = 상대 반등 여지(contrarian-card) | reports/briefing/morning_20261202.html | 진행중 |
+| 2026-12-02 | evening | ETF | EWY (iShares MSCI South Korea ETF) | Bear | 단기 | 낮음 | KOSPI 4거래일 +13.5%·하이닉스 +22.6% 뒤 NQ 선물 −1.02%·대만 첫 적색·엔 161 = 되밀림 위험(debate-card 결론) | reports/briefing/evening_20261202.html | 진행중 |
+| 2026-12-02 | evening | ETF | USO (United States Oil Fund) | Bear | 단기 | 낮음 | 호르무즈 보도 스파이크이나 WTI $87.6(<$95)·WTI↔BEI +0.75σ·공급 과잉 전망 = 되밀림(contrarian-card 결론) | reports/briefing/evening_20261202.html | 진행중 |
+| 2026-12-02 | evening | ETF | FXY (Invesco CurrencyShares Japanese) | Bull | 단기 | 낮음 | USD/JPY 161.41 = 올해 4~5월·8월 개입 구간, 개입 시 엔 급반등 비대칭(B-6 관찰) | reports/briefing/evening_20261202.html | 진행중 |
