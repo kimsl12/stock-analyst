@@ -1,384 +1,334 @@
 ---
-updated: 2026-06-01
-valid_until: 2026-06-08
+updated: 2026-12-02
+valid_until: 2027-01-01
 sector: healthcare_service
 sources:
+  - https://www.healthcaredive.com/news/unitedhealth-q3-2026-profits-soar-medicare-advantage-strategy/832827/
+  - https://www.fiercehealthcare.com/payers/unitedhealth-group-beats-street-41b-profit-q3
+  - https://www.valuethemarkets.com/news/unitedhealth-nyse-unh-raises-2026-earnings-outlook
+  - https://www.beckerspayer.com/?p=30318
+  - https://www.healthcarefinancenews.com/news/humana-raises-outlook-sees-medicare-advantage-gains
+  - https://www.earningswhispers.com/article/HUM/r2155
+  - https://www.cms.gov/newsroom/fact-sheets/2027-medicare-advantage-part-d-star-ratings
+  - https://healthcaredive.com/news/medicare-advantage-stars-2027-winners-losers/832582
+  - https://www.healthcaredive.com/news/elevance-medicaid-momentum-q3-2026-elv/833559/
+  - https://www.fiercehealthcare.com/payers/positive-medicaid-signals-open-enrollment-trends-recapping-major-payers-q3-results
+  - https://www.beckerspayer.com/?p=30374
+  - https://finimize.com/content/centene-lifted-its-2026-profit-outlook-after-a-big-q3-beat
+  - https://www.cvshealth.com/news/company-news/cvs-health-announces-intent-to-create-two-distinct-leaders-in-healthcare.html
+  - https://statnews.com/2026/11/04/cvs-splits-pharmacy-from-insurance
+  - https://www.healthcaredive.com/news/cvs-split-two-companies-strategic-about-face/873660/
+  - https://www.hfma.org/legal-and-regulatory-compliance/cms-crush-proposed-rule/
+  - https://www.beckershospitalreview.com/legal-regulatory-issues/cms-targets-90b-in-savings-with-sweeping-new-anti-fraud-rule/
+  - https://www.aha.org/news/headline/2026-11-17-cms-issues-proposed-rule-crush-initiative-addressing-fraud
+  - https://stockanalysis.com/news/unitedhealth-humana-fall-cms-medicare-advantage-audit-rule/
+  - https://www.trefis.com/stock/elv/articles/626907/what-is-behind-the-move-in-elevance-health-stock/2026-11-19
+  - https://kff.org/affordable-care-act/9-things-to-watch-for-the-2027-aca-open-enrollment-period/
+  - https://www.kff.org/affordable-care-act/what-we-know-so-far-about-2026-aca-marketplace-enrollment-premiums-and-deductibles/
+  - https://www.npr.org/2026/06/26/nx-s1-5860746/aca-health-insurance-subsidies-rates-premiums
+  - https://www.fiercehealthcare.com/providers/hca-healthcare-tops-q3-expectations-strong-demand-warns-persistent-payer-mix-issues
+  - https://finviz.com/news/408582/hca-healthcare-reports-third-quarter-2026-results
+  - https://www.sec.gov/Archives/edgar/data/0001035267/000103526726000067/q326ex-991earningsrelease.htm
+  - https://www.massdevice.com/intuitive-stock-slides-as-us-da-vinci-procedures-slow-despite-sales-gains/
+  - https://medtechdive.com/news/boston-scientific-again-cuts-2026-guidance/826473
+  - https://www.mddionline.com/business/boston-scientific-cuts-2026-guidance-as-watchman-and-electrophysiology-headwinds-intensify
+  - https://www.trefis.com/stock/bsx/articles/615706/why-bsx-stock-lost-more-than-half-its-value-while-sales-kept-rising/2026-09-17
+  - https://www.morningstar.com/news/globe-newswire/9856339/stryker-reports-third-quarter-2026-operating-results
+  - https://www.mddionline.com/orthopedic/stryker-s-ortho-slowdown-forces-a-reset-on-2026-expectations
+  - https://www.mddionline.com/cardiovascular/edwards-lifesciences-raises-full-year-outlook-on-tavr-strength
+  - https://stocktwits.com/news-articles/markets/equity/hims-stock-tumbles-after-hours-on-surprise-q3-loss-and-cut-profit-outlook-retail-demands-answers/cNGrYPWR979
+  - https://www.trefis.com/stock/hims/articles/625680/hims-hers-stock-fell-32-as-profit-slipped/2026-11-17
+  - https://www.sec.gov/Archives/edgar/data/0001717115/000119312526442619/tem-ex99_1.htm
+  - https://www.financialcontent.com/article/bizwire-2026-11-2-tempus-reports-third-quarter-2026-results
+  - https://finviz.com/news/406191/quest-diagnostics-reports-third-quarter-2026-financial-results-raises-revenue-and-eps-guidance-for-full-year-2026
+  - https://finviz.com/news/409788/labcorp-reports-strong-2026-third-quarter-results-raises-full-year-2026-guidance
+  - https://stockstory.org/us/stocks/nyse/iqv/news/earnings-call/iqv-q3-deep-dive-ai-adoption-and-clinical-momentum-drive-growth-guidance-raised
+  - https://ceoscoredaily.com/page/view/2026102116495771181
+  - https://m.dailypharm.com/user/news/344509
+  - https://www.medigatenews.com/news/2665425853
   - https://www.cms.gov/newsroom/fact-sheets/2027-medicare-advantage-part-d-rate-announcement
-  - https://www.fiercehealthcare.com/regulatory/cms-gives-medicare-advantage-rates-248-bump-2027-plan-year-final-rule
-  - https://www.healthcaredive.com/news/medicare-advantage-enrollment-2026-unitedhealth-humana-cms/812856/
-  - https://www.modernhealthcare.com/insurance/mh-medicare-advantage-enrollment-2026-unitedhealthcare-humana/
-  - https://247wallst.com/investing/2026/04/07/unitedhealth-rockets-11-humana-climbs-9-as-medicare-advantage-rate-decision-crushes-regulatory-fears/
-  - https://phemex.com/academy/unitedhealth-group-unh-stock-2026
-  - https://www.fxleaders.com/news/2026/05/19/unitedhealth-unh-up-20-in-2026-but-buffetts-heir-just-walked-out-the-door/
-  - https://www.investing.com/news/transcripts/earnings-call-transcript-hcas-q1-2026-results-show-mixed-performance-amid-headwinds-93CH-4636263
-  - https://www.marketbeat.com/earnings/reports/2026-4-24-hca-healthcare-inc-stock/
-  - https://seekingalpha.com/article/4897385-tenet-healthcare-corporation-2026-q1-results-earnings-call-presentation
-  - https://www.prnewswire.com/news-releases/samsung-biologics-reports-first-quarter-2026-financial-results-302749940.html
-  - https://www.sci-tech-today.com/news/samsung-biologics-q1-2026-earnings/
-  - https://www.fool.com/earnings/call-transcripts/2026/05/05/tempus-ai-tem-q1-2026-earnings-transcript/
-  - https://www.investing.com/news/transcripts/earnings-call-transcript-tempus-ai-sees-robust-revenue-growth-despite-eps-miss-in-q1-2026-93CH-4661152
-  - https://finance.yahoo.com/sectors/healthcare/articles/hims-hers-q1-2026-earnings-113325367.html
-  - https://www.healthcaredive.com/news/state-medicaid-budget-cuts-one-big-beautiful-bill-act-rand/813663/
-  - https://www.americanprogress.org/article/the-truth-about-the-one-big-beautiful-bill-acts-cuts-to-medicaid-and-medicare/
-  - https://www.ama-assn.org/health-care-advocacy/federal-advocacy/changes-medicaid-aca-and-other-key-provisions-one-big
-  - https://www.factcheck.org/2026/05/kennedy-denies-the-one-big-beautiful-bill-acts-spending-cuts-to-medicaid/
-  - https://ncuih.org/2026/05/13/cms-releases-guidance-to-states-on-implementation-of-the-one-big-beautiful-bill-act-6-month-medicaid-redeterminations-includes-ai-an-exemption/
-  - https://www.fool.com/investing/2026/05/29/wall-street-thinks-intuitive-surgical-stock-can-so/
-  - https://www.tradingkey.com/news/market-movers/261931525-market-movers-isrg-20260527
-  - https://www.tipranks.com/news/company-announcements/intuitive-surgical-names-new-chief-commercial-and-marketing-officer
-  - https://www.unitedhealthgroup.com/content/dam/UHG/PDF/investors/2026/unh-reports-first-quarter-2026-results.pdf
-  - https://www.cnbc.com/2026/04/21/unitedhealth-group-unh-earnings-q1-2026.html
-  - https://www.healthcaredive.com/news/elevance-raise-2026-profit-outlook-cms-medicare-advantage-payout/818122/
-  - https://www.healthcaredive.com/news/humana-medicare-advantage-2026-growth/811917/
-  - https://www.cnbc.com/2026/01/26/health-insurers-tumble-after-trump-proposes-keeping-medicare-rates-flat.html
-  - https://www.medicarerights.org/medicare-watch/2025/10/09/negotiated-prices-take-effect-for-ten-drugs-in-2026
-  - https://www.cms.gov/files/document/ipay-2028-final-guidance-fact-sheet.pdf
-  - https://www.healthsystemtracker.org/chart-collection/eight-trends-shaping-2026-healthcare-costs/
-  - https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Fourth-Quarter-and-FY-2025-Results-Provides-2026-Financial-Outlook/default.aspx
-  - https://www.beckershospitalreview.com/finance/2026-net-revenue-outlooks-for-hca-tenet-chs-and-uhs/
-  - https://www.fiercehealthcare.com/payers/2026-outlook-domino-effect-medicaid-cuts-and-hidden-costs-healthcare
-  - https://hitconsultant.net/2026/04/23/2026-healthcare-financial-outlook-strata-report/
-  - https://seekingalpha.com/news/4577583-intuitive-forecasts-13_5-percentminus-15_5-percent-2026-da-vinci-procedure-growth-while
-  - https://www.fool.com/coverage/stock-market-today/2026/04/22/stock-market-today-april-22-boston-scientific-jumps-after-q1-earnings-beat-resets-growth-expectations/
-  - https://news.alphastreet.com/edwards-lifesciences-corporation-ew-q1-2026-earnings-call-transcript/
-  - https://www.stocktitan.net/news/GEHC/ge-health-care-to-announce-first-quarter-2026-results-on-april-29-oa69o8czbp2o.html
-  - https://finance.yahoo.com/news/hims-vs-tdoc-telehealth-stock-172200240.html
-  - https://www.businesswire.com/news/home/20260224126737/en/Tempus-Reports-Fourth-Quarter-and-Full-Year-2025-Results
-  - https://www.businesswire.com/news/home/20260415237583/en/IQVIA-to-Announce-First-Quarter-2026-Results-on-May-5-2026
-  - https://www.foleyhoag.com/news-and-insights/publications/alerts-and-updates/2025/december/congress-passes-biosecure-act-here-s-what-you-need-to-know/
-  - https://pharmasource.global/content/news/cdmo-news/lonza-confirms-full-year-2025-outlook-following-strong-cdmo-performance/
-  - https://www.fiercepharma.com/manufacturing/lonza-strikes-12b-deal-buy-mammoth-roche-plant-amid-cdmo-industry-upheaval
-  - http://www.economytalk.kr/news/articleView.html?idxno=420763
-  - https://www.etoday.co.kr/news/view/2574702
-  - https://www.sedaily.com/article/20025558
-  - https://www.sedaily.com/article/20028572
-  - https://caresimple.com/tech-and-retail-giants-in-healthcare-a-20-year-market-share-analysis/
-  - https://www.dataeconomy.co.kr/news/articleView.html?idxno=35354
-  - https://www.ezyeconomy.com/news/articleView.html?idxno=231856
-  - https://www.sidley.com/en/insights/newsupdates/2026/04/most-favored-nation-drug-pricing-policy-executive-actions-manufacturer-agreements
-  - https://www.whitehouse.gov/releases/2026/01/president-trump-unveils-the-great-healthcare-plan-to-lower-costs-and-deliver-money-directly-to-the-people/
-  - https://www.healthlawadvisor.com/medicare-drug-price-negotiation-program-the-inflation-reduction-act-pill-penalty-and-other-ira-reforms-on-the-horizon-for-2026
-  - https://www.etnews.com/20260212000075
+  - yfinance (2026-12-01 미국 종가 / 2026-12-02 한국)
+  - FRED (knowledge-base/macro/fred_snapshot.json, 관측일 2026-11-30)
 confidence: high
-last_synced_from_db: 2026-06-01
+last_synced_from_db: 2026-12-02
 ---
 
 # 헬스케어 서비스·의료기기·디지털헬스 Knowledge Base
 
-> **커버리지**: 미국 건강보험·Payer(UNH/ELV/HUM/CNC) / 병원·의료기관(HCA/THC/UHS) / 의료기기(ISRG/SYK/EW/BSX/GEHC/MDT/ABT) / 디지털헬스·원격의료(HIMS/TDOC/DOCS/TEM/VEEV) / 약국·Pharmacy(CVS/WBA/Amazon Pharmacy) / CRO·CDMO(IQV/LH/DGX/삼성바이오/셀트리온/Lonza/Catalent) / AI 의료영상(루닛/뷰노) / 정책(IRA Medicare 협상·BIOSECURE Act·Trump MFN·Medicaid 삭감). `industry/bio_pharma.md`(신약·GLP-1)와 상호보완. **2026-06-01 만료 갱신**: 2027 MA rate +2.48% 확정, OBBBA Medicaid -$900B 시행, Q1 2026 실적 후속(HCA/THC/Samsung Bio/TEM/HIMS) 반영.
+> **커버리지**: 미국 건강보험·Payer(UNH/ELV/HUM/CVS/CNC) / 병원(HCA/THC/UHS) / 의료기기(ISRG/SYK/BSX/EW/MDT/ABT) / 디지털헬스(HIMS/TDOC/TEM/VEEV) / 약국(CVS) / CRO·진단(IQV/LH/DGX) / CDMO(삼성바이오) / AI 의료영상(루닛/뷰노) / 정책(CMS CRUSH 규칙·2027 Star·ACA 보조금 만료·OBBBA Medicaid·IRA). `industry/bio_pharma.md`(신약·GLP-1)와 상호보완.
+> **2026-12-02 전면 재작성**: 2026-06-01 이후 6개월 공백 해소 — Q3 2026 실적 시즌(10~11월), 2027 Star(10/8), CVS 분할 발표(11/4), CMS CRUSH 제안 규칙(11/16)과 11/18 관리의료 급락, 의료기기 가이던스 하향 사이클(BSX·SYK) 반영.
 
 ## ★ CURRENT ★
 
-## 0. 2026-06-01 신규 갱신 핵심 (최근 7일)
+## 0. 2026-12 핵심 요약 (6~11월 주요 사건)
 
-### 0.1 2027 MA 지불률 최종 확정 — 정책 충격 반전
+### 0.1 섹터 주가 지형 (2026-12-01 종가, YTD) [yfinance]
 
-- **CMS 최종 발표 (2026-04-06~08)**: 2027 MA 평균 지불 인상 **+2.48%** (+$13B), 위험조정 포함 **+4.98%**.
-- **반전**: 1월 초안 +0.09% (실질 flat) → 4월 최종 +2.48%. 월가 우려 해소.
-- **시장 반응**: 발표 직후 **UNH +11%**, **HUM +9%** 동반 급등. BofA UNH 목표가 $337로 상향.
-- **2027 위험조정 모델**: 2024 모델 유지 (Original Medicare 2018 진단·2019 지출 기반). 제안된 2023/2024 데이터 갱신 모델은 보류.
-- **시사점**: 2026-01 -20% 폭락 직격 후 3개월만에 구조적 리스크 완화. Payer 섹터 단기 트레이딩 환경 우호적 전환.
+| 그룹       | 종목 (종가, YTD, 1M)                                                                                                                           |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| 관리의료   | UNH $350.60 (+6.2%, 1M -13.9%) / ELV $376.65 (+7.4%, -10.3%) / **HUM $410.64 (+60.3%)** / CVS $81.00 (+2.1%, -10.2%) / **CNC $63.83 (+55.1%)** |
+| 병원       | HCA $466.23 (-0.1%) / **THC $272.07 (+36.9%)** / UHS $176.57 (-19.0%)                                                                          |
+| 의료기기   | ISRG $416.49 (-26.5%) / SYK $315.59 (-10.2%) / **BSX $44.32 (-53.5%)** / **EW $104.11 (+22.1%)** / MDT $93.11 (-3.1%) / ABT $104.85 (-16.3%)   |
+| 디지털헬스 | **HIMS $15.51 (-52.2%, 1M -44.0%)** / TDOC $7.70 (+10.0%) / TEM $61.83 (+4.7%, 1M -14.4%) / VEEV $265.71 (+19.0%, 1M -15.1%)                   |
+| CRO·진단   | IQV $252.39 (+12.0%) / **LH $371.84 (+48.2%)** / **DGX $263.85 (+52.0%)** (둘 다 52주 고점권)                                                  |
+| 벤치마크   | XLV $180.79 (+16.8%) vs SPY $739.05 (+8.4%) — 헬스케어 섹터 시장 대비 아웃퍼폼                                                                 |
+| 한국       | 루닛 16,970원 (-11.7%, 1M +10.3%) / 뷰노 7,150원 (-68.0%) / 삼성바이오 1,303,000원 (-23.1%) [2026-12-02]                                       |
 
-### 0.2 OBBBA (One Big Beautiful Bill Act) Medicaid 시행 본격화
+- **해석**: 2026 헬스케어는 "진단·검사 볼륨 + MA 턴어라운드(HUM·CNC)"가 주도, "의료기기 성장 둔화(BSX·ISRG·SYK) + GLP-1 원격의료(HIMS)"가 부진. 11월은 CMS CRUSH 규칙 쇼크로 관리의료 대형주 1개월 -10~-14%.
 
-- **법안 상태**: **2025-07-04 Trump 서명 발효**. 2026년 단계적 시행.
-- **재정 충격**: CBO 추산 연방 Medicaid **-$900B/10년**, 가입자 **-7.6M명**.
-- **주 부담 (RAND 분석)**: 주별 Medicaid 예산 **-$664B** 추가 부담. 농어촌 병원 $50B 보조금 포함.
-- **근로요건**: 65세 미만 성인 **월 80시간 노동** 필수 (Medicaid 유지 조건).
-- **CMS 가이던스 (2026-05-13)**: 주별 6개월 재심사 절차 + AI/AN(원주민) 면제 규정 발표.
-- **병원 영향**: 농어촌·Safety-net 병원 일부 폐쇄·서비스 축소 예고. bad debt 증가 본격화.
+### 0.2 CMS CRUSH 제안 규칙 (2026-11-16) — 11월 관리의료 급락 원인
 
-### 0.3 Payer 2026 등록 결과 — Humana, UNH 추월 임박
+- **내용**: Medicare·Medicaid·CHIP·ACA 마켓플레이스 전반의 사기 방지 개편. **MA RADV 감사 외삽을 지불연도(PY) 2018부터 적용**, **FFS adjuster 미적용** (2023 RADV 규칙 무효화 이후 사실상 재제안). MA 청구 의료인의 Original Medicare 등록 의무화(최종 규칙 2년 후 플랜연도부터). [HFMA, Becker's]
+- **재정 추정**: 2027~2036 연방 절감 **약 $90B** (CMS 추정치). 의견 제출 마감 **2027-01-19**, 연방관보 2026-23461(CMS-6098-P). [Becker's Hospital Review, AHA 2026-11-17]
+- **시장 반응 (11/18)**: **HUM -13.0% / UNH -10.2% / ELV -7.6% / CVS -5.2%**, XLV -2.2%. [stockanalysis, Trefis 2026-11-19]
+- **함의**: 소급 환수 리스크가 MA 비중 높은 HUM·UNH에 집중. 제안 단계라 최종안 완화 여부·소송 가능성이 2027 상반기 변수.
 
-- **2026 등록기간 종료 결과**:
-  - **HUM: +1.2M MA 멤버 추가** → 사상 최초 UNH 추월 가능성 점증.
-  - **UNH: -930K (-93만)** → 가격 재조정 의도적 축소.
-  - **UNH 네트워크**: 1주 + 109카운티 축소. HUM 3주 + 194카운티 축소. ELV 1주 + 64카운티 확장 (Part D 전면 철수).
-- **OTC 베네핏 삭감**: UNH·HUM·AETNA·ELV 모두 비SNP 플랜 OTC 보조 축소. UNH·HUM은 SNP까지 삭감.
+### 0.3 Q3 2026 실적 시즌 — 관리의료 "가이던스 상향 랠리"
 
-### 0.4 UnitedHealth DOJ 조사 본격화
+- 주요 7개 Payer 중 **6곳이 FY2026 가이던스 상향**. [Becker's Payer]
+- **UNH (10/13)**: MCR **88.4%** (전년 89.9%), Adj EPS $4.69, FY ≥**$20.50** (연중 3차 상향). [Healthcare Dive, Fierce]
+- **HUM (11/6)**: 매출 $41.2B (+26%), Adj EPS -$0.70 (컨센 -$1.03 상회), FY ≥**$9.50**. [Becker's, Earnings Whispers]
+- **ELV**: MLR 90.6%, FY ≥**$29**. **CNC**: MCR 92.7%, FY 범위 90.4~91.1%로 축소. **CVS**: Aetna MBR 91.3% (전년 92.8%), FY ≥$8.20. [Healthcare Dive, Finimize, Fierce]
+- **공통 주의**: 시니어·복합질환군 이용률·진료강도는 여전히 높음(UNH·HUM 코멘트) — 개선은 가격·베네핏 축소에 의한 것.
 
-- **상태 (2026-05 현재)**: **형사 + 민사 DOJ 조사 동시 진행**.
-- **혐의 초점**: MA 청구 관행 — 재택간호사 평가로 환자 진단 부풀림(코딩 인플레이션) → 보상 부풀리기.
-- **UNH 대응**: 협조 + 제3자 독립 리뷰 착수.
-- **FY2026 가이던스 (Q1 후 유지)**: 매출 **>$439B (-2% YoY)** — **10년만의 첫 매출 감소**.
-- **AI 투자**: $1.5B/연. 1,000+ 내부 유스케이스. 콜볼륨 감소 + 클레임 처리 가속 효과 보고.
-- **2026 YTD 주가**: +20% (5월 19일 시점, 일부 경영진 이탈에도 회복).
+### 0.4 2027 Star Ratings (2026-10-08 CMS 발표)
 
-### 0.5 Q1 2026 실적 후속 (4월말~5월 발표)
+- MA-PD 가입자 약 **71%**가 2027년 4성+ 계약. [CMS fact sheet]
+- **HUM**: 4성+ 회원 비중 **41% → 93%**, 평균 4.17성 (사상 최고권). → **2028 지불연도** 보너스 회복. 단 2027 실적은 2026 저등급 부담 지속. [Healthcare Dive, Healthcare Finance News]
+- **UNH**: Top10 중 4성+ 회원 감소 5개사에 포함 (5성 계약 3개). [Healthcare Dive]
+- Alignment Healthcare가 Star 등급 관련 CMS 소송 제기. [Healthcare Dive]
+- 표기 주의: 소스별로 "2027 Star" = "보너스연도(BY) 2028" 혼용.
 
-- **HCA (2026-04-26)**: 매출 **$19.11B (+4.3% YoY)**, EPS **$7.15 (+10.9%)**, Adj EBITDA $3.80B (+1.9%). 컨센 EPS $7.14 소폭 상회. 가이던스 유지.
-- **THC (2026-04-30)**: 순익 $702M, **Adj EPS $4.82 (+10.6%)**, Adj EBITDA $1.162B (마진 21.6%). FY2026 Adj EBITDA $4.485~4.785B 유지.
-- **삼성바이오 (2026-04-22)**: 매출 **1.2571조원 (+25.8%)**, OP **5,808억 (+35%)**, 순익 4,692억 (+41.6%). **OPM 46%** 유지. 3월 록빌 공장 $353M 인수 완료. CEPI·Eli Lilly 파트너십 신규.
-- **Tempus AI (2026-05-05)**: 매출 **$348.1M (+36.1%)**, Diagnostics $261.1M (+34.7%, 종양 볼륨 +28%). **MRD 6,500 tests (+500% YoY)**. 데이터·앱 $87M (+40.5%). FY2026 매출 **$1.59~1.60B 상향**, Adj EBITDA $65M.
-- **Hims & Hers (2026-05-11)**: 매출 **$608.1M (+4%)**, 순손실 **-$92.1M** (전년 +$49.5M에서 적자 전환), EPS -$0.40. compounded GLP-1 → 브랜드 GLP-1 피벗 비용 부담. **FY2026 매출 가이던스 $2.8~3.0B 상향**, Adj EBITDA $275~350M.
+### 0.5 CVS 분할 발표 (2026-11-04)
 
-### 0.6 ISRG May 2026 — FDA 리콜 + 경영진 교체
+- **헬스케어 솔루션사(Aetna+Caremark+Specialty+Oak Street+Signify, CEO Joyner)** vs **CVS Pharmacy(약 9,000개 매장+우편약국+MinuteClinic, CEO Prem Shah)**로 분리. 비과세 스핀오프, **2028 상반기 완료 목표**. [CVS 보도자료, STAT, Healthcare Dive]
+- 2018년 $78B Aetna 인수 수직통합 모델의 역전. 아칸소·테네시의 약국-PBM 동일 소유 금지 주법이 배경 요인(회사는 규제 이유 부인). 애널리스트 반응 엇갈림(Leerink "충격", JPM "논리 있음").
 
-- **FDA Class I 리콜 (5월)**: SureForm 30 Gray Reloads 불완전 스테이플 라인. da Vinci X/Xi 시스템 나사 파손 리스크 추가 리콜.
-- **경영진 개편**: 2026-07-01 부 Taylor Patton CCO 임명 (전 endoluminal SVP). Henry Charlton는 Global Business Operations SVP로 이동.
-- **주가**: 2026-05-27 **-3.28%** (리콜 우려 + 리더십 변화 반영). 그럼에도 월가 30%+ 추가 상승 여력 의견 유지 (Motley Fool 2026-05-29).
+### 0.6 ACA 강화 보조금 만료 효과
 
-> 아래 §1~§8은 2026-04-24 초기 생성본 (장기 컨텍스트 유지). 최신 변경 사항은 §0 우선 참조.
+- 2026 OEP 플랜 선택 **23.1M** (-100만+, 마켓플레이스 출범 이후 최대 감소), effectuated 약 **17.5M** 전망. 2025→2027 벤치마크 실버 보험료 **+42%**, 평균 공제액 $2,759 → $3,786 (+37%). [KFF, NPR 2026-06-26]
+- **2027 OEP 2026-11-01 개시**. PTC 공식 자체는 불변이라 순보험료 상승은 총보험료보다 완만. 하원 3년 연장 법안 통과 보도 있으나 상원 처리 `N/A [미검증 — 보도 날짜·현재 상태 불명확]`. [KFF]
+- **함의**: CNC·OSCR 등 ACA 비중 높은 Payer는 가입자 감소+위험풀 악화, 병원은 무보험·bad debt 증가 압력.
 
-## 1. 건강보험·Payer 섹터 (2026 Q1 스냅샷)
+## 1. 건강보험·Payer 섹터
 
-### 1.1 UnitedHealth (UNH) — 1위 MA, 가이던스 상향
+### 1.1 UnitedHealth (UNH)
 
-- **Q1 2026 실적 (2026-04-21 발표)**: 매출 **$111.7B** (컨센 $109.57B 상회), **Adj EPS $7.23** (컨센 $6.57 상회).
-- **FY2026 가이던스**: **Adj EPS >$18.25**. 매출 >$439B (-2% YoY, 10년만 첫 감소).
-- **Medical Benefit Ratio Q1**: **83.9%** (전년 84.8%에서 개선).
-- **Medicare Advantage**: Q1 매출 $42.1B (+1% YoY). **MA 시니어 Q1 -965,000명** 이탈 — 가격 재조정으로 인한 축소 전략.
-- **2026 MA 마진**: +50bp YoY 개선 목표. 2027 장기 범위 2~4% 상단.
-- **신규 (2026-05)**: **DOJ 형사+민사 조사 동시 진행** (코딩 인플레이션 혐의). AI $1.5B 투자.
+- **Q3 2026 (2026-10-13)**: 매출 **$112.7B** (전년 $113.2B, 보합~소폭 감소), 영업이익 $6.6B, **Adj EPS $4.69**. MCR **88.4%** (전년 89.9%) — 2026 서비스분 유리한 준비금 환입 $610M 포함. [UNH 릴리스 via Longbridge, Healthcare Dive]
+- **FY2026 가이던스**: Adj EPS ≥**$20.50** (Q1 >$18.25 → Q2 $20 → Q3 $20.50, 연중 3차 상향). [Healthcare Dive, ValueTheMarkets]
+- **Optum Health**: 영업이익 $735M (전년 $41M) — 턴어라운드. [Pulse2]
+- **MA 회원**: 2025말 대비 약 **-93.5만** (의도적 가격·네트워크 축소). [Healthcare Dive]
+- **DOJ 형사·민사 조사 (MA 코딩)**: 6월 이후 진전 `N/A [미검증 — 이번 검색에서 업데이트 기사 미확인]`.
+- **주가**: $350.60, YTD +6.2%, **1M -13.9%** (CRUSH 쇼크). 52주 $259.02~436.35. [yfinance]
 
-### 1.2 Elevance Health (ELV) — CMS 부채 타격
+### 1.2 Elevance Health (ELV)
 
-- **FY2026 EPS 가이던스 하향**: **>=$19.85** (이전 >=$22.30).
-- **CMS 부채 $935M**: MA 멤버 건강 데이터 재제출 의무.
-- **2026 MA 확장**: 1개 주 + 64개 county 추가. **Part D는 전면 철수**.
-- **Star Rating**: 2.2M MA 멤버 중 **53%**가 4성 이상 플랜.
+- **Q3 2026**: MLR **90.6%** (전년 91.3% — 일부 소스 91.7%, 기준치 불일치). Medicaid 요율 인상 효과로 실적이 자체 전망 상회. [Healthcare Dive, Healthcare Finance News]
+- **FY2026 Adj EPS**: ≥**$29** (≥$27에서 상향). ※ 2026-06 KB의 "$19.85" 수치는 이번 소스와 불일치 — 기존값 오기 의심, 본 수치 채택(confidence medium).
+- **주가**: $376.65, YTD +7.4%, 1M -10.3%. [yfinance]
 
-### 1.3 Humana (HUM) — 25% 성장, MA 1위 추월 임박
+### 1.3 Humana (HUM) — 2026 최대 턴어라운드
 
-- **2026 MA 등록 결과**: **+1.2M 멤버 추가**. **UNH 추월 가능성** (사상 최초).
-- **FY2026 Adj EPS 가이던스**: **$9** vs 컨센 $12 — 대형 하향 (Star Rating 하락 영향).
-- **2027 MA rate +2.48% 발표 (4월)**: 주가 +9% 반등 (1월 -20% 폭락 일부 회복).
-- **네트워크 조정**: 3주 + 194카운티 축소 (수익성 우선 재편).
+- **Q3 2026 (11/6)**: 매출 **$41.2B (+26%)**, 순익 $162M, Adj EPS -$0.70 (컨센 -$1.03 상회). [Becker's Payer, Earnings Whispers]
+- **FY2026**: Adj EPS ≥**$9.50** (≥$9.00에서 상향). GAAP ≥$15.09 (풋부채 약 $1.2B 비현금 환입). [Earnings Whispers]
+- **2027 Star**: 4성+ 비중 41% → **93%**, 평균 4.17성 → 2028 지불 상향. 2027 등록은 계획 상회, 2027 회원 증가 예상. 단 2027 비용 추세는 더 거칠다는 경영진 코멘트. [Healthcare Finance News, Finviz]
+- **주가**: $410.64, **YTD +60.3%** (52주 저점 $163.67 대비 2.5배), 11/18 CRUSH로 -13%. [yfinance, stockanalysis]
 
-### 1.4 Centene (CNC) — 3순위 도약
+### 1.4 Centene (CNC)
 
-- MA 6위 → **51개 county 추가**. 고품질 플랜 비중 **1% → 18%+** 급상승.
+- **Q3 2026**: MCR **92.7%** (컨센 92.84% 소폭 하회=양호), 순손실 -$71M (전년 -$6.6B). FY MCR 90.4~91.1%로 범위 축소. ACA 가격 개선·MA 안정. [Finimize, Fierce]
+- **주가**: $63.83, YTD +55.1%. [yfinance]
 
-### 1.5 2027 MA 지불률 — 최종 +2.48% 확정 [갱신]
+### 1.5 CVS Health (CVS) / Aetna
 
-- **최종 발표 (2026-04-06~08)**: **+2.48%** (+$13B), 위험조정 포함 +4.98%.
-- **반전**: 1월 초안 +0.09% (flat) → 4월 최종 +2.48%. 시장 -20% 폭락 → +11% 회복.
-- **2024 위험조정 모델 유지**: 제안된 2023/2024 데이터 갱신 모델 보류.
-- **시사점**: 2027 마진 압축 우려 구조적 완화. UNH·HUM·ELV 모두 단기 트레이딩 환경 우호적.
+- **Q3 2026**: 순익 $2.2B (전년 -$4B, $5.7B 영업권 손상 기저), Aetna MBR **91.3%** (전년 92.8%), FY Adj EPS ≥**$8.20** (7.90~8.10에서 상향). [Fierce, Becker's Payer]
+- **분할 (11/4 발표)**: §0.5 참조. 2028 상반기 완료.
+- **주가**: $81.00, YTD +2.1%, 1M -10.2%. [yfinance]
+
+### 1.6 MA 정책 지표
+
+- **2027 MA 지불률 (2026-04 최종)**: 평균 **+2.48%** (+$13B), 위험조정 포함 +4.98%. 1월 초안 +0.09%에서 반전. 2024 위험조정 모델 유지. [CMS, Fierce]
+- **2028 MA Advance Notice**: 통상 2027-01말~02월 발표 예정 — 다음 정책 이벤트.
+- **CRUSH RADV 소급**: §0.2.
 
 ## 2. 병원·의료기관
 
-### 2.1 HCA Healthcare (HCA) — 최대 병원 체인 [갱신]
+### 2.1 HCA Healthcare (HCA)
 
-- **Q1 2026 실적 (2026-04-26 발표)**: 매출 **$19.11B (+4.3% YoY)**, EPS **$7.15 (+10.9%)**, Adj EBITDA $3.802B (+1.9%).
-- **컨센 비교**: EPS 컨센 $7.14 소폭 상회. 매출 $19.09B 컨센 상회. **FY2026 가이던스 유지**.
-- **리스크**: 총 영업비용 +4.2% YoY (인건비·소모품 상승), 이익률 압박 지속.
+- **Q3 2026 (2026-10-27)**: 매출 **$19.85B**, EPS **$7.22** (Adj EPS 성장 +3.7% 둔화). 동일시설 조정입원 **+3%** (22분기 연속 볼륨 성장). [Fierce Healthcare, Finviz]
+- **FY2026 가이던스**: 매출 $77.0~79.5B, Adj EBITDA $15.4~16.1B 재확인 + **상단 지향**. [Finviz]
+- **2027 전망**: Medicaid 보충지급 **-$550~650M** 감소, 2027 이익은 "2026과 대체로 비슷". payer mix 악화 경고. [Fierce]
+- ※ 24/7 Wall St.의 상이한 수치(EPS $7.59·가이던스 하향)는 회사 릴리스와 불일치 → 미채택.
+- **주가**: $466.23, YTD -0.1%. [yfinance]
 
-### 2.2 Tenet Healthcare (THC) / Universal Health (UHS) [갱신]
+### 2.2 Tenet (THC) / Universal Health (UHS)
 
-- **THC Q1 2026 (2026-04-30 발표)**: 순익 $702M, **Adj EPS $4.82 (+10.6%)**, Adj EBITDA $1.162B (마진 21.6%). FY2026 Adj EBITDA $4.485~4.785B 유지.
-- **UHS 2026 컨센**: EPS **$23.44** (+7.4% YoY), 매출 +5.2%.
-- **양사 공통**: 최근 4분기 연속 실적 상회 흐름 지속.
+- **THC**: $272.07, **YTD +36.9%** (52주 고점 $292.97 근접) — ASC(USPI) 중심 구조가 Medicaid·ACA 노출 완충. Q3 2026 세부 수치 `N/A [미검증 — 검색 미수행]`. [yfinance]
+- **UHS**: $176.57, **YTD -19.0%** — 행동건강(Medicaid 의존) 노출. Q3 세부 `N/A [미검증]`. [yfinance]
 
-### 2.3 업계 이슈 — OBBBA Medicaid 삭감 본격 시행 [갱신]
+### 2.3 업계 이슈 — Medicaid·ACA 이중 압력
 
-- **OBBBA Act**: 2025-07-04 발효. 연방 Medicaid **-$900B/10년**, 가입자 **-7.6M**.
-- **주별 부담**: -$664B 추가 (RAND). 농어촌 병원 $50B 보조금.
-- **근로요건**: 65세 미만 월 80시간 노동 필수.
-- **CMS 가이던스 (2026-05-13)**: 주별 6개월 재심사 절차. 원주민 면제.
-- **예상 마진 타격**:
-  - Medicaid 확대주 병원: OP 마진 **-11~-12%**.
-  - **Safety-net (DSH) 병원**: OP 마진 **-25~-30%**.
-- **인건비**: YoY +4%, 약가 +7.6% / 소모품 +7.8%.
-- **수혜 전이**: Ambulatory Surgery Centers (ASC) + post-acute care로 저비용 이동.
+- **OBBBA (2025-07-04 발효)**: 연방 Medicaid -$900B/10년(CBO), 가입자 -7.6M, 65세 미만 월 80시간 근로요건, 6개월 재심사(CMS 2026-05-13 가이던스). 농어촌 병원 $50B 보조. [기존 KB, CBO·RAND]
+- **ACA 보조금 만료**: 마켓플레이스 effectuated 17.5M 전망 → 무보험·자가부담 증가. [KFF]
+- **HCA 2027 Medicaid 보충지급 -$550~650M**이 업계 첫 정량 가이드. Safety-net·Medicaid 확대주 병원 타격 상대적으로 큼.
+- **수혜 전이**: ASC·외래(THC USPI) > 입원 중심 병원.
 
-## 3. 의료기기
+## 3. 의료기기 — 2026 "가이던스 하향 사이클"
 
-### 3.1 Intuitive Surgical (ISRG) — 수술로봇 No.1 [갱신]
+### 3.1 Intuitive Surgical (ISRG)
 
-- **Q1 2026**: 매출 **$2.77B** (+23% YoY). 시스템 매출 **$651M**. EPS $2.50.
-- **da Vinci 배치 Q1**: **431대** (da Vinci 5 **232대**, 55%).
-- **설치 베이스**: da Vinci **11,395대** + Ion **1,041대**.
-- **procedure 성장 Q1**: 총 **+17%** (da Vinci +16%, Ion **+39%**).
-- **FY2026 가이던스 상향**: da Vinci procedure **+13.5~15.5%**.
-- **신규 (2026-05)**: **FDA Class I 리콜** (SureForm 30 Gray + da Vinci X/Xi 나사). 2026-07-01 부 **신임 CCO Taylor Patton** 임명. 5/27 주가 -3.28%.
-- **지역**: 미국·유럽 강세, 아시아는 약세.
+- **Q3 2026 (10월)**: 매출 **$3.05B (+22%)**, da Vinci 배치 **546대** (전년 427, dV5 **315대**), Ion 56대. 설치기반 **12,094대**. [SEC 8-K]
+- **시술 성장**: da Vinci **+14%** (미국 +10%, Q2 +12%에서 둔화 / 해외 +20%), Ion +31%. FY 시술 가이던스 +14~15% 중간값. [Morningstar/GlobeNewswire, MassDevice]
+- **반응**: 미국 시술 둔화로 발표 후 약 **-10%**. [MassDevice]
+- **주가**: $416.49, **YTD -26.5%**. [yfinance]
 
-### 3.2 Boston Scientific (BSX)
+### 3.2 Boston Scientific (BSX) — 2026 최악 대형 의료기기주
 
-- **Q1 2026**: 매출 **$5.203B** (+11.6% YoY), organic **+9.4%**. Adj EPS **$0.80**.
-- **FY2026 가이던스 하향**: 매출 성장 +7.25% midpoint. EPS 성장 6%. 카디오·EP·신경조절 강세.
+- **연속 가이던스 하향**: 4월 Adj EPS $3.34~3.41(기존 $3.43~3.49) → 7월 유기성장 **5~6%** (기존 6.5~8%) → 이후 8월말 사이버공격 여파 추가 하향. [Medtech Dive, MD+DI, Fierce]
+- **원인**: Watchman 2월부터 **사상 첫 볼륨 감소**(2025 +30% 성장 후), Farapulse PFA 전환이 너무 빨리 끝나 미개척 시장 소진 + MDT·JNJ·ABT 경쟁 심화. Wells Fargo 하향(TP $55). [MD+DI, Trefis 2026-09-17]
+- **주가**: $44.32, **YTD -53.5%** (52주 $41.58~99.02). [yfinance]
 
-### 3.3 Edwards Lifesciences (EW) — TAVR 상향
+### 3.3 Stryker (SYK)
 
-- **Q1 2026**: 매출 **$1.65B** (+12.7% YoY).
-- **FY2026 가이던스**: 매출 +9~11%, Adj EPS $2.95~3.05. TAVR +7~9%.
+- **Q3 2026 (10/29)**: 매출 **$6.5B (+7.7% 유기)**, MedSurg·Neuro +9.1%, 정형 +5.9% (무릎 +1.1%, 고관절 -1%). [Stryker 릴리스 via Morningstar]
+- **FY 하향**: 유기 **6.5~7.0%** (기존 8.3~9.3%), Adj EPS **$14.80~14.90** (기존 $14.95~15.10). 고관절·무릎 시장 성장 약 2.5%로 둔화. [Zacks, MD+DI]
+- **주가**: $315.59, YTD -10.2%, 1M +8.1%. [yfinance]
 
-### 3.4 Stryker (SYK) — 정형외과 1위
+### 3.4 Edwards Lifesciences (EW) — 의료기기 내 승자
 
-- **Q1 2026 (2026-04-30 발표 예정)**: 컨센 EPS **$2.99** (+5.3% YoY).
+- **Q3 2026**: 매출 **$1.72B (+11.2% cc)**, Adj EPS $0.80. TAVR $1.24B (+8%), **TMTT $207M (+44%)**. [MD+DI, 24/7 Wall St.]
+- **FY 3차 상향**: 성장 약 11.5%, TAVR 9.0~9.5%, Adj EPS $2.97~3.05, TMTT $780~790M. Moderate AS 승인·2027 가이던스는 **12/4 투자자 행사**에서 공개. [MD+DI, Finviz]
+- **주가**: $104.11, **YTD +22.1%** (52주 고점권). [yfinance]
 
-### 3.5 GE HealthCare (GEHC) — 영상·진단
+### 3.5 Medtronic (MDT) / Abbott (ABT)
 
-- **FY2026 가이던스**: 조직적 매출 성장 **+3~4%**, Adj EPS **$4.95~5.15** (+8~12%).
-- **관세 영향**: Adj EPS 감소 <$0.45.
-- **파이프라인**: radiopharmaceuticals, total body PET, photon counting CT.
-- **Q4 2025**: 제약 진단 두자릿수 성장. Backlog $21.8B.
+- **MDT** $93.11 (YTD -3.1%), **ABT** $104.85 (YTD -16.3%). [yfinance]
+- 분기 실적 세부 `N/A [미검증 — 검색 결과 미수록]`. PFA 시장에서 BSX 점유율 잠식 주체로 거론. [MD+DI]
 
 ### 3.6 한국 AI 의료영상
 
-- **루닛 (328130)**: 2025 매출 **831억원** (+53.4% YoY 역대최대). 해외 768억 (92%). 미국 **175개 의료기관** AI 파운데이션 모델 공급.
-- **뷰노 (338220)**: 2025 매출 **348억원** (+35%), 영업손실 -60% 축소. 주력 **DeepCARS** 257억 (+18%).
+- **루닛 (328130)**: Q3 2026 매출 **222.2억원 (+13%, 분기 최대)**, 영업손실 **-106.9억** (YoY -50%, QoQ -30%), EBITDA 손실 -35억 (-77%). 누적 매출 679.8억 (+20%), 누적 영업손실 -396.5억. 현금성 영업비용 3개 분기 연속 감소. **2026말 분기 EBITDA 흑자 목표**. [데일리팜, 메디게이트 2026-11-12]
+- **루닛 주가**: 16,970원, YTD -11.7%, 1M +10.3%. [yfinance]
+- **뷰노 (338220)**: 7,150원, **YTD -68.0%** (52주 고점 27,500). Q3 실적 `N/A [미검증 — 검색 미수록]`. [yfinance]
 
 ## 4. 디지털헬스·원격의료
 
-### 4.1 Hims & Hers (HIMS) [갱신]
+### 4.1 Hims & Hers (HIMS) — GLP-1 피벗 실패 국면
 
-- **Q1 2026 실적 (2026-05-11 발표)**: 매출 **$608.1M (+4% YoY)**, **순손실 -$92.1M** (전년 순익 +$49.5M에서 적자 전환), EPS -$0.40.
-- **원인**: compounded semaglutide → 브랜드 GLP-1 전환 비용. 마진 부담.
-- **FY2026 가이던스 상향**: 매출 **$2.8~3.0B**, Adj EBITDA **$275~350M**.
-- **2026 확장**: ZAVA 유럽 인수, 캐나다 진출, 제네릭 semaglutide 런칭.
-- **함의**: 매출 성장은 둔화 (+4%) but 가이던스 상향 → 하반기 회복 기대.
+- **Q3 2026 (11/9)**: 매출 **$890.4M (+48.6%)**, 컨센 $892.8M 소폭 미달. 순손실 -$33M. **매출총이익률 57%** (전년 74%). 구독자 **2.8M (QoQ -10만)** — 미국 체중감량 마케팅 축소. [Stocktwits, Trefis 2026-11-17]
+- **FY 하향**: 매출 $3.14B 중간값 (기존 $3.2B), Adj EBITDA $267M 중간값 (기존 $300M). 익일 **-16.6%**. 부채 $1,561M vs 현금 $712M. Lilly Zepbound·Foundayo 추가로 2027 Q1 효과 기대. [Trefis]
+- **주가**: $15.51, **YTD -52.2%, 1M -44.0%** (52주 저점 $14.52 근접). [yfinance]
 
-### 4.2 Teladoc (TDOC) — 원격의료 대표주
+### 4.2 Teladoc (TDOC)
 
-- **전략 피벗**: 병원·헬스시스템 기능 확장. Clarity 모니터링 신규.
+- $7.70, YTD +10.0%. 실적 세부 `N/A [미검증]`. [yfinance]
 
-### 4.3 Doximity (DOCS) — 의사 네트워크
+### 4.3 Tempus AI (TEM)
 
-- **FY2026 EPS 컨센**: +6.3% YoY. 제약·헬스시스템 광고가 드라이버.
+- **Q3 2026 (11/2)**: 매출 **$411.5M (+23%)**, Diagnostics $303.5M (+20%), Data·Apps $108.1M (+33%, 관계사 Pathos AI $22.1M 포함). 순손실 -$14.9M (전년 -$80M), **Adj EBITDA $25.6M** (전년 $1.5M). [SEC 8-K, FinancialContent]
+- **FY2026**: 매출 **$1.60~1.605B** (+25%), Adj EBITDA 약 $65M. Q4 프레임워크 $458~463M. [SEC 8-K, TradingKey]
+- **주의**: 성장률 Q1 +36% → Q3 +23% 감속, 관계사 매출 비중. 주가 $61.83, 1M -14.4%. [yfinance]
 
-### 4.4 Tempus AI (TEM) — AI 진단·정밀의료 [갱신]
+### 4.4 Veeva (VEEV)
 
-- **Q1 2026 실적 (2026-05-05 발표)**: 매출 **$348.1M (+36.1% YoY)**, Diagnostics **$261.1M (+34.7%)**, Data·Apps $87M (+40.5%).
-- **MRD 폭발**: Q1 ~6,500 tests, **+500% YoY**. Insights 데이터 라이센싱 +44.1%.
-- **FY2026 가이던스 상향**: 매출 **$1.59~1.60B** (+25% YoY), Adj EBITDA **$65M**.
-- **Medtronic ALERT trial** (2026-04-01): AI EHR 알림 → 대동맥판막협착증 평가 개선 입증.
-
-### 4.5 Veeva Systems (VEEV)
-
-- 경쟁 압력 (Doximity 등). Vault CRM Suite로 제약 CRM 리더십 유지.
+- $265.71, YTD +19.0%, 1M -15.1%. 분기 실적(12월초 발표 예정) `N/A [미검증]`. [yfinance]
 
 ## 5. 약국·리테일 Pharmacy
 
-### 5.1 시장 점유율 (2025)
+### 5.1 CVS 분할 — 업계 구조 변화
 
-- **CVS Health**: **28.4%** (통합 리테일러 1위). CVS+Walgreens 합산 **40%** 처방시장.
-- **Amazon Pharmacy**: **19.7%** 통합 리테일러 2위. 전체 미국 처방시장 **0.3%** (2024) — 점유율은 낮으나 급성장.
+- 약국(약 9,000점) 분리 = 수직통합(보험+PBM+약국) 모델 후퇴 신호. 주 단위 PBM-약국 동일 소유 금지법(아칸소·테네시) 확산 여부가 UNH(Optum Rx)·CI(Express Scripts)로의 파급 변수. [STAT, Healthcare Dive]
 
-### 5.2 Amazon Pharmacy 확장
+### 5.2 기존 구조 (참고, 2025 기준)
 
-- **2026 계획**: 20개 신규 시장 **무료 처방 배송**. 2026년말 미국인 **45%** 접근.
-- **번들**: Prime 배송 속도 + 타 상품 결합.
-
-### 5.3 CVS Health
-
-- **2025-10**: Rite Aid 63개 매장 + 626개 약국 처방 파일 인수 완료.
-- **Aetna 합병 효과**: Payer + PBM + 약국 풀스택.
-
-### 5.4 Walgreens (WBA)
-
-- 점포 폐쇄 지속, 턴어라운드 부진.
+- CVS 통합 리테일러 점유율 28.4%, Amazon Pharmacy 19.7%(통합 리테일러 2위, 전체 처방 0.3%). Amazon 2026 20개 시장 무료 배송 확장 계획. Walgreens 구조조정 지속. [기존 KB, 2026-06 이전 소스]
 
 ## 6. CRO·CDMO·진단검사
 
-### 6.1 IQVIA (IQV) — 1위 CRO
+### 6.1 진단검사 — 2026 섹터 최강 서브그룹
 
-- **FY2026 가이던스**: 매출 **$17.15~17.35B**, Adj EBITDA $3.975~4.025B.
-- **R&DS 비중**: 매출의 60%.
-- **AI 론칭**: Clinical Trial Financial Suite — AI 기반 임상 재무 플랫폼.
+- **Quest (DGX, 10/22)**: 매출 **$3.10B (+10%)**, Adj EPS $3.00, **의뢰건수 +14.5%** (건당 매출 -4.2% 상쇄). FY 매출 $12.065~12.105B, EPS $11.25~11.35 상향. 같은 날 8-K 인시던트 공시를 리스크로 언급. [Finviz PR, 24/7 Wall St.]
+- **Labcorp (LH, 10/28)**: 매출 **$3.81B (+6.9%)**, Adj EPS **$4.78 (+14.5%)**, FY EPS $18.30~18.70 상향. [Finviz PR, Securities.io]
+- **주가**: LH $371.84 (YTD +48.2%), DGX $263.85 (YTD +52.0%) — 모두 52주 고점권. [yfinance]
 
-### 6.2 Labcorp (LH) / Quest Diagnostics (DGX)
+### 6.2 IQVIA (IQV)
 
-- **LH Q1 2026 컨센 (4/30 발표)**: 매출 **$3.50B** (+4.7% YoY).
+- **Q3 2026**: 매출 **$4.43B (+8%)**, 컨센 상회. FY 매출 중간값 약 $17.43B (기존 $17.38B), Adj EPS 약 $12.95 — 소폭 상향. AI 도입·임상 모멘텀. [StockStory, Zacks]
+- **주가**: $252.39, YTD +12.0%. [yfinance]
 
-### 6.3 삼성바이오로직스 (207940) — CDMO 글로벌 Top 3 [갱신]
+### 6.3 삼성바이오로직스 (207940)
 
-- **Q1 2026 실적 (2026-04-22 발표)**: 매출 **1.2571조원 (+25.8% YoY)**, **OP 5,808억 (+35% YoY)**, 순익 **4,692억 (+41.6%)**.
-- **OPM 46%**: Lonza 22%의 **2배 초격차**. 글로벌 Best-in-class 유지.
-- **FY2026 가이던스 유지**: 매출 성장 **+15~20%**. 1~4공장 풀가동 + 5공장 램프업.
-- **미국 록빌 공장**: **3월 $353M 인수 완료** — 첫 미국 제조 거점.
-- **신규 파트너십**: CEPI (전염병 대비) + Eli Lilly 오픈이노베이션.
-- **누적 수주**: CMO 112건 + CDO 169건 = **$21.4B** 누적.
-- **BIOSECURE 반사이익**: 중국 WuXi 대체 수주 구조적 유입 지속.
+- **Q3 2026 잠정 (10/21)**: 매출 **1조4,903억 (+18.5%, 분기 최대)**, 영업이익 **6,401억 (+1%)**, 순익 3,911억 (-21.2%). OPM 약 43% (Q1 46%에서 하락). 1~4공장 풀가동 + 5공장 램프업 + 록빌(3월 인수) 매출 인식. [CEO스코어데일리, SBS Biz]
+- 비교 주의: 2025-11 인적분할(삼성바이오에피스 분리) 후 연결 범위 기준이라 2025 Q3 연결(1조6,602억)과 직접 비교 금지.
+- **주가**: 1,303,000원, **YTD -23.1%** (이익 성장 정체 반영). [yfinance]
 
-### 6.4 셀트리온 (068270) — 바이오시밀러 리더
+### 6.4 셀트리온 / Lonza / Catalent
 
-- **Q1 2026**: 매출 **1.1292조원** (+34.1% YoY). OP 3,041억 (미국 공장 셧다운 일회성 비용 반영).
-- **미국 관세**: **바이오시밀러 관세 대상 제외** — 영업 그대로 유지.
-- **트룩시마 (Truxima)**: 2026-02 미국 처방량 **35.8% 1위** (한국 바이오시밀러 최초).
-- **2026 신규 시밀러 5종**: 스테키마 등 출시 → 2026 본격 매출 기여.
-- **목표주가**: 220,000원 (유진증권).
+- 2026 하반기 업데이트 `N/A [미검증 — 이번 회차 검색 미수행]`. 상세는 `industry/bio_pharma.md` 참조. 기존: Lonza Roche Vacaville $1.2B 인수, Novo Holdings Catalent $16.5B 인수 완료.
 
-### 6.5 Lonza — 스위스 CDMO 글로벌 1위
+## 7. 정책·규제
 
-- **2025 OPM**: 22% (삼성바이오의 절반).
-- **M&A**: Roche Vacaville 공장 **$1.2B 인수**.
-- **Visp / Stein**: 2026 램프업·완공.
+### 7.1 CMS CRUSH 제안 규칙 (2026-11-16)
 
-### 6.6 Catalent — Novo 인수 완료
+- §0.2 참조. RADV PY2018 소급 외삽·FFS adjuster 미적용·10년 $90B. 의견 마감 2027-01-19. [HFMA, Becker's]
 
-- **Novo Holdings 인수**: **$16.5B** (Novo Nordisk 3개 공장 $11B 매입).
-- **효과**: CDMO 수급 타이트 지속.
+### 7.2 2027 Star Ratings / MA 지불률
 
-## 7. 정책·규제 (2026 핵심)
+- 2027 Star: 4성+ 가입자 71%, HUM 93% (§0.4). 2027 MA 지불 +2.48% (§1.6). 다음 이벤트 = 2028 Advance Notice(2027년 초).
 
-### 7.1 IRA Medicare Part D 약가 협상 — 2026년 발효
+### 7.3 ACA 강화 보조금 만료
 
-- **2026-01-01 발효**: **10개 약품** 협상 가격 적용.
-- **일정**: 2027 +15 / 2028 +15 / **2029 이후 매년 +20**.
-- **재정 효과**: Medicare **$6B/년** 절감, 환자 OOP $1.5B/년.
+- §0.6 참조. 2027 OEP 진행 중 (2026-11-01~). 연장 입법 상원 처리 미확인.
 
-### 7.2 BIOSECURE Act — 중국 CDMO 차단
+### 7.4 OBBBA Medicaid 시행
 
-- **2025-12-18 Trump 서명 (FY26 NDAA)**: BCC 정부 조달 금지.
-- **대상**: WuXi AppTec·WuXi Biologics·BGI·MGI·Complete Genomics.
-- **grandfather**: 기존 계약 **2032년까지** 유효.
-- **전환 비즈니스**: **$10~20B/년** Catalent·Lonza·삼성바이오 등으로 유입.
+- 근로요건·6개월 재심사 단계 시행. HCA 2027 보충지급 -$550~650M 가이드. 주별 시행 진척 세부 `N/A [미검증 — 이번 회차 검색 미수행]`.
 
-### 7.3 Trump MFN — 약가·관세 연계
+### 7.5 IRA Medicare 약가 협상 / BIOSECURE / MFN (기존, 갱신 없음)
 
-- **2026-04-02 Executive Order**: 제약 수입품 국가안보 위협 지정.
-- **이행**: 2025년말 기준 **16개 제약사** MFN 자발 합의.
-- **CMS 모델**: GLOBE (Part B) + GUARD (Part D) — 미발표 상태.
+- IRA: 2026-01-01 10개 약품 협상가 발효, 2027 +15, 2028 +15, 2029~ 연 +20.
+- BIOSECURE: 2025-12-18 FY26 NDAA로 서명, WuXi 등 조달 금지, 기존 계약 2032까지 유예.
+- Trump MFN: 2026-04-02 행정명령, 16개 제약사 자발 합의(2025말). 이후 진척 `N/A [미검증]`.
 
-### 7.4 OBBBA Medicaid 시행 [갱신]
+### 7.6 거시 배경 [FRED]
 
-- **법안**: 2025-07-04 Trump 서명 발효. **2026 본격 시행**.
-- **재정**: 연방 -$900B/10년 (CBO), 주별 -$664B (RAND), 가입자 -7.6M.
-- **근로요건**: 65세 미만 월 80시간.
-- **CMS 가이던스 (2026-05-13)**: 주별 6개월 재심사. AI/AN 면제.
-- **DSH 축소**: Safety-net 병원 OP 마진 -25~-30% 타격.
-- **농어촌 보조금**: $50B 편성 (완충).
+- 10Y **4.93%** / 2Y 4.74% / 연방기금 3.89% / 10Y-2Y 0.19%p [FRED: DGS10·DGS2·DFF·T10Y2Y, 2026-11-30]. Core PCE YoY **3.26%** [FRED: PCEPILFE, 2026-10-01].
+- 고금리 장기화 → 고밸류 의료기기(ISRG·EW)·성장형 디지털헬스 멀티플 압박, 병원 인건비·의료비 인플레 지속.
 
-### 7.5 2027 MA Rate Notice 최종 [갱신]
+## 8. 투자 함의 (2026-12 시나리오)
 
-- **CMS 최종 (2026-04-06~08)**: **+2.48%** (+$13B), 위험조정 포함 +4.98%.
-- **반전**: 1월 초안 flat → 4월 최종 +2.48% 상향. UNH +11% / HUM +9% 반응.
-- **위험조정 모델**: 2024 모델 유지.
+### 8.1 상대적 선호
 
-## 8. 투자 함의 (2026-06 시나리오)
+- **진단검사 (DGX·LH)**: 볼륨 +14.5%(DGX)·EPS +14.5%(LH), 정책 리스크 낮음. 단 52주 고점권이라 신규 진입 가격 부담.
+- **Edwards (EW)**: 의료기기 내 유일한 연중 3차 상향 + TMTT +44%. 12/4 2027 가이던스가 확인 이벤트.
+- **Humana (HUM)**: 2027 Star 93% → 2028 지불 회복 가시성. 단 CRUSH 소급 노출 최대(11/18 -13%) — 최종 규칙 전까지 변동성 큼.
+- **UNH**: 가이던스 3연속 상향·MCR 개선. CRUSH·DOJ 이중 정책 리스크로 1M -13.9% 조정 — 리스크 프리미엄 확대 구간.
+- **Tenet (THC)**: ASC 비중으로 Medicaid·ACA 충격 상대적 완충.
 
-### 8.1 선호 종목 (수혜) [갱신]
+### 8.2 중립/회피
 
-- **UnitedHealth (UNH)**: 2027 MA rate +2.48% 확정으로 마진 우려 완화. DOJ 조사는 부담 but 가이던스 유지. BofA TP $337.
-- **Humana (HUM)**: **MA 1위 추월 임박** (+1.2M 멤버). 2027 rate 확정 후 +9% 반등. 다만 Star Rating 회복이 관건.
-- **삼성바이오로직스 (207940)**: **OPM 46% + Q1 +35% OP 성장** 확인. 록빌 공장 가동 + CEPI/Eli Lilly 파트너십. BIOSECURE 반사이익 지속.
-- **Tempus AI (TEM)**: **Diagnostics +34.7%, MRD +500%** 폭발 성장. FY2026 가이던스 상향. Medtronic 제휴 효과 본격화.
-- **Intuitive Surgical (ISRG)**: Q1 +23% 매출 성장 유지. 단기 FDA 리콜 + 경영진 교체 노이즈 but 구조적 Bull 유지.
-- **Edwards Lifesciences (EW)**: 가이던스 상향. TAVR 심혈관 리더.
-- **셀트리온 (068270)**: 관세 제외 + 5종 신규 시밀러 2026 매출 기여.
-- **GE HealthCare (GEHC)**: 관세 제한 + 영상·진단 파이프라인.
-- **루닛·뷰노**: 한국 AI 의료영상 구조적 성장.
+- **Boston Scientific (BSX)**: Watchman·PFA 구조적 둔화, 가이던스 반복 하향. 바닥 확인 전 회피.
+- **Hims & Hers (HIMS)**: 매출총이익률 74→57%, 구독자 감소, 가이던스 하향, 순부채. Lilly 제품 추가 효과(2027 Q1) 확인 전 회피.
+- **Stryker (SYK)·ISRG**: 성장 둔화 리레이팅 진행 — 저평가 매력 vs 추가 하향 리스크 균형(중립).
+- **UHS·Medicaid 의존 병원**: 2027 보충지급 감소 + ACA 무보험 증가.
+- **CNC**: YTD +55% 반등 후 ACA 가입자 축소·위험풀 악화가 2027 리스크.
+- **삼성바이오**: 매출 +18.5%에도 OP +1% — 마진 피크아웃 확인 필요.
 
-### 8.2 중립/회피 대상 [갱신]
+### 8.3 리스크 팩터 (2027 상반기)
 
-- **Hims & Hers (HIMS)**: Q1 적자 전환 (-$92.1M). GLP-1 피벗 비용 단기 부담. 가이던스 상향에도 모멘텀 둔화.
-- **Elevance (ELV)**: $935M CMS 부채 + Part D 철수. 2026 ELV EPS 가이던스 하향($22.30 → $19.85).
-- **Boston Scientific (BSX)**: 가이던스 하향.
-- **Walgreens (WBA)**: 구조조정 지속.
-- **Safety-net 병원 (HCA 제외)**: OBBBA DSH 삭감 직격. OP 마진 -25~-30%.
+1. **CMS CRUSH 최종 규칙**: RADV PY2018 소급 환수 규모 — MA 비중 높은 HUM·UNH 직격. 의견 마감 2027-01-19.
+2. **2028 MA Advance Notice (2027년 초)**: 2027 +2.48% 이후 요율 방향.
+3. **UNH DOJ 형사·민사 조사** 결과 (업데이트 미확인).
+4. **ACA 보조금 연장 입법 불발 시** 2027 마켓플레이스 추가 축소 → 병원 bad debt·CNC 가입자.
+5. **Medicaid 근로요건·재심사** 본격화 → 2027 병원 payer mix 악화 (HCA 보충지급 -$550~650M).
+6. **의료기기 시술 둔화** 확산 (ISRG 미국 +10%, SYK 관절 시장 +2.5%) — 2027 가이던스 시즌(1월).
+7. **고금리**(10Y 4.93%) 장기화 → 성장주 멀티플 압박.
 
-### 8.3 리스크 팩터 [갱신]
+### 8.4 참고 — 이번 회차 데이터 품질 메모
 
-1. **UNH DOJ 형사 조사**: 합의·벌금 규모 불확실. 코딩 인플레이션 전 업계 확산 가능성.
-2. **OBBBA Medicaid 시행 본격화 (2026 하반기~2027)**: 농어촌·Safety-net 병원 bad debt 폭증.
-3. **HUM Star Rating 회복 실패**: $9 EPS 가이던스 추가 하향 리스크.
-4. **Trump MFN 집행**: 제약사 관세·가격 양방향 압박.
-5. **Medicare Part D 협상 확대**: 2027 +15, 2029 +20/년.
-6. **ISRG FDA 리콜 후속**: 추가 리콜·소송 가능성 모니터링.
-7. **2027 MA rate +2.48% 안도감 단기 매수 후 차익실현 리스크**.
+- ELV FY 가이던스: 2026-06 KB "$19.85"와 이번 "≥$29" 불일치 → 이번 Q3 소스 채택, 기존값 오기 의심.
+- HCA Q3: 회사 릴리스 기반 수치 채택, 24/7 Wall St. 상이 수치 배제.
+- 미검증: UNH DOJ 진척, THC·UHS·MDT·ABT·TDOC·VEEV·뷰노·셀트리온 Q3 세부, ACA 연장 입법 상원 상태.
 
 ---
 
@@ -388,5 +338,5 @@ last_synced_from_db: 2026-06-01
 - `industry/ai.md §2` — Tempus AI·의료영상 AI 기반 LLM
 - `macro/us_economy.md §3` — 소비·인건비 매크로
 - `macro/us_monetary_policy.md` — 의료비 PCE 인플레이션 기여
-- `macro/political_cycle.md` — Trump 행정부 헬스케어 정책 (OBBBA)
+- `macro/political_cycle.md` — Trump 행정부 헬스케어 정책 (OBBBA·CRUSH·ACA 보조금)
 - `macro/geopolitics.md §1` — 관세·BIOSECURE Act
