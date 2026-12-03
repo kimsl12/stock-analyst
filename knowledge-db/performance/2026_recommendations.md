@@ -310,3 +310,5 @@ read_owners: [briefing-lead, briefing-report-generator, global-macro-analyst]
 | 2026-12-02 | evening | ETF | EWY (iShares MSCI South Korea ETF) | Bear | 단기 | 낮음 | KOSPI 4거래일 +13.5%·하이닉스 +22.6% 뒤 NQ 선물 −1.02%·대만 첫 적색·엔 161 = 되밀림 위험(debate-card 결론) | reports/briefing/evening_20261202.html | 진행중 |
 | 2026-12-02 | evening | ETF | USO (United States Oil Fund) | Bear | 단기 | 낮음 | 호르무즈 보도 스파이크이나 WTI $87.6(<$95)·WTI↔BEI +0.75σ·공급 과잉 전망 = 되밀림(contrarian-card 결론) | reports/briefing/evening_20261202.html | 진행중 |
 | 2026-12-02 | evening | ETF | FXY (Invesco CurrencyShares Japanese) | Bull | 단기 | 낮음 | USD/JPY 161.41 = 올해 4~5월·8월 개입 구간, 개입 시 엔 급반등 비대칭(B-6 관찰) | reports/briefing/evening_20261202.html | 진행중 |
+| 2026-12-03 | morning | ETF | RSP (Invesco S&P 500 Equal Weight ET) | Bull | 단기 | 중간 | SOX −2.59%에도 Dow +0.63% 7연승·Russell +0.55%·VIX 18.38·HY 3.51% = 위험회피 아닌 순환 확산(debate-card 결론) | reports/briefing/morning_20261203.html | 진행중 |
+| 2026-12-03 | morning | 종목 | NVDA (NVIDIA Corporation) | Bull | 중기 | 낮음 | 하원 증언 '중국 전용' 헤드라인 단독 −3.16%·실적 추정 변화 없음·같은 날 신용/변동성 개선(contrarian-card) | reports/briefing/morning_20261203.html | 진행중 |
