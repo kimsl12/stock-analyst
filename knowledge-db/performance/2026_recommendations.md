@@ -312,3 +312,5 @@ read_owners: [briefing-lead, briefing-report-generator, global-macro-analyst]
 | 2026-12-02 | evening | ETF | FXY (Invesco CurrencyShares Japanese) | Bull | 단기 | 낮음 | USD/JPY 161.41 = 올해 4~5월·8월 개입 구간, 개입 시 엔 급반등 비대칭(B-6 관찰) | reports/briefing/evening_20261202.html | 진행중 |
 | 2026-12-03 | morning | ETF | RSP (Invesco S&P 500 Equal Weight ET) | Bull | 단기 | 중간 | SOX −2.59%에도 Dow +0.63% 7연승·Russell +0.55%·VIX 18.38·HY 3.51% = 위험회피 아닌 순환 확산(debate-card 결론) | reports/briefing/morning_20261203.html | 진행중 |
 | 2026-12-03 | morning | 종목 | NVDA (NVIDIA Corporation) | Bull | 중기 | 낮음 | 하원 증언 '중국 전용' 헤드라인 단독 −3.16%·실적 추정 변화 없음·같은 날 신용/변동성 개선(contrarian-card) | reports/briefing/morning_20261203.html | 진행중 |
+| 2026-12-03 | evening | ETF | QQQ (Invesco QQQ Trust, Series 1) | Bull | 단기 | 낮음 | BTC −10.5%는 크립토 고유 요인(양자 암호)·KOSPI +3.17%·HY 3.51%·NQ fut −0.64%뿐 = 전이 제한(debate-card 결론) | reports/briefing/evening_20261203.html | 진행중 |
+| 2026-12-03 | evening | 토큰 | BTC (Bitcoin USD) | Bull | 중기 | 낮음 | 당국 '즉각적 위협 아님'·서명 훼손 증거 없음·청산 $1.77B·2년여 최저·F&G 극공포 = 강제 매도 자리(contrarian-card) | reports/briefing/evening_20261203.html | 진행중 |
