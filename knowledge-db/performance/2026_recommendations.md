@@ -316,3 +316,5 @@ read_owners: [briefing-lead, briefing-report-generator, global-macro-analyst]
 | 2026-12-03 | evening | 토큰 | BTC (Bitcoin USD) | Bull | 중기 | 낮음 | 당국 '즉각적 위협 아님'·서명 훼손 증거 없음·청산 $1.77B·2년여 최저·F&G 극공포 = 강제 매도 자리(contrarian-card) | reports/briefing/evening_20261203.html | 진행중 |
 | 2026-12-04 | morning | ETF | SMH (VanEck Semiconductor ETF) | Bull | 단기 | 중간 | 청문회 새 규제 없이 통과·SOX +3.90% 10,000 회복·VIX 18.46·HY 3.48% 첫 3.5% 하회 = 반도체 리더십 복귀(debate) | reports/briefing/morning_20261204.html | 진행중 |
 | 2026-12-04 | morning | 종목 | NVDA (NVIDIA Corporation) | Bear | 단기 | 낮음 | 섹터 +3.90% 날 −0.76%·양당 추궁·조사 확대·12/10 러트닉 출석 = 정책 위험이 종목으로 좁혀짐(contrarian) | reports/briefing/morning_20261204.html | 진행중 |
+| 2026-12-04 | evening | ETF | SMH (VanEck Semiconductor ETF) | Bear | 단기 | 중간 | 오픈AI 매출 정체(WSJ)=수요 위험·KOSPI 장중 +3%→−5% 사이드카·NQ 선물 −1.97%·12/9 인상 96% = 금리 위안 없음(debate) | reports/briefing/evening_20261204.html | 진행중 |
+| 2026-12-04 | evening | 종목 | 000660 (SK hynix) | Bull | 중기 | 낮음 | 오픈AI 한 곳 매출≠HBM 장기계약 수요·11/26 대비 +19% 위·기관 순매수·11월 크래시 후 V자 전례(contrarian) | reports/briefing/evening_20261204.html | 진행중 |
