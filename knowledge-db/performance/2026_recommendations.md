@@ -314,3 +314,5 @@ read_owners: [briefing-lead, briefing-report-generator, global-macro-analyst]
 | 2026-12-03 | morning | 종목 | NVDA (NVIDIA Corporation) | Bull | 중기 | 낮음 | 하원 증언 '중국 전용' 헤드라인 단독 −3.16%·실적 추정 변화 없음·같은 날 신용/변동성 개선(contrarian-card) | reports/briefing/morning_20261203.html | 진행중 |
 | 2026-12-03 | evening | ETF | QQQ (Invesco QQQ Trust, Series 1) | Bull | 단기 | 낮음 | BTC −10.5%는 크립토 고유 요인(양자 암호)·KOSPI +3.17%·HY 3.51%·NQ fut −0.64%뿐 = 전이 제한(debate-card 결론) | reports/briefing/evening_20261203.html | 진행중 |
 | 2026-12-03 | evening | 토큰 | BTC (Bitcoin USD) | Bull | 중기 | 낮음 | 당국 '즉각적 위협 아님'·서명 훼손 증거 없음·청산 $1.77B·2년여 최저·F&G 극공포 = 강제 매도 자리(contrarian-card) | reports/briefing/evening_20261203.html | 진행중 |
+| 2026-12-04 | morning | ETF | SMH (VanEck Semiconductor ETF) | Bull | 단기 | 중간 | 청문회 새 규제 없이 통과·SOX +3.90% 10,000 회복·VIX 18.46·HY 3.48% 첫 3.5% 하회 = 반도체 리더십 복귀(debate) | reports/briefing/morning_20261204.html | 진행중 |
+| 2026-12-04 | morning | 종목 | NVDA (NVIDIA Corporation) | Bear | 단기 | 낮음 | 섹터 +3.90% 날 −0.76%·양당 추궁·조사 확대·12/10 러트닉 출석 = 정책 위험이 종목으로 좁혀짐(contrarian) | reports/briefing/morning_20261204.html | 진행중 |
