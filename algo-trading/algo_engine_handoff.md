@@ -579,23 +579,31 @@ stock_scores.json 의 각 종목에 `sector`(엔진 11종 분류) + `sector_raw`
 - stock_scores.json `score` 의미 변경 — 최신 점수가 아니라 **최근 2회 재분석 점수의 평균**. 최신 점수가 50 미만이거나 이력이 1회뿐이면 최신 그대로. 신규 필드 `score_raw`(최신 점수) · `score_basis`(`avg2` | `latest`), 최상위 `score_method`. `eligible_count` 와 score_changes.json 의 `new_eligible` · `lost_eligible` 도 이 점수 기준. `grade` 는 최신 리포트 등급 그대로. 엔진 코드는 바꿀 것이 없다(같은 `score` 필드를 읽음).
 - macro_regime.json `market_adjustment` 추가 + `position_multiplier` 상한 — 시장 레짐이 리스크오프로 2일 이상 이어지면 배수를 1.0 으로 묶는다. `regime` · 섹터 · `max_holdings` 는 불변.
 
-**엔진이 실제로 읽는 필드 (2026-12-04, `~/QuantTrader/engine/TossKr` 코드 확인):**
+**엔진이 실제로 읽는 필드 (2026-12-04 코드 확인 + 같은 날 엔진 개정 커밋 `21232671` 반영 — 배포·재시작 뒤 적용):**
 
 | 파일 | 읽는 필드 | 읽지 않는 필드 |
 | --- | --- | --- |
-| macro_regime.json | `regime` · `regime_kr` · `confidence` · `indicators.vix` · `indicators.usd_krw` · `emergency.active` · `favorable_sectors` · `unfavorable_sectors` · `generated_at` | `position_multiplier` · `max_holdings` · `market_adjustment` · `risk_reference` |
+| macro_regime.json | `regime` · `regime_kr` · `confidence` · `indicators.vix` · `indicators.usd_krw` · `emergency.active` · `favorable_sectors` · `unfavorable_sectors` · `generated_at` · **`position_multiplier`** (개정 후) | `max_holdings` · `market_adjustment` · `risk_reference` |
 | stock_scores.json | `stocks[].ticker` · `name` · `score` · `grade` · `market` · `stale` · `sector` | 그 외 |
-| score_changes.json | `upgrades` · `downgrades` · `new_eligible` · `lost_eligible` | — |
-| earnings_calendar.json · polymarket_alerts.json | (읽지 않음 — 엔진 Phase 3 예정) | 전부 |
+| score_changes.json | `lost_eligible` (점수 미상 종목의 유예 판정에만) · `downgrades` (score < 50 과 함께일 때만) | `upgrades` · `new_eligible` |
+| earnings_calendar.json | **`events[].ticker` · `date`** (개정 후) | `raw` |
+| polymarket_alerts.json | (읽지 않음) | 전부 |
 
-- 가동 중인 슬리브는 데일리픽 하나다(게이트 통과 · 미국 · 미보유 중 점수 1위를 하루 $100 매수). 배수 · 보유 수 상한을 쓰는 코어 모멘텀 슬리브는 꺼져 있어, `position_multiplier` 를 바꿔도 지금은 매매에 반영되지 않는다.
-- 엔진의 실제 보유 · 유예 · 중단 상태는 `~/QuantTrader/engine/TossKr/state/engine_state.json` 에 있다 (SSD 의 `알고리즘 매매` 폴더는 사본 — 상태 파일이 2026-08-01 에서 멈춰 있다).
+- 가동 중인 슬리브는 데일리픽 하나다 — 게이트 통과 · 미국 · 미보유 · 실적 임박 아님 중 점수 1위를 하루 한 종목 매수. 보유 수 상한(`max_holdings`)을 쓰는 코어 모멘텀 슬리브는 꺼져 있다.
+- **엔진 개정 (2026-12-04 사용자 결정, 엔진 저장소 POLICY.md §2)**:
+  - 매수 금액 = 기본 $100 × `position_multiplier` (0.5~1.5 제한, 달러 단위). 배수 0 이면 매수 없음.
+  - 발주일부터 3거래일 안에 실적 발표가 예정된 종목은 신규 매수 보류 (보유 종목에는 미적용).
+  - 진입 80 · 이탈 75 분리 — 유예는 `score` < 75 에서 시작하고 75 이상이면 해제. 점수를 아는 종목은 점수로만 판정하므로, 이쪽의 `lost_eligible`(80 기준)은 75~80 구간 보유 종목을 팔게 만들지 않는다.
+  - 보유 중에도 입출금을 손익과 분리 (엔진 체결로 설명되지 않는 현금 변화 = 입출금). `--repair` 는 중단 해제 시 정점을 현재 자산으로 재설정.
+- 엔진의 실제 보유 · 유예 · 중단 상태는 `~/QuantTrader/engine/TossKr/state/engine_state.json` 에 있다. 개발 원본은 SSD 의 `작업폴더/알고리즘 매매`(git), 런타임은 `~/QuantTrader` — `runtime/deploy.sh` 로 배포하고 엔진 재시작은 사용자가 직접 한다.
 
 ---
 
 ## 9. 보유·체결 역방향 계약 — 엔진 → 종목분석 (2026-06-12 신설, 엔진 구현 요청)
 
 지금까지의 계약은 전부 종목분석 → 엔진 단방향이었다. 이 섹션은 **역방향**: 엔진의 보유 포지션과 체결 내역을 종목분석 시스템이 받아 사용자 포트폴리오 페이지(웹 대시보드)에 자동 반영한다. 사용자가 "알고 매매로 뭘 들고 있고 뭘 사고팔았는지" 웹에서 바로 확인하는 용도.
+
+> **2026-12-04 — 이쪽에서 대신 만든다.** 엔진은 이 파일을 쓰지 않는다. `scripts/sync_engine_holdings.py` 가 엔진 상태 파일(`~/QuantTrader/engine/TossKr/state/engine_state.json`)을 읽어 같은 스키마로 쓴다 (`source: "engine_state"`, `scripts/algo_portfolio_sync.sh` 가 16:15 · 06:40 · 10:30 에 호출). `engine_status` 는 `live` / `paused`(낙폭 한도로 신규 매수 중단) / `not_live`(점검 기록 3일 이상 없음). `generated_at` 은 내용이 마지막으로 바뀐 시각이다. 체결은 직전 반영분과의 차이로 만들어, 매수는 정확하고 매도는 확인 시각 · 직전 평가가만 싣는다. `positions[].grace_days` 는 점수 이탈 유예 경과 거래일. 현금 · 자산 총액은 싣지 않는다. 아래 §9.1~9.3 은 엔진이 직접 쓸 경우의 원래 계약으로 남겨 둔다.
 
 ### 9.1 엔진이 쓰는 파일 (구현 필요)
 

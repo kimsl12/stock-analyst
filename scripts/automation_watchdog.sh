@@ -117,22 +117,22 @@ else
   log "WARN: algo_portfolio_sync 실패"
   notify_warn "algo_portfolio_sync 실행 실패 — 알고 보유 웹 반영 누락 가능" high
 fi
-# 엔진 live 인데 2일+ 무보고 → 엔진 쪽 장애 의심 (not_live/paused 는 정상이므로 침묵)
-ALGO_STATE=$(python3 -c "
-import json
-d = json.load(open('algo-trading/data/algo_holdings.json'))
-print(d.get('engine_status',''), (d.get('generated_at') or '')[:10])" 2>/dev/null || echo "")
-if [ -n "$ALGO_STATE" ]; then
-  ALGO_STATUS=$(echo "$ALGO_STATE" | cut -d' ' -f1)
-  ALGO_GEN=$(echo "$ALGO_STATE" | cut -d' ' -f2)
-  TWO_DAYS_AGO=$(TZ=Asia/Seoul date -v-2d '+%Y-%m-%d' 2>/dev/null || date -d '2 days ago' '+%Y-%m-%d')
-  if [ "$ALGO_STATUS" = "live" ] && [ -n "$ALGO_GEN" ] && [ "$ALGO_GEN" \< "$TWO_DAYS_AGO" ]; then
-    log "WARN: 알고 엔진 무보고 (status=live, generated=$ALGO_GEN)"
-    notify_warn "알고 엔진 보유 보고 ${ALGO_GEN} 이후 중단 — 엔진 쪽 점검 필요" high
-  else
-    log "OK: 알고 보유 보고 상태 정상 (status=$ALGO_STATUS, generated=$ALGO_GEN)"
-  fi
-fi
+# 엔진 상태 직접 점검 [2026-12-04] — algo_holdings.json 의 generated_at 은 "내용이 마지막으로 바뀐 시각"이라
+# 가동 여부를 말해 주지 않는다. 엔진 상태 파일에서 정지(not_live)·신규 매수 중단(paused)을 읽는다.
+# (2026-12 초 낙폭 한도 오정지로 신규 매수가 며칠 멈췄는데 아무 알림이 없었다.)
+ALGO_STATE=$(python3 scripts/sync_engine_holdings.py --status 2>/dev/null | grep '^status=' || echo "")
+case "$ALGO_STATE" in
+  status=not_live*)
+    log "WARN: 알고 엔진 정지 의심 ($ALGO_STATE)"
+    notify_warn "알고 엔진 점검 기록이 3일 넘게 없음 — 엔진이 꺼졌는지 확인 필요" high ;;
+  status=paused*)
+    log "WARN: 알고 엔진 신규 매수 중단 상태 ($ALGO_STATE)"
+    notify_warn "알고 엔진이 낙폭 한도로 신규 매수 중단 상태 — 입출금 오인이면 엔진 --repair 필요" high ;;
+  status=live*)
+    log "OK: 알고 엔진 가동 중 ($ALGO_STATE)" ;;
+  *)
+    log "INFO: 알고 엔진 상태 파일 없음 — 점검 생략" ;;
+esac
 
 # 10. 본서버 배포 신선도 (로컬 pick_date vs 배포 사이트 — 8/13~25 12일 동결 무감지 사고 재발 차단) [v3.41]
 DEPLOYED_PICK=$(curl -s -m 15 "https://stock-analyst-jungwon1.vercel.app/" 2>/dev/null | grep -oE 'data-pick-date="[^"]*"' | head -1 | cut -d'"' -f2)

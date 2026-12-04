@@ -104,6 +104,9 @@ try {
 const algoPositions: AlgoPosition[] = (algo?.positions ?? []).filter((p) => p && p.ticker);
 const algoTrades: AlgoTrade[] = (algo?.trades ?? []).filter((t) => t && t.ticker).slice(0, 20);
 const algoLive = algo?.engine_status === 'live';
+const ALGO_STATUS_LABEL: Record<string, string> = {
+  live: '가동 중', paused: '신규 매수 중단 (낙폭 한도 — 수동 재개 필요)', not_live: '점검 기록 3일 이상 없음', reconstructed: '스냅샷 재구성',
+};
 const algoReconstructed = algo?.engine_status === 'reconstructed';
 const algoCurrency: 'USD' | 'KRW' = algo?.currency === 'USD' ? 'USD' : 'KRW';
 const algoTotalValue = algoPositions.reduce((s, p) => s + (p.current_value ?? 0), 0);
@@ -355,7 +358,7 @@ const updatedAt = portfolio?.updated_at
                   <td><strong>{t.ticker}</strong> {t.name}</td>
                   <td class={t.action === 'buy' ? 'up' : 'down'}>{t.action === 'buy' ? '매수' : '매도'}</td>
                   <td class="num">{fmtQty(t.qty)}</td>
-                  <td class="num">{fmtMoney(t.price, 'KRW')}</td>
+                  <td class="num">{fmtMoney(t.price, algoCurrency)}</td>
                   <td>{t.reason_code ? `[${REASON_LABEL[t.reason_code] ?? t.reason_code}] ` : ''}{t.reason ?? ''}</td>
                 </tr>
               ))}
@@ -366,7 +369,7 @@ const updatedAt = portfolio?.updated_at
     )}
 
     <div class="algo-meta">
-      엔진 마지막 보고: {algo?.generated_at ?? '—'} · 상태: {algo?.engine_status ?? '—'} · 사이트 자동 반영 06:40 / 10:30 / 16:15 (KST)
+      마지막 변경: {algo?.generated_at ?? '—'} · 상태: {ALGO_STATUS_LABEL[algo?.engine_status ?? ''] ?? algo?.engine_status ?? '—'} · 사이트 자동 반영 06:40 / 10:30 / 16:15 (KST)
     </div>
   </section>
 </Base>

@@ -24,8 +24,8 @@ const ts = kst.toISOString().replace('T', ' ').slice(0, 19) + ' KST';
 // 0. 엔진 우선 가드 — 이미 live(엔진 실제 보고)면 재구성 건너뜀
 try {
   const existing = JSON.parse(readFileSync(OUT_PATH, 'utf8'));
-  if (existing.engine_status === 'live') {
-    console.log('SKIP: engine_status=live — 엔진 실보고 우선, 폴백 재구성 건너뜀');
+  if (existing.engine_status === 'live' || existing.source === 'engine_state') {
+    console.log('SKIP: 엔진 상태 기반 보유(scripts/sync_engine_holdings.py) 우선 — 폴백 재구성 건너뜀');
     process.exit(0);
   }
 } catch { /* 파일 없음/파싱 실패 — 재구성 진행 */ }

@@ -30,7 +30,11 @@ if [ ! -d "$PROJECT_ROOT" ]; then
 fi
 cd "$PROJECT_ROOT" || exit 1
 
-# 변경 감지 — 엔진이 새로 쓴 게 없으면 즉시 종료 (watchdog 호출 시 대부분 이 경로)
+# 엔진 실제 보유 반영 [2026-12-04] — 엔진은 이 파일을 쓰지 않는다(§9 미구현). 엔진 상태 파일을 읽어 만든다.
+# 내용이 달라졌을 때만 파일이 바뀐다. 실패해도 기존 파일로 진행.
+python3 scripts/sync_engine_holdings.py 2>&1 | tail -1 || log "WARN: 엔진 보유 반영 실패 — 기존 파일로 진행"
+
+# 변경 감지 — 새로 바뀐 게 없으면 즉시 종료 (watchdog 호출 시 대부분 이 경로)
 if git diff --quiet -- "$HOLDINGS_FILE" && [ -z "$(git ls-files --others --exclude-standard -- "$HOLDINGS_FILE")" ]; then
   log "변경 없음 — 종료"
   exit 0
