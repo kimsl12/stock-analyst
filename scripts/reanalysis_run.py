@@ -198,13 +198,22 @@ def resolve(ticker):
 
 def collect_quote(t, info, today):
     hist = t.history(period="1mo")
+    raw_last_date = None
     if hist is not None and len(hist):
+        raw_last_date = str(hist.index[-1])[:10]
         hist = hist.dropna(subset=["High", "Low", "Close"])  # 한국 종목 마지막 행 NaN 제거
     price = g(info, "currentPrice", "regularMarketPrice")
     if price is None and hist is not None and len(hist):
         price = round(float(hist["Close"].iloc[-1]), 2)
-    lo52, hi52 = g(info, "fiftyTwoWeekLow"), g(info, "fiftyTwoWeekHigh")
     notes = []
+    price_date = str(hist.index[-1])[:10] if (hist is not None and len(hist)) else today
+    # 한국 종목: 당일 일봉이 NaN 이라 지워지면 날짜는 전일로 남지만 info 가격은 당일 종가다 → 날짜를 당일로 맞춘다
+    if (raw_last_date and raw_last_date > price_date and price is not None
+            and abs(price - float(hist["Close"].iloc[-1])) > 1e-6):
+        notes.append(f"price_as_of: 일봉 {raw_last_date} 행이 비어 있어 info 가격({price})을 {raw_last_date} 종가로 표기"
+                     f" (직전 유효 일봉 {price_date} 종가 {float(hist['Close'].iloc[-1])}; ATR 은 {price_date} 까지)")
+        price_date = raw_last_date
+    lo52, hi52 = g(info, "fiftyTwoWeekLow"), g(info, "fiftyTwoWeekHigh")
     year = {}
 
     def year_extreme(col, fn):
@@ -371,7 +380,7 @@ def collect_quote(t, info, today):
         "industry": g(info, "industry"),
         "quote_type": quote_type,
         "artifact_notes": notes,
-        "_price_date": str(hist.index[-1])[:10] if (hist is not None and len(hist)) else today,
+        "_price_date": price_date,
     }
 
 
