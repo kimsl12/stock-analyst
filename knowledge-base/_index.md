@@ -368,6 +368,12 @@ SUPPLY_CHAIN_PLACEHOLDER
 > **[2026-11-25 정정 안내]** 아래 KB 업데이트 이력 표의 과거 날짜 행은 이력 보존 원문이다. 이 가운데 '셧다운 블랙아웃·9·10월 BLS 미발표' 서술은 `macro/us_economy.md` 상단 2026-11-25 정정 블록으로 대체됨.
 
 | 날짜 | 파일 | 변경 | 레코드 |
+| 2026-12-04 | `industry/consumer_retail.md` | 6개월 공백 전면 갱신 — FRED 10월 소비지표, 3분기 실적(WMT 가이던스 상향·TGT 관세환급·쿠팡 3분기 연속 적자), 관세 Section 301 전환, K-뷰티 11월 +52.8%, 홈플러스 반사이익 | +26 |
+| 2026-12-04 | `industry/luxury.md` | 전면 재작성: Bain 2026-11(€367B, +3% CC), 3Q 실적(LVMH·Hermès·Kering·Richemont·Prada·Moncler·Tapestry), 주얼리·시계 vs 가죽·패션 분화, 중국 재악화·미국 AI 자산효과 리스크, 관세 15% 상한, 한국 백화점·호텔신라·현대백화점 3Q | +31 |
+| 2026-12-04 | `industry/food_agriculture.md` | 6개월 공백 전면 재작성: 곡물 반락·11월 WASDE 대두 재고 300mn, FAO 133.9, 강한 엘니뇨·인도 몬순 11년 최약, 코코아 +37%, Bayer 승소, CTVA 분사 후 가이던스 쇼크, Deere FY27 회복, K-푸드 122.9억달러 최고 | +24 |
+| 2026-12-04 | `industry/logistics.md` | 6개월 공백 전면 재작성 — 컨테이너 운임 2차 호황(WCI YoY +123%)과 해운 3Q 기록 실적, 수에즈 복귀·2027 1분기 수입 감소로 피크 통과 국면, 한국 조선 주가 YTD -35~-56%, FRED 화물지표·yfinance 25종 검증 | +23 |
+| 2026-12-04 | `industry/infrastructure.md` | 6개월 공백 전면 재작성 — 미 건설지출 DC 편중(DC $105.2B +94%, 총 -1.1%), IIJA 12/11 단기연장, 3Q E&C·전력장비 백로그 사상최대 vs 주가 고점 대비 -13~67%, 모기지 7.21%·HMI 25, 2027 국내 수주 251.7조 vs 해외수주 반토막 | +37 |
+| 2026-12-04 | `industry/education.md` | 6개월 공백 전면 재작성 — 에듀테크·고등교육·중국 교육·출판 Q3 실적, OBBBA 학자금 정책, AI 3강 교사 무료화, 한국 사교육비·2027 수능 N수생, yfinance 주가 검증 | +24 |
 | 2026-12-02 | `industry/bio_pharma.md` | **6개월 만에 전면 재작성: Novo 가이던스 3번 상향(Wegovy 알약 DKK 5.39B) vs Lilly $91~92B, 관세 발효했으나 MFN 26개사 면제** -- BIOSECURE OMB 목록 12/18, XBI YTD +32%(8월 고점 후 조정), 셀트리온 Q3 OP +74%인데 삼바 -23%·알테오젠 -46%, 10Y 4.93% 역풍, 구판 단위 오기 정정 | +22 |
 | 2026-12-02 | `industry/healthcare_service.md` | **6개월 공백 전면 재작성: CRUSH 규칙(RADV 2018 소급)으로 11/18 관리의료 급락, Q3 가이던스 상향 랠리(UNH ≥$20.50·HUM Star 93%), CVS 분할** -- 의료기기 하향 사이클(BSX YTD -53%·SYK·ISRG), 진단 DGX/LH +50%, HIMS -52%, ACA 가입 23.1M | +33 |
 | 2026-12-02 | `industry/banking_capital.md` | **6개월 공백 재작성 -- 美 은행 Q3 이익 견조·주가 조정, 한국 지주 3Q 누적 17조+ 최대 vs 증권 급랭** -- FRED T10Y2Y 0.19%p 베어 플래트닝·HY 3.60%, JPM NII 가이던스 $106.2B 상향, BAC 규제비용 $1.2B, BDC 환매 12.1%·7개 게이트, 스트레스테스트 전원 통과·SCB 동결, 거래대금 -41.7%·KOSPI 고점 -42%, BOK 3.00%(11/26 미검증) | +33 |

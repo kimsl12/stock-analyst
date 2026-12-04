@@ -1,325 +1,305 @@
 ---
-updated: 2026-06-01
-valid_until: 2026-06-08
+updated: 2026-12-04
+valid_until: 2027-01-03
 sector: food_agriculture
 sources:
-  - https://www.usda.gov/oce/commodity/wasde/wasde0526v2.pdf
-  - https://igrownews.com/latest-wasde-report/
-  - https://www.morningagclips.com/may-12-wasde-report-offers-first-look-at-2026-27-ending-stocks/
-  - https://www.hoosieragtoday.com/2026/05/12/wasde-may-2026/
-  - https://www.cmegroup.com/markets/agriculture/grains/corn.quotes.html
-  - https://tradingeconomics.com/commodity/corn
-  - https://tradingeconomics.com/commodity/cocoa
-  - https://www.foodnavigator.com/Article/2025/12/10/cocoa-coffee-sugar-is-the-commodity-crisis-ending/
-  - https://blogs.worldbank.org/en/opendata/-beverage-prices-moderate-as-coffee-and-cocoa-supply-recover
-  - https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml
-  - https://iri.columbia.edu/our-expertise/climate/forecasts/enso/current/
-  - https://www.mining.com/web/nitrogen-surge-to-lift-cf-nutrien-earnings-mosaic-faces-headwinds/
-  - https://discoveryalert.com.au/nitrogen-fertilizer-prices-cf-industries-nutrien-earnings/
-  - https://www.fool.com/earnings/call-transcripts/2026/05/21/deere-de-q2-2026-earnings-call-transcript/
-  - https://finance.biggo.com/news/US_DE_2026-05-21
-  - https://www.global-agriculture.com/crop-protection/corteva-posts-4-9-billion-net-sales-as-seed-and-crop-protection-businesses-expand-in-q1-2026/
-  - https://www.stocktitan.net/sec-filings/CTVA/8-k-corteva-inc-reports-material-event-9801591a903c.html
-  - https://seekingalpha.com/article/4902690-tyson-foods-inc-2026-q2-results-earnings-call-presentation
-  - https://www.stocktitan.net/sec-filings/TSN/8-k-tyson-foods-inc-reports-material-event-ad9309fdc09b.html
-  - https://www.cnbc.com/2026/05/18/us-china-announce-deals-after-trump-xi-summit.html
-  - https://farmpolicynews.illinois.edu/2026/05/china-to-buy-17-billion-in-us-farm-goods-annually/
-  - https://www.world-grain.com/articles/22770-white-house-expands-trade-deal-with-china
-  - https://thelensnola.org/2026/05/08/supreme-court-roundup-glyphosate-bayer-lawsuit/
-  - https://cen.acs.org/environment/pesticides/monsanto-durnell-supreme-court-roundup-glyphosate/104/web/2026/04
-  - https://www.bayer.com/en/us/news-stories/us-supreme-court-decision
-  - https://www.greenqueen.com.hk/beyond-meat-stock-delisting-nasdaq-deficiency-letter-share-price/
-  - https://meatingplace.com/beyond-meat-threatened-with-nasdaq-delisting/
-  - https://www.korea.kr/briefing/pressReleaseView.do?newsId=156752670&call_from=rsslink
-  - https://foodnews.news/news/article.html?no=1598949
-  - https://moneyrecipe.blog/26-05-k-food-export-preview/
+  - yfinance (ZC=F, ZS=F, ZW=F, KE=F, ZM=F, ZL=F, CC=F, KC=F, SB=F, HE=F, LE=F, 관련 주가 2026-12-03~04 종가)
+  - FRED (CPIUFDSL, CUSR0000SAF11, CUSR0000SEFV — 2026-10 관측치)
+  - https://esmis.nal.usda.gov/sites/default/release-files/796142/wasde1126.pdf
+  - https://www.dtnpf.com/agriculture/web/AG/news/article/2026/11/10/usda-releases-november-crop-wasde
+  - https://www.rfdtv.com/usda-lowers-corn-production-forecast-raises-soybean-outlook-in-november-wasde-report
+  - https://www.agweb.com/news/usda-surprises-markets-cuts-corn-yield-and-grain-ending-stocks
+  - https://www.global-agriculture.com/global-agriculture/fao-food-price-index-falls-for-a-third-month-as-sugar-prices-surge/
+  - https://wikifarmer.com/library/en/article/fao-food-price-index-october-2026
+  - https://www.fox10tv.com/2026/11/12/el-nio-continues-strengthen-what-it-could-mean-gulf-coast-heading-into-2027/
+  - https://watchers.news/2026/11/22/strong-el-nino-reinforces-above-normal-winter-precipitation-outlook-across-southern-and-eastern-u-s/
+  - https://www.businesstoday.in/india/story/biggest-drop-since-2009-rice-output-faces-10-mn-tonne-slump-amid-rainfall-deficit-el-nino-risk-556455-2026-09-18
+  - https://india.mongabay.com/short-article/2026/09/kharif-sowing-deficit-narrows-but-el-nino-remains-a-risk/
+  - https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/111326-conab-lifts-brazil-2026-27-soybean-oil-export-forecast-to-18-mil-mt
+  - https://www.global-agriculture.com/latam-agriculture/brazil-set-for-record-soybean-and-corn-crop-in-2026-27-conab-says/
+  - https://tradingeconomics.com/commodity/cocoa/news/600828
+  - https://www.webull.com/news/15974379173703680
+  - https://www.cgiar.org/news-events/news/iran-wars-impacts-global-fertilizer-markets-and-food-production
+  - https://www.agnavigator.com/Article/2026/11/05/nitrogen-market-update-cf-industries-reports-q3-2026-results/
+  - https://zacks.com/stock/news/3024516/cf-q3-earnings-miss-estimates-as-higher-costs-offset-sales-gains
+  - https://investingnews.com/nutrien-reports-third-quarter-2026-results/
+  - https://quartr.com/events/nutrien-ltd-ntr-q3-2026_3PnKYfVv
+  - https://www.zacks.com/stock/news/3035382/deere-q4-earnings-miss-estimates-on-large-agriculture-weakness
+  - https://www.valuethemarkets.com/news/deere-q4-earnings-2027-outlook
+  - https://247wallst.com/investing/2026/10/02/corteva-just-split-in-two-heres-what-shareholders-own-now/
+  - https://www.fool.com/investing/2026/11/12/why-corteva-stock-dropped-on-thursday/
+  - https://www.scotusblog.com/2026/06/court-rules-for-roundup-maker-in-dispute-over-cancer-warnings-on-pesticide-labels/
+  - https://www.npr.org/2026/06/25/g-s1-120233/supreme-court-monsanto-roundup-decision
+  - https://www.feedstuffs.com/agribusiness-news/tyson-reports-q4-and-fiscal-2026-results
+  - https://www.meatpoultry.com/articles/34331-tyson-tempers-beef-challenges-with-growth-opportunities
+  - https://www.feedstuffs.com/agribusiness-news/adm-sees-operating-profit-growth-across-all-segments-in-2026-q3
+  - https://zacks.com/stock/news/3018849/bg-q3-earnings-beat-on-strong-soybean-and-softseed-results
+  - https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/091626-chinas-soybean-buying-revival-boosts-us-export-outlook-tariffs-cloud-prospects
+  - https://www.larepublica.co/globoeconomia/china-compra-alrededor-de-un-millon-de-toneladas-de-soja-desde-ee-uu-4536631
+  - https://farmpolicynews.illinois.edu/?p=34931
+  - https://www.mafra.go.kr/bbs/home/792/582335/artclView.do
+  - https://www.koreancenter.or.kr/news/articleView.html?idxno=1443146
+  - https://www.inews24.com/view/2023564
+  - https://news.tf.co.kr/read/economy/2389638.htm
+  - https://www.mckinsey.com/featured-insights/charts/glp1s-bite-into-snack-and-drink-sales
+  - https://www.just-food.com/newsletters/impulse-interrupted-snacks-makers-react-to-glp-1s-rise
+  - https://www.bnnbloomberg.ca/business/2026/02/18/big-food-pours-millions-into-rebrands-as-obesity-drugs-reshape-us-demand/
+  - https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayotm-orforglipron-only-glp-1-pill
+  - https://www.nasdaq.com/articles/beyond-meat-implements-reverse-stock-split-regain-nasdaq-compliance
 confidence: high
-last_synced_from_db: 2026-06-01
+last_synced_from_db: 2026-12-04
 ---
 
 # 식품·농업 Knowledge Base
 
-> **커버리지**: CBOT 곡물 선물(밀·옥수수·대두) / Soft commodity(커피·코코아·설탕) / 종자·비료·농기계(CTVA/NTR/MOS/DE/AGCO) / AgTech(정밀농업·수직농장·대체단백질) / 식품가공 대형(TSN/ADM/BG/GIS/KHC/MDLZ) / 한국 식품(CJ제일제당·농심·오리온·삼양식품) / 식량안보·무역(미·중 정상회담 합의·인도 쌀 수출·한국 자급률 19.5%) / 기후·ENSO 영향. **2026-06-01 7일 단기 갱신** — WASDE 5월·미중 정상합의·Deere Q2·엘니뇨 급상승 반영.
+> **커버리지**: CBOT 곡물(옥수수·대두·밀)·축산 선물 / FAO 식품가격지수·미국 식품 CPI / 기후·작황(엘니뇨·인도 몬순·브라질) / 소프트 원자재(코코아·커피·설탕) / 비료·종자·농기계(CF·NTR·MOS·CTVA·VYLR·DE·AGCO·CNH) / 곡물 트레이더·육가공(ADM·BG·TSN) / 미국 포장식품·GLP-1 / K-푸드 수출·한국 라면 3사 / 미중 농산물 무역. **2026-12-04 전면 재작성** — 직전 갱신(2026-06-01) 이후 6개월 공백 해소.
 
 ## ★ CURRENT ★
 
+### 요약 (3줄)
+
+1. **곡물은 8~9월 급등 후 반락**: 9/21 고점(옥수수 543¢·대두 1,328¢) 이후 수확압력으로 내려왔다가 11월 WASDE의 대두 재고 축소(300mn bu)로 12월 초 재반등. 밀은 6/1 대비 -3%로 3대 곡물 중 가장 약하다. [yfinance, USDA WASDE 2026-11-10]
+2. **기후 리스크는 공급 쪽으로 이전 중**: 강한~매우 강한 엘니뇨가 2027년 1~3월까지 지속 확률 >79%, 인도 몬순은 11년 최약, 코트디부아르 코코아 생산 -21~25% 전망. 반면 브라질은 대두 181.6Mt 기록 전망을 유지. [NOAA CPC, Business Today, CONAB]
+3. **기업 실적은 극명한 양극화**: Deere FY27 대형 농기계 회복(+5~15%) 가이던스, CF·삼양식품 강세 vs Corteva 분사 후 가이던스 하향(-20%), Tyson 소고기 적자, Beyond Meat 역분할 후에도 -47%. [각사 IR, yfinance]
+
 ## 1. 곡물 가격 (CBOT·USDA WASDE)
 
-### 1.1 USDA WASDE 2026-05-12 — 2026/27 시즌 첫 전망 [신규]
+### 1.1 CBOT 선물 실측 (yfinance)
 
-- **밀 (Wheat)**: **$6.50/부셸** (전년 대비 **+$1.50** 큰 폭 상향). 미국 밀 생산 **1,561mn 부셸 (-424mn YoY)**, 단수 47.5 부셸/에이커. 가뭄 영향 본격 반영. [USDA WASDE May 2026]
-- **옥수수 (Corn)**: **$4.40/부셸** (+$0.25 상향). 미국 콘 생산 **16.0bn 부셸 (-6% YoY)**, 파종면적 **9,530만 에이커 감소**, 단수 183.0 부셸/에이커
-- **대두 (Soybean)**: **$11.40/부셸** (2025/26 $10.40 → 2026/27 $11.40, **+$1.00**). 대두 생산 4.435bn 부셸 (+173mn, 단수 trend + 수확면적 확대)
-- **해석**: 밀·콘 동반 생산 감소 + 대두만 확장 — 2026/27 글로벌 곡물 재고 **타이트** 전망. 4월 WASDE 대비 **모든 가격 큰 폭 상향** — supply shock 본격화.
+| 품목              | 최근 종가                | 6/1 대비   | 연초 대비 | 52주 범위   | 비고                 |
+| ----------------- | ------------------------ | ---------- | --------- | ----------- | -------------------- |
+| **옥수수 ZC=F**   | **463.75¢/bu** (12/03)   | +4.4%      | +6.0%     | 402~543     | 고점 9/21            |
+| **대두 ZS=F**     | **1,258.25¢/bu** (12/03) | +6.6%      | +22.2%    | 1,023~1,328 | 고점 9/21            |
+| **소맥 SRW ZW=F** | **589.25¢/bu** (12/04)   | -3.2%      | +16.3%    | 506~767     | 고점 8/28            |
+| 소맥 HRW KE=F     | 632.75¢/bu (12/03)       | -2.2%      | +22.9%    | 499~828     |                      |
+| 대두박 ZM=F       | $351.3/st (12/04)        | +7.6%      | +20.7%    | 286~376     | 1개월 +10.3%         |
+| 대두유 ZL=F       | 59.65¢/lb (12/04)        | **-24.6%** | +22.1%    | 47.9~79.1   | 바이오연료 기대 후퇴 |
 
-### 1.2 CBOT 5월말 실거래 — 단기 약세 ★ [신규]
+- **월말 경로 (옥수수/대두/밀, ¢)**: 6월 413/1,117/581 → 8월 515/1,275/756 → 9월 501/1,293/676 → 10월 448/1,222/604 → 11월 440/1,261/560 → 12월 초 464/1,258/589 [yfinance]
+- **해석**: 여름 랠리는 흑해 선박 공격(7월)·엘니뇨 우려가 주도했고, 9월 말 러·우 외교 재개 기대와 미국 수확압력으로 반락. 대두박 강세·대두유 약세는 착유 마진 구성 변화(유지 가치 하락) 신호. [yfinance, S&P Global 2026-07]
 
-| 품목             | 2026-05-28 종가 | 추세                            | 동인                        |
-| ---------------- | --------------- | ------------------------------- | --------------------------- |
-| **옥수수 (7월)** | **~$4.5/bu**    | 3주 저점                        | 무역·지정학 불확실성        |
-| **대두 (7월)**   | **$11.8525/bu** | 6일 중 5일 하락, 5/15 이후 저점 | 미중 합의 후 실제 선적 대기 |
-| **밀 SRW (7월)** | **$6.2250/bu**  | 5일 연속 하락, 5/8 이후 저점    | 글로벌 매도 압박            |
-| **밀 HRW (7월)** | **$6.6975/bu**  | 5일 연속 하락, 3주 저점         |                             |
+### 1.2 USDA WASDE 2026-11-10 (2026/27 시즌)
 
-- **해석**: WASDE는 강세 (특히 밀 +30% 시즌 가격), 그러나 5월말 선물 실거래는 단기 약세. 매크로 트레이딩과 펀더멘털 괴리 — Q3 수확 차질 확인 시 재반등 가능.
+| 품목       | 시즌 평균 농가가격     | 생산                     | 기말재고             | 시장 예상 대비  |
+| ---------- | ---------------------- | ------------------------ | -------------------- | --------------- |
+| **옥수수** | **$4.60/bu** (-$0.10)  | 15.9bn bu (-141mn)       | 1,758mn bu ※         | 예상 1,826 하회 |
+| **대두**   | **$12.10/bu** (+$0.10) | N/A [보고서 원문 미확인] | **300mn bu** (-15mn) | 예상 336 하회   |
+| **밀**     | **$6.20/bu** (-$0.10)  | N/A                      | N/A                  |                 |
 
-### 1.3 Soft Commodities — 베어리시 지속 ★ [업데이트]
+- ※ 옥수수 기말재고는 2차 소스 표 기준(원문 대조 필요). [DTN, RFD-TV, AgWeb, USDA esmis wasde1126]
+- **5월 첫 전망 대비**: 옥수수 $4.40 → $4.60, 대두 $11.40 → $12.10, 밀 $6.50 → $6.20. 밀만 하향 — 5월 가뭄 충격이 예상보다 완화. [KB 2026-06-01, WASDE 2026-11]
+- **차회 WASDE**: 2026-12-10 전후 (확정일 N/A [미확인])
 
-- **Cocoa**: **2026-05-29 $3,923/ton (-4.29% DoD)**. ICE NY 2026-04 초 $3,100~3,360 — 연초 전망 $5,500~7,000 대비 큰 폭 하회. **2026/27까지 잉여 지속** 베어리시. [Trading Economics]
-- **Arabica Coffee**: 2025 +50% 이후 **2026 -13% YoY 전망** 유지, 2027 -5%. 콜롬비아 공급 회복.
-- **Sugar**: **2026 글로벌 잉여** 전망. 단, USDA 식품가격 전망 sugar·sweets 2026 **+6.3%** (4.1~8.4% 신뢰구간) — 원재료와 소매가격 괴리.
-- **해석**: 2024~2025 "Ingredient crunch" 국면 명확히 종료. Mondelez·Hershey·Nestle 원가 완화 호재 본격 — Q2 마진 개선 기대.
+### 1.3 밀·흑해
 
-### 1.4 러시아-우크라이나 식량 영향
+- 11/20 기준 밀은 5개월 저점권, 러시아 10월 해상 곡물 수출 -55.8% YoY가 하단 지지. [Trading Economics 2026-11-20]
+- IKAR 2026/27 러시아 수출 전망 44.5Mt로 하향(8월), 우크라이나 곡물 수출 최대 -12% 하향. 7월 항만·선박 공격으로 단기 급등 이력. [S&P Global 2026-07, 업계 자료]
 
-- 우크라이나 세계 밀 수출 **10%**, 옥수수 수출 **15%**. 러시아 세계 밀 수출 **1위**.
-- 흑해 해상 대안 루트 운영으로 수출량 일부 회복 중. 휴전 진전이 주요 변수.
+## 2. 식품 물가 (FAO·미국 CPI)
 
-### 1.5 ENSO — 엘니뇨 확률 급상승 ★★ [핵심 업데이트]
+### 2.1 FAO 식품가격지수 (FFPI)
 
-- **2026-05 NOAA CPC**: 엘니뇨 **MJJ 82%** (이전 61% → 큰 폭 상승), **12월~2027년 2월 96%**
-- **IRI 플룸 5~7월 98%**, 전체 forecast 구간 **97~98%** — 사상 최고 confidence
-- **물리적 근거**: Niño3.4 +0.9°C 돌파, 다운웰링 켈빈파 +8°C subsurface 확산 중
-- **농업 영향 (5~7월)**:
-  - 남부 북미·중미·캐러비안·유럽·북아프리카 **고온**
-  - 미국 멕시코만·남부 평원 **강우 증가**, 태평양 북서부 **건조**
-  - **인도 몬순 약화** 위험 → 쌀·밀·설탕 생산 차질 우려 (인도 수확 시즌과 직접 충돌)
-  - 브라질 대두는 라니냐 종료 + 다음 시즌 부정적 영향 우려
-- **2026~2027 사상 최고 따뜻한 해 가능성** — 글로벌 곡물·소프트 commodity 가격 변동성 확대
+- **2026년 10월 133.9p** (9월 대비 -1.6p, -1.2%), **전년 대비 +5.9%** [FAO 2026-11-06, Global Agriculture]
+  - 설탕 121.3 (+6.6%, **4개월 연속 상승**, 2024-12 이후 최고)
+  - 식물성유 199.2 (+0.3%)
+  - 곡물 -4.5%, 쌀 +1.6% (인도 작황 우려)
+  - 육류 -1.2%
+- **11월분**: N/A [2026-12-04 발표 예정, 수집 시점 미공개]
+- **주의**: "11월 3개월 연속 하락 125.1" 기사는 **2025년 11월** 수치 — 2026과 혼동 금지.
 
-## 2. 농업 (종자·비료·농기계)
+### 2.2 미국 식품 CPI [FRED]
 
-### 2.1 비료 — Q1 어닝 호조 ★ [업데이트]
+| 시리즈                      | 2026-10 | 전월 대비 | 2026-09 전년 대비 |
+| --------------------------- | ------- | --------- | ----------------- |
+| 식품 전체 (CPIUFDSL)        | 352.134 | +0.47%    | +2.45%            |
+| 가정내 식품 (CUSR0000SAF11) | 322.535 | +0.44%    | +1.77%            |
+| 외식 (CUSR0000SEFV)         | 400.850 | +0.52%    | N/A               |
 
-- **시장 환경**: 중동 가스 공급 차질 + 중국 인산염 수출 150만톤 감소 → 질소(요소·UAN) 가격 급등 지속
-- **CF Industries + Nutrien Q1 2026 합산 순이익 **$619M** (전년 $388M, **+60% YoY\*\*)
-  - 천연가스 원가 우위 + 글로벌 질소 공급 타이트가 모두 작동
-  - **RBC: "Q2 어닝 효과 더 클 것"** — 가격 상승 lag 반영 본격화 예상
-- **CF Industries (CF)** — 질소 (암모니아·요소)
-  - Q1 2026 EPS 컨센 $2.08 (이전 $1.81 상향). Henry Hub 저원가 미국 가스 활용.
-- **Nutrien (NTR)** — 세계 최대 칼륨 생산자
-  - Q1 어닝 호조. 캐나다 증산으로 러시아·벨라루스 제재 공백 메꿈. Buy 업그레이드 유지.
-- **Mosaic (MOS)** — 인산·칼륨
-  - 5/11 발표. **황·암모니아 비용 마진 압박** 지속, 인산 가격 firm.
-  - 브라질 세그먼트 신흥시장 성장 엔진 유지.
+- 2025-10 관측치가 FRED에 없어(당시 정부 셧다운 결측) 10월 전년비는 산출 불가. [FRED, 관측일 2026-10-01]
+- 10월 전월비 +0.4~0.5%로 가속 — 연율 5%대 페이스. 비료·운임 원가의 지연 전가 가능성. [FRED 계산]
 
-### 2.2 종자·농화학 — Corteva Q1 호조 + Vylor 분사 ★ [신규]
+## 3. 기후·작황
 
-- **Corteva (CTVA)** — 종자·작물보호
-  - **Q1 2026 매출 $4.90B (+11% YoY, organic +7%)**
-    - Seed +12% (organic +9%, 가격·믹스 +3% 전 지역)
-    - Crop Protection +10% (organic +4%, 가격 -2% 라틴아메리카, 볼륨 +6%)
-  - **FY26 가이던스 유지**: Operating EBITDA **$4.0~4.2B**, Operating EPS **$3.45~3.70**
-  - **★ Vylor 종자·유전 사업 4Q 2026 분사 on track** — 신규 catalyst, 종자 freedom-to-operate 확보 + 면화 trait 진출 후속
-- **Bayer (BAYN.DE)** — Roundup 대법원 ★★ [핵심 업데이트]
-  - **Monsanto v. Durnell** 대법원 구두변론 2026-04~05 진행 완료
-  - **쟁점**: FIFRA가 state-law failure-to-warn 청구를 preempt 하는가
-  - **SCOTUS 분열 양상** (구두변론 보도 기준)
-  - **2026 회기 종료 = 6월 본안 판결 예상** — Bayer 최대 catalyst, 연방 preemption 인정 시 **수만 건 소송 일괄 차단**
+### 3.1 ENSO — 강한 엘니뇨 정점 국면
 
-### 2.3 농기계 — Deere Q2 강세 + "사이클 바닥" 재확인 ★★ [신규]
+- **NOAA CPC 2026-11-12**: 엘니뇨 강화 지속, 강~매우 강 엘니뇨가 2027년 1~3월까지 지속될 확률 **>79%**. 2027년 봄 약화 개시 예상. [Fox10, NOAA CPC]
+- Niño3.4 +2.5°C 이상(매우 강) 확률은 OND·NDJ 약 **60%** (10월 83%/70%에서 하향) — 강도 정점은 확인 단계. [Watchers.news 2026-11-22]
+- 차회 진단: **2026-12-10**
+- **농업 경로**: 미국 남부·동부 겨울 강수 증가(겨울밀 토양수분 유리) / 인도·동남아·호주 건조 / 서아프리카 코코아 생산 감소 / 브라질 남부 다습·북부 건조 위험
 
-- **Deere (DE) Q2 FY26 (2026-05-21)**
-  - 순이익 **$1.773B**, EPS **$6.55** (전년 $1.804B $6.64)
-  - 매출 **$13.369B (+5% YoY)**
-  - 세그먼트:
-    - **Production & Precision Ag**: 매출 -14%, OP -39% (대형 농기계 다운사이클)
-    - **Small Ag & Turf**: +16% OP 마진 개선
-    - **Construction & Forestry**: **+29% $3.79B** — 인프라·데이터센터 수요 폭발
-  - **FY26 가이던스**:
-    - 순이익 **$4.5~5.0B** 유지
-    - 미국·캐나다 대형 농기계 수요 **-15~20%** (downturn 명시)
-    - Small Ag & Turf flat~+5%
-    - **C&F 매출 +20% 상향** (이전 +5~10%)
-  - **CFO Brent Norwood: "Large Ag 2026이 사이클 바닥, 2027 회복"** 명시적 가이던스 ★
-- **CNH (CNHI)·AGCO (AGCO)**: 동반 2026 부진. AGCO 상반기 deliberate underproduction 지속.
-- **매크로**: USDA 2026 미국 net farm income $153.4B (-0.7% YoY) — 농가 소득 약세 농기계 수요 압박 지속
+### 3.2 인도 몬순 — 11년 최약
 
-## 3. 농업테크 (AgTech)
+- IMD 평년 이하 예보, 누적 강수 **-13~-15%** (8~9월 기준), 일부 주 -42% [Mongabay, Business Today 2026-09]
+- 2026/27 쌀 생산 **약 -10Mt** 우려 (전년 기록 154Mt), 수출가격 1년+ 최고. 대규모 재고로 수출 제한은 아직 미발동 [Business Today, Reuters 인용]
+- 설탕 수출 금지 2026/27 유지 전망 → FAO 설탕지수 4개월 상승과 정합 [Free Press Journal, FAO]
+- 9월 이후 최종 강수·작황 확정치: N/A [미수집]
 
-### 3.1 정밀농업 — 구조적 성장 유지
+### 3.3 브라질 — 대두 기록 전망 유지
 
-- **시장 규모**: 2025 $9.5B → 2031 **$17.29B** (CAGR **10.5%**)
-- **자율 농기계** CAGR **>15%** (2025~2033)
-- **Big 3 점유율**: Deere+AGCO+CNH 합산 **~60%**, 연매출 $20B+
-- **핵심 플랫폼**: Climate FieldView (Bayer), John Deere Operations Center, Trimble agriculture
-- **Deere**: CES 2026 배터리 전기 자율 트랙터 프로토타입 공개 — 과수원·포도원 2026 배치. 기술 도입 농가 생산성 +15~20%
-- **투자 시사**: Deere 대형 ag 다운사이클이나 정밀농업 ARR + Construction +29%로 헤지
+- **CONAB 2차 조사(2026-11-13)**: 대두 **181.6Mt** (+0.7%), 수출 118Mt, 파종 49.3Mha(+1.4%, 엘니뇨 불확실성으로 확장 제한), 착유 63.87Mt, 대두유 수출 1.8Mt [S&P Global, CONAB]
+- 전체 곡물 366.1Mt (10월 367.1Mt에서 소폭 하향, 기록) [Folha PE, Rio Times]
 
-### 3.2 수직농장 — 구조조정 잔존
+### 3.4 소프트 원자재 — 코코아 재반등
 
-- 2025년에만 14건 파산. Plenty (Chapter 11 후 5월말 exit), Bowery 셧다운, AeroFarms 재구조화, AppHarvest 청산
-- 누적 투자자 손실 **$2.7B**
-- 생존자: Gotham Greens, Little Leaf Farms, 80 Acres/Soli Organic — 리테일·푸드서비스 수요 확정 후 스케일
-- 구조적 문제: 에너지 비용 + 프리미엄 수요 약화 + 수율 리스크
+| 품목            | 최근 종가 (12/03) | 6/1 대비   | 연초 대비  | 동인                               |
+| --------------- | ----------------- | ---------- | ---------- | ---------------------------------- |
+| **코코아 CC=F** | **$5,349/t**      | **+37%**   | -8.9%      | 2월 저점 $2,798 → 8/31 고점 $6,650 |
+| 아라비카 KC=F   | 270.6¢/lb         | +3.8%      | **-24.3%** | 공급 회복                          |
+| 설탕 SB=F       | 18.15¢/lb         | **+25.6%** | +24.3%     | 인도 감산·수출 금지                |
 
-### 3.3 대체 단백질
+- 코트디부아르 10/1~11/22 항구 반입 **-47% YoY** (330,843t), 기상청은 엘니뇨로 2026/27 생산 **-21~25%** 전망. 반면 거래소 인증 재고 2.5년 최고로 상하방 혼재. [Trading Economics 2026-11-12, Barchart/Webull]
+- **함의**: 6월 KB의 "원재료 위기 종료" 판단은 코코아·설탕에서 **반전**. 제과(HSY·MDLZ) 원가 완화 기대는 2027 상반기로 이연. 커피만 하락 추세 유지.
 
-- **Beyond Meat (BYND)** ★ [업데이트]
-  - **2026-03-04 Nasdaq 상장폐지 경고서** 수령 ($1 미만 30일 초과)
-  - **180일 = 2026-08-31 deadline**: 최소 10영업일 연속 $1 이상 종가 회복 필요
-  - **Reverse stock split** 검토 발표 — 가능성 점증
-  - 2025 매출 $275.5M (YoY -15.6%), Q4 GM 2.3%, 자본잠식 -$784M
-- **Oatly (OTLY)**: 첫 full-year positive adjusted EBITDA. 2025 매출 $862.5M (+4.7%), GM ~32%. 흑자 전환 기대.
-- **시장**: plant-based meat 세부 secular decline, 전체 비건 식품은 2032 $49.6B (CAGR 11.8%) 성장
+## 4. 비료·종자·농기계
 
-## 4. 식품가공·대형 F&B
+### 4.1 비료 — 호르무즈 충격의 잔여 효과
 
-### 4.1 미국 곡물 트레이더·육가공
+- **이란 전쟁·호르무즈 차질**: 연 21Mt 요소 수출능력 차단, 4월까지 요소 **약 2배**, DAP **약 +35%**. 이후 정점 대비 하락했으나 중동 요소 수출은 약 절반 수준. [CGIAR, CF Q3 콜]
+- **CF Industries (CF)** Q3 2026 (11/4): 매출 $1.86B(전년 $1.66B), 순이익 $436M, EPS $2.87(컨센 $2.93 -2% 미달), 조정 EBITDA $833M. Yazoo City 정전으로 요소 판매 127kt(전년 384kt). 9개월 순이익 $1.78B. **주가 $120.24, 연초 대비 +53%** [AgNavigator, Zacks, yfinance]
+- **Nutrien (NTR)** Q3 2026 (11/5): 매출 $6.06B(+1%), 순이익 $288M(-39%), 조정 EBITDA $1.31B(-8%), 조정 EPS $0.61(컨센 $0.66~0.74 미달). 칼륨 물량 기록·EBITDA $730M. FY26 칼륨 14.3~14.8Mt·질소 9.3~9.7Mt **상향**, 인산 하향. 글로벌 칼륨 출하 2027 **75~79Mt** 전망. 주가 $69.26 [Investing News, Quartr, yfinance]
+- **Mosaic (MOS)**: 황 공급 차질로 인산 원가 압박(5월). Q3 2026 상세 N/A [미수집]. 주가 $21.88, 1개월 +18.8%·연초 -10.2% [Bloomberg 2026-05, yfinance]
 
-- **Tyson Foods (TSN) Q2 FY26 (2026-05-11)** ★ [신규]
-  - 매출 **$13.653B (+4.4% YoY)**. 전년 법적 충당 제외 시 +1.8%
-  - GAAP OP **$435M** (+$335M YoY)
-  - **Adj EPS $0.87** (컨센 $0.78 beat **+11.5%**)
-  - 세그먼트:
-    - 치킨 OP **$505M**, OPM **11.8%** (사료비 하락 효과 지속)
-    - Prepared Foods OP $348M, OPM **13.9%**
-  - **FY26 Adj OP 가이던스 $100M 상향 → $2.2~2.4B** ★
-- **ADM**: $750M 비용 절감 + SAF 바이오연료 pivot 진행
-- **Bunge (BG)**: 합병 후 글로벌 다각화로 outperform
+### 4.2 종자·작물보호 — Vylor 분사, Bayer 승소
 
-### 4.2 미국 대형 Packaged Food — 2026 구조적 역풍 지속
+- **Corteva 분사 완료 (2026-10-01)**: 종자·유전 사업 **Vylor(VYLR)** 분리 상장, 9/24 기준일 주주에 배정. 분사 당일 CTVA 표면 -84%는 가치 이전에 따른 기술적 하락. [Corteva, 247wallst]
+- **CTVA(잔존 작물보호) Q3 쇼크 (11/12)**: 하루 **-19.8% → $9.74**. 2026 조정 프로포마 EBITDA **$1.1~1.125B**, EPS **$0.76~0.80**로 하향, **브라질 유기 매출 -31%**. 현재 **$8.29** (1개월 -29.8%). VYLR 약 $72. [Motley Fool, RTTNews, yfinance]
+- **법적 리스크**: 15개 주+괌이 분사를 PFAS 채권자 회피용 사기적 양도로 인디애나에서 제소. [Benzinga]
+- **Bayer — SCOTUS Monsanto v. Durnell (2026-06-25)**: **7-2 Monsanto 승소** (Kavanaugh 집필). FIFRA가 주법 경고의무 위반 청구를 명시적으로 선점 → 유사 수천 건 Roundup 소송 종결 가능성. 선점 원칙이 연방 제품 규제 산업 전반으로 확장될 소지. [SCOTUSblog, NPR, Iowa State CALT]
 
-| 기업                    | 상황                                                                                 |
-| ----------------------- | ------------------------------------------------------------------------------------ |
-| **General Mills (GIS)** | Q1 FY26 매출 -7% YoY. 가격 인하·광고로 예산 민감 소비자 타겟. 52주 신저가 권역 유지. |
-| **Kraft Heinz (KHC)**   | 오가닉 매출 -2.4%, 북미 -2.9% 볼륨 -4.2%. 연간 가이던스 하향.                        |
-| **Mondelez (MDLZ)**     | Cocoa $3,923 하락 **원가 호재 본격** — Q2~Q3 마진 개선 catalyst.                     |
-| **Kellanova (K)**       | Mars 인수 진행. Trump MAHA 영양 규제 리스크.                                         |
-| **Campbell·McCormick**  | 저소득층 약화 실적 압박 지속                                                         |
+### 4.3 농기계 — Deere "2026 바닥 → 2027 회복" 현실화
 
-- **구조적 배경**: MAHA 영양 개혁 + GLP-1 수요 전환 + 프리미엄 민감 수요 약화
-- **2026 호재**: Cocoa·Coffee·Sugar 동반 하락 → 베이커리·제과·음료 원재료 부담 완화 본격
+- **Deere (DE) Q4 FY26 (2026-11-25)**: 매출 $12.115B(-2%), EPS $3.89(컨센 $4.07 미달) [Zacks, Benzinga]
+  - 생산·정밀농업(PPA) 매출 -15% $4.018B, 영업이익 -33% $406M
+  - 소형농업·잔디 +10% $2.703B / 건설·임업 +12% $3.793B
+  - 금융서비스 순이익 -21% $231M (대손충당금 증가)
+  - **FY26 순이익 $4.86B, EPS $17.95** (관세 환급 $383M 포함 — 비반복)
+- **FY27 가이던스**: 순이익 **$4.50~5.25B** (일회성 연금정산 $250~400M 포함), PPA 매출 **+5~15%**, 영업마진 12.5~14.5%, **미·캐나다 대형 농기계 산업 +5~15%**, 유럽 0~-5% [Value the Markets, Zacks]
+- 주가 **$665.79, 연초 대비 +43.8%** — 회복 기대 선반영. CNH $12.36(연초 +33.5%), AGCO $106.29(+1.5%) [yfinance]
+- **농가소득**: USDA ERS 9월 2026 순농가소득 **$158.4B** (-$4.3B YoY, 2월 전망 대비 +$5B 상향), 정부 직접지급 +$19.5B, 생산비 $492.8B(+4.5%). 정부 지원이 장비 수요 바닥을 받침. 12월 업데이트 N/A [미수집] [USDA ERS, Farm Policy News]
 
-### 4.3 한국 식품 — 1분기 +3.5% 안정 성장 ★ [신규]
+## 5. 곡물 트레이더·육가공
 
-- **K-Food+ 2026 1분기 수출 $3.35B (+3.5% YoY)** [농식품부]
-  - 농식품(K-Food) **$2.56B (+4.0%)**
-  - **지역별 성장률**:
-    - 중동 GCC **+32.3%** (사우디·UAE 한류 채널 침투)
-    - 중화권 **+14.5%**
-    - 북미 **+6.3%**
-  - **라면 $434.5M (+26.4%)** — 1분기 최대 효자, K-Food 견인 지속
-  - **K-snack** (과자·음료·아이스크림) — 'Healthy Pleasure' (저당·제로·비건) 트렌드 견조 성장
-- **생산 CAPA 확장 ★**
-  - **농심**: 부산 녹산 **연 5억 개 수출전용 공장 2026 완공**
-  - **삼양식품**: 밀양 제2공장 2025-05 가동 → CAPA **19.3억 → 26.2억 개 (+36%)**
-- **2025년 K-Food 총 수출 $12.3B** (사상 최고치, 라면 $1.382B 견인)
-- **종목 시사**:
-  - **삼양식품 (003230)**: 2025 3Q 누적 매출 1조 7,141억, OP 3,850억. 라면 수출 점유 ~60%. 1분기 라면 +26.4%로 모멘텀 지속.
-  - **농심 (004370)**: 2025 3Q 매출 2조 6,319억, OP 1,506억. 부산 신공장 가동 시 수출 capa 큰 폭 증가.
-  - **CJ제일제당 (097950)**: 비비고·햇반 글로벌화.
-  - **오리온 (271560)**: 중국·베트남·러시아 현지화. 초코파이·꼬북칩 글로벌.
-- **2026 전략**: 농심·오리온·삼양 오너 3세 글로벌 신사업 담당. 라면·가공식품 수출 성장 핵심.
+### 5.1 ADM·Bunge
 
-## 5. 식량안보·무역
+- **ADM** Q3 2026: 세전이익 $997M (전년 $147M), 조정 EPS 가이던스 **$5.50~5.80로 상향** (기존 $5.15~5.60). 북미 에탄올 마진 강세, 브라질 바이오연료 정책 지연으로 남미 착유 압박 [Feedstuffs, World Grain]
+- **Bunge (BG)** Q3 2026 (10/29): 조정 EPS **$2.56** (컨센 상회), 대두 가공·정제 EBIT $565M(+18%), Viterra 통합 효과, FY 조정 EPS $9.25~9.75 유지 [Zacks, World Grain]
+- **주가 괴리**: 실적은 양호하나 6/1 대비 ADM -17.5%, BG -27.8% — 대두유 -25% 급락(바이오연료 프리미엄 소멸)·대중 대두 수출 부진 반영 [yfinance]
 
-### 5.1 한국 식량안보 — 구조적 취약
+### 5.2 Tyson — 소고기 사이클 바닥
 
-- **곡물 자급률**: **19.5%** (2021~2023 3년 평균). 세계 7위 곡물 수입국.
-- 품목별: 밀 0.5% / 옥수수 0.7% / 대두 6.6% / 보리류 7.5%
-- **밀 수입선** Top3: 호주 38.1% / 미국 25.4% / 인도 20.6% = **84.1%**
-- **대두 수입선**: 미국+브라질 합산 **93.8%**
-- 리스크: 3대 수출국 의존 + 해상 운송 의존 + 환율·국제가격 100% 연동
-- 대응: 수입선 다변화, 해외 곡물 유통망 확보 (aT)
+- **Q4 FY26 (2026-11-16)**: 매출 $14.59B(+5.2%), 조정 EPS **$0.61 (-47%)**, GAAP EPS -$0.22(구조조정) [Feedstuffs, Crypto Briefing]
+  - 치킨 영업이익 $389M (전년 $562M), Prepared Foods $321M
+  - **소고기 FY26 조정 영업손실 $654M**, Q4 물량 -12.7% (우군 공급 타이트·비현금 감액)
+- **FY27 가이던스**: 매출 **-3.5~-5.5%**, 치킨 영업이익 $1.3~1.6B (FY26 대비 하락). 소고기 가이던스는 소스 간 상충(-$300M~+$175M) — 원문 확인 필요. FY26 53주 vs FY27 52주. [Meat+Poultry, Feedstuffs]
+- 주가 $62.68 (1개월 +11.0%) [yfinance]
 
-### 5.2 미·중 정상회담 합의 — 2026 핵심 catalyst ★★ [신규]
+### 5.3 축산 선물
 
-- **2026-05-17~18 Trump·Xi 베이징 정상회담**:
-  - **중국 2025/26 시즌 미국산 대두 12Mt 구매** (즉시 이행)
-  - **2026~2028 매년 25Mt 미국 대두** 구매 약속 (전년 합의 재확인·확장)
-  - **2028까지 매년 미국 농산물 최소 $17B 구매** (대두 외 추가)
-  - **농산물 관세 인하 합의** — 대두 **-10% 가능** (Reuters 보도)
-  - 중국 미국 소고기 시설 **400+ 재등재** (HPAI 미발생 주 가금류 수입 재개)
-- **시사**:
-  - ADM·BG·CGC 곡물 트레이더 직접 수혜 (CME 수출 spread 정상화)
-  - 단, 관세 인하 **세부 미정** — 실제 선적 모니터링 필수
-  - 브라질 수혜 일부 반납 가능 (2025 중국 수입 90% 점유 → 점진적 정상화)
-- **미국 농산물 무역**: 2025 -$17B 적자 → 2026 -$9B 적자 전망 (합의 효과 반영 시 추가 개선 가능)
+- 돈육 HE=F **58.35¢/lb** (7/28 고점 103.1 대비 -43%, 연초 -30.6% — 근월물 계절성 포함), 생우 LE=F 224.1¢ (6/1 대비 -10%) [yfinance]
+- 해석: 돈육 급락은 Tyson CFO가 언급한 "치킨·돈육 시장 역풍"과 정합 [Feedstuffs]
 
-### 5.3 인도 수출 정책 — 완화 지속
+## 6. 미국 포장식품·GLP-1
 
-- 밀 수출 재개 (2026-02~03): 원밀 250만톤 + 제품 50만톤
-- 설탕 쿼터 50만톤 추가 방출
-- 쌀 (non-basmati): 수출 제한 일부 지속 (글로벌 쌀 수출 40% 점유)
+### 6.1 GLP-1 수요 영향 — 정량 근거
 
-## 6. 기후변화·ESG
+- **미국 체중감량 목적 GLP-1 사용률 11%** (2년 전 3%), 경구제 출시가 추가 확산 요인 [Gallup via Just Food]
+- **Lilly Foundayo(orforglipron) FDA 승인 2026-04-01**, 4/9 미국 출시. 초기 처방은 Novo 경구 Wegovy 대비 열위(2주차 3,707 vs 18,410, Jefferies) [Lilly IR, Fierce Pharma]
+- **카테고리 영향** (도입 6개월 후): 짭짤한 스낵 **-11.5%**, 단 베이커리 -8.5%, 탄산음료 -6.8%, 요거트·신선농산물 소폭 증가 [McKinsey]
+- 섭취 칼로리 약 -40%, 디저트 -84% [PwC via Reuters 2026-02]
+- **충격 규모 추정**: EY 10년간 스낵 매출 최대 $12B 손실 / L.E.K. 2030까지 연 F&B 지출 성장률 -0.3%p (관리 가능) / Mondelez 극단 시나리오에도 10년 물량 한 자릿수 초반 감소 [Bloomberg, L.E.K., Mondaq]
+- **기업 대응**: 소용량 포장·원재료 단순화·단백질/미니밀 (PepsiCo × Sabra·Siete), General Mills 설비투자 최대 +23% [Reuters, BNN Bloomberg]
+- 주가: LLY $1,390.95 (연초 +29.5%), NVO $41.58 (-16.7%) [yfinance]
 
-### 6.1 IPCC — 농업·식품의 구조적 영향
+### 6.2 포장식품 주가 (yfinance, 12/03)
 
-- GHG 배출 농업·임업·토지이용 글로벌 **22%**
-- 2050 +30~40% 증가 (개입 없을 시)
-- 완화: 재조림, 비료 감축, 가축 관리, 재생에너지
+| 종목     | 종가    | 6/1 대비 | 연초 대비  | 코멘트                                          |
+| -------- | ------- | -------- | ---------- | ----------------------------------------------- |
+| **GIS**  | $33.33  | +2.7%    | **-22.1%** | FY26 Q3 유기 매출 -3%, 북미 물량 급감 (2026-03) |
+| KHC      | $25.45  | +11.4%   | +9.7%      | 상세 실적 N/A [연도 표기 불일치로 제외]         |
+| **MDLZ** | $66.46  | +10.7%   | **+27.1%** | 52주 고점 근접                                  |
+| HSY      | $176.96 | -3.5%    | 0.0%       | 코코아 재반등 원가 부담                         |
+| CAG      | $14.79  | +15.4%   | -8.6%      |                                                 |
 
-### 6.2 재생농업 — 탄소 크레딧 시장 확장
+- 가을 분기 실적 상세(GIS FY27 Q1·KHC·HSY Q3): N/A [검색 결과 연도 불명확으로 미반영]
 
-- 무경운: CO2 **-47%**, 작물 윤작: N2O **-23~57%**
-- Indigo Ag 5차 발행, 누적 **2Mt+ CO2** 감축. 110만 크레딧 CAR 검증.
-- ICVCM 2026 첫 승인 — 지속가능농업 탄소크레딧 방법론 2건 CCP 라벨
-- Cargill, Bayer Climate FieldView, Corteva 재생농업 프로그램 확장
+### 6.3 대체 단백질
 
-## 7. 2026 주요 이벤트·리스크
+- **Beyond Meat (BYND)**: 2026-08-13 **1:30 역분할** 발효(분할 전 $0.407 → 환산 약 $12.2), 현재 **$6.50** (6/1 대비 -72%, 분할 후 약 -47%). 상장 유지 확정 여부 N/A [미수집] [Nasdaq, SEC 8-K, yfinance]
 
-### 7.1 주요 일정 [업데이트]
+## 7. K-푸드·한국 식품
 
-- **매월 10일 전후**: USDA WASDE — 차회 2026-06-12 예상
-- **2026-06 (예상)**: SCOTUS Bayer Monsanto v. Durnell **본안 판결** ★★
-- **2026-06~07**: 엘니뇨 본격 발현 — 인도 몬순 모니터링 ★
-- **2026-08-31**: Beyond Meat Nasdaq 상장 유지 deadline
-- **2026 4Q**: Corteva Vylor 종자·유전 사업 분사 ★
-- **2026 하반기**: FDA UPF 통일 정의 제안
-- **2026 연간**: 중국 미국산 대두 25Mt + 농산물 $17B 구매 이행 추적 ★
+### 7.1 수출 — 사상 최고 경신
 
-### 7.2 Catalyst 매트릭스 [업데이트]
+- **K-푸드+ 1~10월 118.8억달러 (+4.9%)**, 9월 **262일 만에 100억달러** 최단기 돌파, **11월 잠정 122.9억달러** 사상 최고 [농식품부, 코리안센터]
+  - 농식품 90.7억달러 (+5.4%), 농산업 28.1억달러 (+3.4%)
+- **라면 1~10월 15.85억달러 (+26.3%)** — 10개월 만에 2025 연간(15.2억) 초과. 중국 3.96억(+23.9%), 미국 2.77억(+29.1%) [aT via 코리안센터]
+- 참고: 6월 KB의 "2025 라면 $1.382B"는 aT 기준 15.2억과 불일치 — aT 수치 우선.
 
-| 구분              | 호재                                                  | 악재                                    |
-| ----------------- | ----------------------------------------------------- | --------------------------------------- |
-| **곡물**          | WASDE 강세 (밀 $6.50 +30%), 미중 합의 ($17B 농산물)   | CBOT 5월말 약세, 엘니뇨 인도 차질       |
-| **비료**          | CF+NTR Q1 +60% YoY, 중동 가스 차질 지속               | Mosaic 황·암모니아 마진 압박            |
-| **농기계**        | Deere C&F +29% +20% 상향, "2027 회복" 가이드          | 대형 ag -15~20%, 농가 소득 -0.7%        |
-| **종자·작물보호** | Corteva Vylor 4Q 분사, FY26 EBITDA $4.0~4.2B          | Bayer SCOTUS 판결 양방향                |
-| **AgTech**        | 정밀농업 CAGR 10.5%, Deere 자율 트랙터                | 수직농장 파산 도미노 잔존               |
-| **식품가공 미국** | Cocoa $3,923 하락 원가 완화, Tyson 가이던스 상향      | MAHA UPF, GLP-1 수요 전환, GIS/KHC 부진 |
-| **K-Food**        | 1Q +3.5%, 라면 +26.4%, 농심 부산공장 / 삼양 +36% capa | 환율, 관세 변수                         |
-| **무역**          | 미중 $17B 합의 + 대두 25Mt + 관세 -10%                | 합의 세부 미정, 실제 선적 추적 필요     |
+### 7.2 라면 3사 3분기 2026 — 해외 vs 국내 원가
 
-### 7.3 투자 관점 정리 [업데이트]
+- **삼양식품 (003230)**: 매출 7,918억원 (+25.3%), 영업이익 **1,962억원 (+49.9%)**, 분기 최대. 해외 비중 80%+, 밀양 2공장 CAPA 26.2억개 [아이뉴스24, 머니투데이]
+- **농심 (004370)**: 영업이익 **497억원 (-8.6%)** — 해외 법인 이익 +60%에도 국내 원부자재·해상운임 부담. 부산 녹산 수출공장 2026 완공 계획 [더팩트, 지디넷]
+- 오뚜기·풀무원도 영업이익 역성장 — "해외 비중이 실적을 가른다" 구도 [지디넷 2026-11-16]
 
-- **구조적 수혜**:
-  - **Deere (DE)** — Construction +29%로 ag 다운사이클 헤지, 2027 회복 가이드
-  - **Corteva (CTVA)** — Vylor 분사 catalyst, FY26 가이던스 유지
-  - **CF Industries / Nutrien** — Q1 +60% YoY, Q2 추가 효과
-  - **Tyson (TSN)** — 치킨 마진 11.8%, FY26 가이던스 상향
-  - **삼양식품·농심** — K-Food 라면 모멘텀 + CAPA 확장
-- **구조적 역풍**:
-  - **Beyond Meat** — 8/31 deadline, reverse split 가능성
-  - **GIS·KHC** — MAHA·저소득층·52주 신저가 권역
-  - **Mosaic** — 황·암모니아 마진 압박
-- **변동성 큰 Catalyst 종목**:
-  - **Bayer** — SCOTUS 6월 판결 양방향
-  - **ADM·BG** — 미중 합의 이행률
-- **매크로 watch**:
-  - **WASDE 2026-06** (다음 발표)
-  - **엘니뇨 본격 발현 시점·인도 몬순**
-  - **미중 대두 실제 선적**
-  - **SCOTUS Bayer 판결**
+### 7.3 한국 식품주 (yfinance, 12/04)
+
+| 종목       | 종가        | 6/1 대비 | 연초 대비 |
+| ---------- | ----------- | -------- | --------- |
+| 삼양식품   | 1,257,000원 | +8.0%    | -1.1%     |
+| 농심       | 351,000원   | -8.1%    | -16.8%    |
+| CJ제일제당 | 186,800원   | -6.7%    | -7.0%     |
+| 오리온     | 113,500원   | -9.9%    | +14.6%    |
+| 오뚜기     | 292,000원   | -12.2%   | -21.9%    |
+
+- 삼양식품은 실적 +50%에도 연초 대비 보합 — 밸류에이션 선반영. 농심은 1개월 -14.2%로 3분기 실적 반영. [yfinance]
+
+### 7.4 한국 식량안보 (구조 변수, 변동 없음)
+
+- 곡물 자급률 19.5% (2021~2023 평균), 밀 0.5%·옥수수 0.7%·대두 6.6%. 밀 수입 호주·미국·인도 84.1%, 대두 미국+브라질 93.8% [KB 2026-06-01 승계]
+- 원재료 국제가격·환율 100% 연동 → 국내 원가 부담이 농심·오뚜기 실적에 직접 반영 중
+
+## 8. 미중 농산물 무역
+
+- **2026-05 베이징 정상회담 합의**: 2026~2028 매년 미국 대두 25Mt, 농산물 연 $17B 이상 구매, 일부 품목 상호 관세 인하 [KB 2026-06-01, NBC]
+- **이행 현황**: 9월 기준 2026/27 대중 대두 성약 **8.98Mt** (USDA via S&P Global), StoneX는 25Mt 대비 50~60% 수준 전망(9월 말). 11/30 백악관 발표 약 1Mt 추가. 브라질이 중국 수입 주도 지속 [S&P Global, La República]
+- 누적 확정치(12월): N/A [USDA 주간 수출판매 원문 미수집]
+- **함의**: 공약 대비 이행 지연 → ADM·BG 주가 부진, 대두유 약세와 함께 트레이더 섹터 할인 요인. 25Mt 달성 여부가 2027 상반기 대두 가격의 핵심 변수.
+
+## 9. 2026-12 ~ 2027-01 주요 일정
+
+- **2026-12-04**: FAO 11월 식품가격지수
+- **2026-12-10**: NOAA ENSO 진단 / USDA WASDE 12월 (전후)
+- **2026-12 초**: USDA ERS 농가소득 업데이트
+- **2027-01 중순**: USDA 연간 작물 생산·분기 재고 (최종 단수 확정)
+- **2027-02**: Nutrien·CF 연간 가이던스, Deere Q1 FY27
+- 상시: 대중 대두 주간 성약, 인도 쌀 수출 정책, 코트디부아르 반입량, Corteva PFAS 소송
+
+## 10. Catalyst 매트릭스
+
+| 구분              | 호재                                                 | 악재                                           |
+| ----------------- | ---------------------------------------------------- | ---------------------------------------------- |
+| **곡물**          | 대두 기말재고 300mn(타이트), 엘니뇨 남반구 리스크    | 브라질 대두 기록 181.6Mt, 대중 수출 지연       |
+| **비료**          | 호르무즈 잔여 차질, NTR 칼륨 물량 상향, CF 연초 +53% | 요소 정점 대비 하락, NTR·CF Q3 컨센 미달       |
+| **농기계**        | Deere FY27 대형 농기계 +5~15%, 정부지급 +$19.5B      | Q4 EPS 미달, 관세 환급 비반복, 주가 선반영     |
+| **종자·작물보호** | Bayer SCOTUS 7-2 승소, Vylor 독립                    | CTVA 가이던스 하향·브라질 -31%, PFAS 소송      |
+| **트레이더**      | ADM 가이던스 상향, BG 실적 상회                      | 대두유 -25%, 주가 -18~-28%                     |
+| **육가공**        | 치킨 이익 여전히 $1.3B+                              | 소고기 적자 $654M, FY27 매출 감소, 돈육 급락   |
+| **포장식품**      | MDLZ 연초 +27%                                       | GLP-1 사용률 11%, 코코아·설탕 재상승, GIS -22% |
+| **K-푸드**        | 수출 122.9억달러 최고, 라면 +26%, 삼양 OP +50%       | 국내 원가·운임(농심 -8.6%)                     |
+
+## 11. 투자 관점 정리
+
+- **구조적 수혜**: Deere(사이클 회복, 단 선반영) / Nutrien(칼륨 물량) / Bayer(소송 리스크 해소) / 삼양식품(해외 80%+) / ADM(가이던스 상향 대비 주가 할인)
+- **구조적 역풍**: Corteva 잔존 법인(브라질·PFAS) / Tyson 소고기 / General Mills(GLP-1·물량) / Beyond Meat
+- **변동성 Catalyst**: 대중 대두 25Mt 이행, 엘니뇨 정점·인도 쌀 수출 정책, 코코아 서아프리카 작황
+- **6월 KB 대비 판단 반전**: (1) 소프트 원자재 약세 → 코코아·설탕 재상승 (2) Bayer 판결 양방향 → 승소 확정 (3) Corteva 분사 호재 → 잔존 법인 가이던스 쇼크 (4) Tyson 가이던스 상향 → 소고기 적자 확대
 
 ---
 
 ## KB 갱신 메타
 
-- **갱신 기준일**: 2026-06-01 (7일 단기 갱신)
-- **다음 갱신 권장**: 2026-06-08 (또는 WASDE 6월 발표·SCOTUS Bayer 판결 시 즉시)
-- **이번 회차 핵심 변화**:
-  1. WASDE 2026/27 시즌 첫 전망 — 밀 +30% / 콘 +6% / 대두 +10% (큰 폭 상향)
-  2. CBOT 5월말 단기 약세 — 펀더멘털·트레이딩 괴리
-  3. 엘니뇨 확률 61% → **82~98% 급상승** — 인도 몬순 직접 위험
-  4. Deere Q2: Construction +29%, FY26 C&F +20% 상향, "2027 회복" 가이드
-  5. CF+NTR Q1 합산 순이익 +60% YoY
-  6. Corteva Vylor 4Q 분사 신규 catalyst
-  7. Tyson FY26 가이던스 상향
-  8. 미·중 정상회담 $17B 합의 + 대두 25Mt + 관세 -10%
-  9. Cocoa $3,923 큰 폭 하락 — 제과·음료 마진 본격 호재
-  10. BYND 2026-08-31 상장 유지 deadline, reverse split 검토
-  11. K-Food+ 1Q +3.5%, 라면 +26.4%
-- **교차검증 기관**: USDA·WASDE·CBOT·NOAA CPC·IRI·World Bank·농식품부·각사 IR·SCOTUS·Reuters
+- **갱신 기준일**: 2026-12-04 (6개월 공백 후 전면 재작성)
+- **다음 갱신 권장**: 2027-01-03 (또는 12/10 WASDE·ENSO, 1월 연간 작물보고서 시 즉시)
+- **데이터 원천**: yfinance(선물·주가 실측), FRED(식품 CPI 관측일 2026-10-01), USDA WASDE·ERS, FAO, NOAA CPC, CONAB, 농식품부·aT, 각사 IR
+- **미수집 항목**: FAO 11월 FFPI(당일 발표), Mosaic Q3 2026, 대중 대두 12월 누적, 인도 몬순 최종치, 포장식품 가을 분기 실적 상세, BYND 상장 유지 확정, Tyson 소고기 FY27 가이던스(소스 상충)
+- **교차검증 기관**: USDA·FAO·NOAA·CONAB·FRED·농식품부·aT·SCOTUS·Reuters·Bloomberg·S&P Global·각사 IR
