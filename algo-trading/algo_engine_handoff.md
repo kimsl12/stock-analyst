@@ -574,6 +574,23 @@ stock_scores.json 의 각 종목에 `sector`(엔진 11종 분류) + `sector_raw`
 - earnings_calendar.json (스키마 동일) — `ticker` 는 stock_scores 유니버스 티커만, `date` 는 빌드일(KST) 이후만 출력. 한 줄에 유니버스 티커가 여럿이면 티커별 1건. 해당 일정이 없으면 `event_count: 0`.
 - earnings_calendar.json 소스 추가 [2026-12-02] (스키마 동일) — 재분석이 종목별로 수집한 다음 실적일(`data.json` 의 `recent.calendar.next_earnings_date`, yfinance·거래소 현지 날짜)을 함께 출력. 이전에는 economic_calendar.md 만 읽어 사실상 상시 0건이었다. `raw` 는 `"{티커} {종목명} 실적 발표 예정 (재분석 수집 {수집일})"` 형식. 수집일은 재분석 주기(7~10일)만큼 묵을 수 있다. 이벤트가 없는 티커는 "실적 임박 아님"이 아니라 "수집분 없음"일 수 있다(12/2 이전 수집 종목·ETF). `events` 는 날짜순 정렬.
 
+**2026-12-04 변경 (사용자 결정):**
+
+- stock_scores.json `score` 의미 변경 — 최신 점수가 아니라 **최근 2회 재분석 점수의 평균**. 최신 점수가 50 미만이거나 이력이 1회뿐이면 최신 그대로. 신규 필드 `score_raw`(최신 점수) · `score_basis`(`avg2` | `latest`), 최상위 `score_method`. `eligible_count` 와 score_changes.json 의 `new_eligible` · `lost_eligible` 도 이 점수 기준. `grade` 는 최신 리포트 등급 그대로. 엔진 코드는 바꿀 것이 없다(같은 `score` 필드를 읽음).
+- macro_regime.json `market_adjustment` 추가 + `position_multiplier` 상한 — 시장 레짐이 리스크오프로 2일 이상 이어지면 배수를 1.0 으로 묶는다. `regime` · 섹터 · `max_holdings` 는 불변.
+
+**엔진이 실제로 읽는 필드 (2026-12-04, `~/QuantTrader/engine/TossKr` 코드 확인):**
+
+| 파일 | 읽는 필드 | 읽지 않는 필드 |
+| --- | --- | --- |
+| macro_regime.json | `regime` · `regime_kr` · `confidence` · `indicators.vix` · `indicators.usd_krw` · `emergency.active` · `favorable_sectors` · `unfavorable_sectors` · `generated_at` | `position_multiplier` · `max_holdings` · `market_adjustment` · `risk_reference` |
+| stock_scores.json | `stocks[].ticker` · `name` · `score` · `grade` · `market` · `stale` · `sector` | 그 외 |
+| score_changes.json | `upgrades` · `downgrades` · `new_eligible` · `lost_eligible` | — |
+| earnings_calendar.json · polymarket_alerts.json | (읽지 않음 — 엔진 Phase 3 예정) | 전부 |
+
+- 가동 중인 슬리브는 데일리픽 하나다(게이트 통과 · 미국 · 미보유 중 점수 1위를 하루 $100 매수). 배수 · 보유 수 상한을 쓰는 코어 모멘텀 슬리브는 꺼져 있어, `position_multiplier` 를 바꿔도 지금은 매매에 반영되지 않는다.
+- 엔진의 실제 보유 · 유예 · 중단 상태는 `~/QuantTrader/engine/TossKr/state/engine_state.json` 에 있다 (SSD 의 `알고리즘 매매` 폴더는 사본 — 상태 파일이 2026-08-01 에서 멈춰 있다).
+
 ---
 
 ## 9. 보유·체결 역방향 계약 — 엔진 → 종목분석 (2026-06-12 신설, 엔진 구현 요청)

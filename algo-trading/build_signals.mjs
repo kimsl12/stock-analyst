@@ -18,6 +18,20 @@ const timestamp = kst.toISOString().replace('T', ' ').slice(0, 19) + ' KST';
 // 연속 충족돼야 halt 확정. 경계(VIX≈18) whipsaw 방지. [2026-08-06 추가]
 const FALSECALM_CONFIRM_DAYS = 2;
 
+// 엔진 전달 점수(stock_scores.json 의 score) = 최근 N회 재분석 점수의 평균 [2026-12-04 사용자 결정]
+// 근거: 회차 간 점수 변화는 이후 수익과 무관(순위상관 ≈ 0)하고 예측력은 점수 수준에만 있다.
+//       한 번의 높은·낮은 채점으로 80선을 넘나들며 매수 → 유예 청산이 반복됐다 (8월 이후 신호 42회 → 2회 평균 19회).
+// 1 로 두면 종전 방식(최신 점수 그대로). 최신 점수가 ENGINE_SCORE_RAW_BELOW 미만이면 평균하지 않는다
+// — 엔진의 "50 미만 즉시 청산"이 늦어지지 않게.
+const ENGINE_SCORE_WINDOW = 2;
+const ENGINE_SCORE_RAW_BELOW = 50;
+
+// 시장 레짐(regime.json) 연동 — 리스크오프가 이 일수 이상 이어지면 position_multiplier 를 상한으로 묶는다 [2026-12-04 사용자 결정]
+// 레짐 이름(regime)·섹터·max_holdings 는 건드리지 않는다. 시장 레짐은 90일에 16번 바뀌어,
+// 이름에 섞으면 엔진의 레짐 전환 규칙이 그만큼 발동한다.
+const RISK_OFF_CONFIRM_DAYS = 2;
+const RISK_OFF_MULTIPLIER_CAP = 1.0;
+
 // ============================================================
 // 1. 매크로 레짐 판정
 // ============================================================
@@ -214,6 +228,23 @@ function buildMacroRegime() {
     }
   }
 
+  // 시장 레짐 연동 (상단 RISK_OFF_* 주석 참조). regime.json 이 3일 넘게 묵었으면 적용하지 않는다.
+  const baseMultiplier = result.position_multiplier;
+  const riskOffConfirmed = riskRegime?.risk_regime === '리스크오프'
+    && (riskRegime.streak_days ?? 0) >= RISK_OFF_CONFIRM_DAYS
+    && ageDays(riskRegime.date) <= 3;
+  const capApplied = riskOffConfirmed && baseMultiplier > RISK_OFF_MULTIPLIER_CAP;
+  if (capApplied) result.position_multiplier = RISK_OFF_MULTIPLIER_CAP;
+  result.market_adjustment = {
+    applied: capApplied,
+    base_multiplier: baseMultiplier,
+    risk_off_cap: RISK_OFF_MULTIPLIER_CAP,
+    risk_off_confirm_days: RISK_OFF_CONFIRM_DAYS,
+    risk_regime: riskRegime?.risk_regime ?? null,
+    streak_days: riskRegime?.streak_days ?? null,
+    as_of: riskRegime?.date ?? null,
+  };
+
   // F&G
   const fgPath = join(ROOT, 'knowledge-base/market/fear_greed.json');
   if (existsSync(fgPath)) {
@@ -284,6 +315,16 @@ function buildStockScores() {
       analysisDate = analysisDate ?? sc.analysis_date;
     }
 
+    // 엔진 전달 점수 — 최근 ENGINE_SCORE_WINDOW 회 평균 (상단 주석 참조). score_raw 가 리포트에 찍힌 최신 점수.
+    const raw = score != null ? Number(score) : null;
+    const prior = ENGINE_SCORE_WINDOW > 1
+      ? hist.slice(0, -1).map(h => h.score).filter(x => x != null).map(Number).slice(-(ENGINE_SCORE_WINDOW - 1))
+      : [];
+    const averaged = raw != null && raw >= ENGINE_SCORE_RAW_BELOW && prior.length > 0;
+    const engineScore = averaged
+      ? Math.round(([raw, ...prior].reduce((a, b) => a + b, 0) / (prior.length + 1)) * 10) / 10
+      : raw;
+
     const market = /^\d/.test(String(ticker)) ? 'KRX' : 'US';
     const sec = sectorMap[String(ticker)] ?? null;
     stocks.push({
@@ -292,7 +333,9 @@ function buildStockScores() {
       version,
       sector: sec?.sector ?? null,
       sector_raw: sec?.sector_raw ?? null,
-      score: score != null ? Number(score) : null,
+      score: engineScore,
+      score_raw: raw,
+      score_basis: averaged ? `avg${prior.length + 1}` : 'latest',
       grade: gradeKr ? (GRADE_LETTER[gradeKr] ?? null) : null,
       grade_kr: gradeKr ?? null,
       analysis_date: analysisDate,
@@ -320,6 +363,7 @@ function buildStockScores() {
   const result = {
     generated_at: timestamp,
     source: 'analysis/_history timeline + scorecard_parser (v2, 2026-06-12)',
+    score_method: `score = 최근 ${ENGINE_SCORE_WINDOW}회 재분석 점수 평균 (최신이 ${ENGINE_SCORE_RAW_BELOW} 미만이거나 이력 1회면 최신 그대로). score_raw = 최신 점수`,
     total_count: stocks.length,
     eligible_count: stocks.filter(s => (s.score ?? 0) >= 80 && !s.stale).length,
     kr_eligible_count: stocks.filter(s => (s.score ?? 0) >= 80 && !s.stale && s.market === 'KRX').length,

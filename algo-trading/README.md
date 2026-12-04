@@ -154,6 +154,8 @@ node /Volumes/외장SSD/클로드\ AI\ 폴더/작업폴더/종목분석\ 에이�
 | Stagflation | 3            | 0.7                 | 방어 섹터만, 축소 운영 |
 | FalseCalm   | 0            | 0                   | 전면 중단, 전량 현금   |
 
+**시장 레짐 연동 [2026-12-04]:** 시장 레짐(`knowledge-base/market/regime.json`)이 리스크오프로 2일 이상 이어지면 `position_multiplier` 를 1.0 으로 묶는다(위 표의 값보다 커지지 않게). 레짐 이름·섹터·`max_holdings` 는 그대로다. 적용 여부와 원래 배수는 `market_adjustment` `{applied, base_multiplier, risk_off_cap, risk_off_confirm_days, risk_regime, streak_days, as_of}` 에 남는다. regime.json 이 3일 넘게 묵으면 적용하지 않는다. 상수는 build_signals.mjs 상단 `RISK_OFF_*`.
+
 **긴급 트리거:**
 
 | trigger     | 조건             | action                                    |
@@ -200,13 +202,17 @@ node /Volumes/외장SSD/클로드\ AI\ 폴더/작업폴더/종목분석\ 에이�
 
 | 필드                | 설명                   | 알고 엔진 사용                         |
 | ------------------- | ---------------------- | -------------------------------------- |
-| score               | 0~100 스코어카드 점수  | Gate 1 필터 (>= 80) + 포지션 크기 배수 |
+| score | 엔진 전달 점수 = 최근 2회 재분석 점수 평균 (최신이 50 미만이거나 이력 1회면 최신 그대로) [2026-12-04] | Gate 1 필터 (>= 80), 50 미만 청산, 80 미만 유예 |
+| score_raw | 리포트에 찍힌 최신 점수 (평균 전) | 사용 안 함 (참고) |
+| score_basis | `avg2` = 2회 평균 적용 / `latest` = 최신 그대로 | 사용 안 함 (참고) |
 | grade               | A/B/C/D/F              | 등급 하락 시 청산 트리거               |
 | market              | KRX / US               | 한국 종목만 필터링                     |
 | stale               | 분석일 30일+ 경과 여부 | true면 진입 차단                       |
 | days_since_analysis | 분석 후 경과일         | stale 임박 종목 재분석 우선순위        |
 
 **eligible 조건:** score >= 80 AND stale == false
+
+**점수 평균의 근거 [2026-12-04]:** 회차 간 점수 변화는 이후 수익과 무관하고(순위상관 ≈ 0), 예측력은 점수 수준에만 있다. 최신 점수만 쓰면 한 번의 높은·낮은 채점으로 80선을 넘나들어 매수 → 유예 청산이 반복됐다(8월 이후 80선 신호 42회, 2회 평균이면 19회). `grade` 는 평균하지 않은 최신 리포트 등급이다. 상수는 build_signals.mjs 상단 `ENGINE_SCORE_*` (창을 1 로 두면 종전 방식).
 
 ---
 
