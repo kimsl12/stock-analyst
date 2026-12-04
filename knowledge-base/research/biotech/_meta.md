@@ -1,13 +1,13 @@
 ---
 sector: biotech
 created: 2026-05-12
-last_updated: 2026-11-21
+last_updated: 2026-12-05
 status: active
 related_industry_kb:
   - knowledge-base/industry/biotech.md
   - knowledge-base/industry/healthcare.md
 l1_index_count: 23
-l2_summary_count: 11
+l2_summary_count: 14
 l3_deep_dive_count: 1
 deep_dive_priority: 4
 ---
@@ -18,6 +18,7 @@ deep_dive_priority: 4
 
 ## 현재 thesis
 
+- **경구 SERD 조기 보조 진입 + 심혈관 대리지표 가설 이중 실패 (2026-11)**: (1) FDA giredestrant(Wilserdly, Roche) 한 달 내 2연속 승인 — ESR1m 전이성+everolimus(11-16, evERA mPFS 10.0 vs 5.5개월·HR 0.38) / 조기 1~3기 보조 단독(11-23, lidERA iDFS HR 0.70·OS 미성숙). (2) AHA 2026 ZEUS(ziltivekimab, NVO, IL-6) HR 0.99·Lp(a)HORIZON(pelacarsen, NVS) HR 1.02 — 바이오마커 대폭 저하에도 MACE 무효과, siRNA Lp(a)(AMGN·LLY) 클래스 불확실성. (3) ASH 2026 정규 초록(11-04) — MonumenTAL-6(JNJ) 89%↓·EXCALIBER-RRMM(BMY) mPFS 42 vs 20개월, 본회의 12/12~15. (L2: giredestrant_wilserdly_fda / aha_2026_zeus_lpa_horizon_negative / ash_2026_abstracts_preview)
 - **GLP-1 시장 구조 재편 + LLY 압도적 지배력**: FDA Foundayo (orforglipron) 4/1 승인 — 경구 GLP-1 first-in-class, 식음 제약 없음, ATTAIN-1 72주 -12.4% (-27.3 lbs). NEJM SURMOUNT-5에서 tirzepatide가 semaglutide head-to-head 우월. LLY 비만 시장 압도적 지배력 격상. (L2: orforglipron_foundayo_fda / surmount_5_tirzepatide_semaglutide)
 - **종양학 PROTAC 신모달리티 약진**: FDA Veppanu (vepdegestrant) 5/1 ESR1m ER+/HER2- 진행성 유방암 승인 — 경구 PROTAC 분해제 종양학 첫 승인 (Arvinas/Pfizer). TPD 모달리티 전체 임상 검증 첫 사례. (L2: veppanu_vepdegestrant_fda)
 - **IRA 3차 협상 본격화**: CMS 4/20 — 15개 약물 (Part B + Part D), 2028-01-01 가격 효력. Part B 약물 첫 포함. 대형 제약사 (LLY·NVO·MRK·BMS·ABBV) 2028 P&L 침식 가능. (L2: cms_ira_3rd_negotiation)
@@ -52,6 +53,9 @@ deep_dive_priority: 4
 
 ## L2 월간 요약 목록
 
+- 2026-12 `giredestrant_wilserdly_fda_202612.md` — FDA giredestrant(Wilserdly, Roche) 2연속 승인: ESR1m 전이성+everolimus(11-16, evERA mPFS 10.0 vs 5.5개월·HR 0.38) / 조기 1~3기 보조 단독(11-23, lidERA iDFS HR 0.70, OS 미성숙)
+- 2026-12 `aha_2026_zeus_lpa_horizon_negative_202612.md` — AHA 2026/NEJM: ZEUS ziltivekimab(IL-6, NVO) MACE HR 0.99·hsCRP -64%p / Lp(a)HORIZON pelacarsen(NVS) Lp(a) -77.7%에도 HR 1.02 — 대리지표 가설 이중 실패
+- 2026-12 `ash_2026_abstracts_preview_202612.md` — ASH 2026 정규 초록(11-04) 프리뷰: MonumenTAL-6 Tecvayli+Talvey 89%↓·EXCALIBER-RRMM iberdomide mPFS 42 vs 20개월·MANGROVE zanubrutinib+R 43%↓·LOTIS-5 치명 AE 13.2% vs 4.6%
 - 2026-11 `dellphi305_tarlatamab_sclc_esmo_202611.md` — ESMO 2026 Presidential LBA3 / Amgen DeLLphi-305: tarlatamab(Imdelltra, DLL3 BiTE)+durvalumab 1차 유지 진행성 SCLC mOS 21.1 vs 12.7개월·HR 0.42(사망 58%↓)·1년생존 ~80% vs 53%·PFS 7.4 vs 1.9개월·CRS 49.6%(치명 없음), NEJM 동시게재(DLL3 BiTE 2차→1차 전진)
 - 2026-11 `dostarlimab_rectal_cancer_fda_202611.md` — FDA dostarlimab(Jemperli, GSK) MSI-H/dMMR 2·3기 국소진행성 직장암 가속승인(10-19): AZUR-1(n=154) cCR12 47%(ICR)·68%(연구자)·ORR 79%, 보조시험 cCR12 93%, NPRV 파일럿·4개월 조기(수술·방사선 없는 면역단독 장기보존 패러다임)
 - 2026-11 `natalee_ribociclib_os_breast_esmo_202611.md` — ESMO 2026 LBA25 NATALEE 6년: 보조 ribociclib(Kisqali, NVS)+NSAI HR+/HER2- 2·3기 조기 유방암(n=5,101) OS HR 0.809(~19%↓, 명목적 P=.019)·중앙추적 66.5개월·6년 iDFS HR ~0.74(광범위 고위험 보조 CDK4/6 OS 신호, abemaciclib/LLY 경쟁)

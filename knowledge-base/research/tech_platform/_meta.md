@@ -1,13 +1,13 @@
 ---
 sector: tech_platform
 created: 2026-05-12
-last_updated: 2026-11-28
+last_updated: 2026-12-05
 status: active
 related_industry_kb:
   - knowledge-base/industry/ai.md
   - knowledge-base/industry/tech_breakthrough.md
 l1_index_count: 16
-l2_summary_count: 6
+l2_summary_count: 9
 l3_deep_dive_count: 0
 deep_dive_priority: 7
 ---
@@ -22,6 +22,9 @@ deep_dive_priority: 7
 - **거시·금융안정 상단 리스크 격상 — IMF가 AI 조정을 3대 위험으로**: IMF GFSR·WEO(2026-10-13) — AI 주식 급락을 금융안정 3대 salient risk 로 지목, 총재 "경제가 AI 한 다리로 섰다", 투자 급감 시 2028 글로벌 GDP -1.1%·미국 -1.8%, AI 생태계 레버리지 상승 경고. AI capex 낙관(수요 무한)에 대한 top-down risk-off 앵커. (L2: imf_gfsr_ai_financial_stability)
 - **수요측 ROI 갭 지속 — 투자-실현 디버전스**: MIT NANDA 'GenAI Divide'(엔터프라이즈 파일럿 95% P&L 무영향)가 CapEx 가속($803~828B)과 정면 대비. 공급측 가속 vs 수요측 ROI 미입증 + IMF '통화화 의문 시 주식 가치 소멸' = contrarian 3각. (L2: genai_enterprise_roi_gap)
 - **규제 2축 — AI 규제(EU AI Act) + 빅테크 반독점(미 법원)**: EU AI Act GPAI 집행(2026-08) + Google 애드테크 반독점 구제(2026-09, Brinkema 판사)에서 AdX 강제분할 기각·행위적 구제로 귀결(퍼블리셔 락인 금지·6년 모니터). 미 법원이 '구조적 분할'보다 '행위적 구제' 선호 패턴 — 빅테크 분할 테일리스크 완화, 단 저강도·장기 규제 뉴노멀. (L2: eu_ai_act_gpai_enforcement / google_adtech_antitrust_remedy)
+
+- **AI 인프라 하류 실현 + 소비자측 AI 커머스 실측(2026-11~12) — L2 승격**: Dell Q3 FY27 매출 $54.9B(+103%)·AI 서버 $22.0B(+291%)·전통 서버 +235%·AI 백로그 $132.3B·FY27 $202B 상향 + HPE 서버 $8.8B(+94.7%)·FY27 +27~35% → 수요가 하이퍼스케일러 밖(엔터프라이즈·네오클라우드)·범용 서버로 확산, 단 백로그의 자금조달 의존이 리스크. Adobe 사이버먼데이 $15.6B(+9.5%)·AI 유입 +91%·전환율 비AI 대비 +72%(전년 +17%) — 수요측 'AI ROI 갭'에 대한 소비자측 반례. (L2: ai_server_oem_dell_hpe_q3_2026 / adobe_cyber_week_ai_traffic_2026)
+- **SaaS 플랫폼 통합·주식 M&A 물결**: CrowdStrike 신규 ARR $419.2M(+58%)·FY27 상향 + Zscaler 약 $43.9B 전량 주식 인수 — 'SaaS ARR 감속' 일반론의 반례이자, Marvell–Lumentum 과 함께 고평가 주식 기반 대형 M&A 연쇄(사이클 후반 특징) 경계 신호. (L2: crowdstrike_zscaler_security_consolidation)
 
 ## 종목 매핑 (커버 유니버스)
 
@@ -72,6 +75,9 @@ deep_dive_priority: 7
 
 ## L2 월간 요약 목록 (최신 → 과거)
 
+- 2026-12 `ai_server_oem_dell_hpe_q3_2026_202612.md` — Dell Q3 FY27(매출 $54.9B +103%·AI 서버 $22.0B +291%·AI 백로그 $132.3B·FY27 $202B) + HPE Q4 FY26(매출 $14.5B +50%·서버 $8.8B +94.7%·FY27 +27~35%) (SEC 8-K·보도자료 1차)
+- 2026-12 `adobe_cyber_week_ai_traffic_2026_202612.md` — Adobe Analytics: 사이버먼데이 $15.6B(+9.5%, 예측 $15.1B 상회)·사이버위크 $48.6B(+9.9%)·모바일 59%·BNPL $1.10B·AI 유입 +91%·전환율 +72%
+- 2026-12 `crowdstrike_zscaler_security_consolidation_202612.md` — CrowdStrike Q3 FY27: 신규 ARR $419.2M(+58%)·ARR $6.26B(+27%)·FY27 상향 + Zscaler 약 $43.9B 전량 주식 인수(교환비율 1.135) (보도 경유)
 - 2026-11 `hyperscaler_capex_q3_2026_202611.md` — 하이퍼스케일러 CapEx Q3 2026: 5사 합산 FY26 $803~828B(Q3 ~$227B·+20% QoQ)·Amazon Q3 $75.9B·FY ~$220B·MSFT CY26 ~$170B(서드파티 지연 하향) + Alphabet "2027 유의미 증가"·Amazon "meaningfully more"·2027 추정 $1T+ (AI 인프라 최상류 트리거, 반도체·energy 교차)
 - 2026-11 `imf_gfsr_ai_financial_stability_202611.md` — IMF GFSR·WEO(2026-10-13): AI 조정을 금융안정 3대 salient risk 로 격상·"경제가 AI 한 다리로 섰다"(게오르기에바)·AI 투자 급감 시 2028 GDP -1.1%·미국 -1.8%·"통화화 의문 시 주식 가치 소멸·부채 상환난"(Jason Wu) (AI 베타 전반 top-down risk-off 앵커)
 - 2026-11 `google_adtech_antitrust_remedy_202611.md` — Google 애드테크 반독점 구제(2026-09, Brinkema 판사): AdX 강제분할 기각·행위적 구제(퍼블리셔 결합요구 금지·락인 중단·내부 준법 모니터 6년)·Google 책임판결 항소·DOJ 법적선택 검토 (빅테크 '분할 회피' 선례, GOOGL 직접)

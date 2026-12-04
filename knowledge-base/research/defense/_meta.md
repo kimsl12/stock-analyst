@@ -1,13 +1,13 @@
 ---
 sector: defense
 created: 2026-05-12
-last_updated: 2026-11-07
+last_updated: 2026-12-05
 status: active
 related_industry_kb:
   - knowledge-base/industry/defense_industry.md
   - knowledge-base/macro/geopolitics.md
 l1_index_count: 6
-l2_summary_count: 6
+l2_summary_count: 9
 l3_deep_dive_count: 0
 deep_dive_priority: 6
 ---
@@ -24,6 +24,9 @@ deep_dive_priority: 6
 - **FY2027 미 국방예산 $1.5조 토플라인 + 재정절벽 리스크**: 기본세출 $1.15조 + 재정조정 $3,500억, FY26 대비 실질 +38%이나 FY27→FY28 실질 -16% 절벽. 재정조정 확보 불확실(예산결의 반영 $600억, 탄약 ~$210억), 중간선거 후 CR(12/11 만료)·셧다운·전액세출 분기점. → 미국 방산 대형 국내 매출 모멘텀 핵심 변수. (L2: fy2027_defense_budget_topline_reconciliation)
 - **Golden Dome 본토 미사일방어 메가 프로그램**: CBO 추정 20년 $1.2조(취득 $1조+), 우주기반요격기(SBI)가 비용 70%(위성 7,800기·$7,200억). 행정부 편성 $185억과 6배 괴리·아키텍처 미확정. → 미사일방어·우주 방산(LMT·RTX·NOC·L3Harris·KTOS) 초대형 수요풀이나 비용·기술·정치 리스크. (L2: golden_dome_cbo_cost_sbi)
 - **한국 방산 유럽 수출 구조화**: 폴란드 앵커(유럽물량 46%, K9 672+K2 180+180/$65억), 루마니아 H-ACE 현지조립(2026-02 착공)·폴란드 K2 820대 라이선스 생산, 연 ~$100억 수출. NATO 재무장의 실수주 전환 경로 → 한화에어로(012450)·KAI·LIG넥스원·현대로템. (L2: korea_defense_exports_europe_poland)
+- **이란전 후 탄약·요격체 재고 공백 → 다년 재보충**: CSIS(Cancian·Park) — Patriot 전쟁 전 재고 ~2/3·THAAD ~1/2·Tomahawk ~1/3 소진 추정, 탄도미사일 요격체 '심각한 공급 부족', 대중국 억지 공백. LMT Patriot 연 ~600→2,000발 목표, 위기 완화 후 조달 급감이 업계 최대 리스크. → LMT·RTX 다년 백로그 근거. (L2: munitions_inventory_iran_war_replenishment)
+- **FY27 입법 레임덕 이중 기한**: NDAA 하원 통과(216-212)·상원 cloture 실패 후 정체, 토플라인 합의·조달규칙(기술데이터 공유·상용 이전·자사주매입 레버리지) 분열, 12/31 재인가 기한 + 세출 CR 12/11 만료·2~3월 CR 유력. → 신규 착수 동결 연장·대형사 주주환원 조항 리스크. (L2: ndaa_cr_lame_duck_december_deadlines)
+- **중국 PLA 드론전 학습 가속**: CSIS 'Learning Without Bleeding' — 신전술 분석 평균 4개월·훈련 1년+, 해상드론·광섬유 FPV·요격 FPV 흡수, 2024 소형 드론 100만대+. → 인도-태평양 대드론·해양 방어 수요의 위협 측 근거. (L2: china_pla_ukraine_drone_lessons_csis)
 
 ## 종목 매핑 (커버 유니버스)
 
@@ -74,6 +77,9 @@ deep_dive_priority: 6
 
 ## L2 월간 요약 목록 (최신 → 과거)
 
+- 2026-12 `munitions_inventory_iran_war_replenishment_202612.md` — CSIS 탄약 재고 업데이트: 이란전 Patriot ~2/3·THAAD ~1/2·Tomahawk ~1/3 소진 추정, 요격체 '심각한 공급 부족', 대중국 억지 우려, LMT Patriot 연 ~600→2,000발 목표·다년 재보충 필요 (CSIS via Deseret News)
+- 2026-12 `ndaa_cr_lame_duck_december_deadlines_202612.md` — FY27 NDAA H.R.8800 하원 216-212 통과·S.4784 cloture 50-46 실패 후 정체, 양원 토플라인 합의·조달규칙 4대 쟁점(기술데이터·상용 이전·자사주매입·공급망) 분열, 12/31 재인가 + 세출 CR 12/11 만료·2~3월 CR 유력 (CRS IN12704·BGov·Newsweek)
+- 2026-12 `china_pla_ukraine_drone_lessons_csis_202612.md` — CSIS 'Learning Without Bleeding': PLA 신 드론전술 분석 평균 4개월·훈련 1년+, 광섬유 FPV 410일·Spider's Web 136일·해상드론 1,054일, 2024 소형 드론 100만대+ (CSIS via DroneXL)
 - 2026-11 `fy2027_defense_budget_topline_reconciliation_202611.md` — FY2027 미 국방예산 $1.5조 토플라인(기본세출 $1.15조+재정조정 $3,500억), FY26 대비 실질 +38%이나 FY27→FY28 -16% 재정절벽. 재정조정 확보 불확실(예산결의 $600억·탄약 ~$210억), 중간선거 후 CR(12/11)·셧다운·전액세출 분기점 (CSIS/Daniels 2건)
 - 2026-11 `golden_dome_cbo_cost_sbi_202611.md` — Golden Dome 본토 미사일방어 CBO 추정 20년 $1.2조(취득 $1조+), 우주기반요격기(SBI)가 비용 70%(위성 7,800기·$7,200억). 행정부 $185억과 6배 괴리·아키텍처 미확정 → 미사일방어·우주 방산 초대형 수요풀 vs 비용·기술 리스크 (CBO via DefenseScoop·SpacePolicyOnline)
 - 2026-11 `korea_defense_exports_europe_poland_202611.md` — 한국 방산 유럽 수출 구조화: 폴란드 앵커(유럽물량 46%, K9 672+K2 180+180/$65억), 루마니아 H-ACE 현지조립(2026-02 착공)·K2 820대 라이선스 생산, 연 ~$100억 수출 → NATO 재무장 실수주 전환·한화에어로/KAI/LIG넥스원/현대로템 (Militarnyi·StrategyPage)
@@ -83,7 +89,7 @@ deep_dive_priority: 6
 
 ## L3 분기 Deep Dive 이력
 
-- (없음 — L2 6건 누적으로 분기 Deep Dive 발행 요건(L2 ≥5건) 충족, 다음 분기 발행 후보)
+- (없음 — L2 9건 누적으로 분기 Deep Dive 발행 요건(L2 ≥5건) 충족, 다음 분기 발행 후보)
 
 ## 분석 에이전트 활용 가이드
 

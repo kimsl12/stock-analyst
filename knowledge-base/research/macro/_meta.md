@@ -1,7 +1,7 @@
 ---
 sector: macro
 created: 2026-05-12
-last_updated: 2026-11-07
+last_updated: 2026-12-05
 status: active
 related_industry_kb:
   - knowledge-base/macro/us_economy.md
@@ -9,7 +9,7 @@ related_industry_kb:
   - knowledge-base/macro/global_risk_factors.md
   - knowledge-base/macro/korea_economy.md
 l1_index_count: 32
-l2_summary_count: 11
+l2_summary_count: 15
 l3_deep_dive_count: 1
 deep_dive_priority: 3
 ---
@@ -20,6 +20,7 @@ deep_dive_priority: 3
 
 ## 현재 thesis
 
+- **Fed 추가 인상 컨센서스 + 글로벌 동시 긴축 (2026-12 갱신)**: 9/16 인상(3.75~4.00%) 후 10/27-28 FOMC 10-2 동결(Cook·Hammack 인상 반대), 의사록상 '거의 모든 참석자' 추가 인상 적절·일부 25bp 초과 인상 고려 가능 — AI 수요가 물가 상방(기술재 가격)·금융안정 취약(AI 관련 부채) 요인으로 명시. 11/25 Beige Book 은 8/12 지구 성장·4곳 정체, '투입비용 > 판매가' 마진 압박·임금 가속. 한국은행 11/26 3.25% 인상(5-2, 성장 2026 3.9%·2027 4.1% 상향). BIS WP #1398 은 꼬리 공급충격 후 대중의 정책 반응도 과소평가가 물가 상회를 장기화한다는 학술 근거 — '성장 둔화에도 인상' 논리 보강. FRED: DFF 3.89%·UNRATE 4.0%(11월)·근원 PCE 3.26%(10월)·DGS2 4.86%. (L2: fomc_october_2026_minutes_hike_bias / beige_book_november_2026_cost_squeeze / bok_november_2026_hike_325 / bis_wp_1398_tail_event_policy_perception)
 - **IMF 2026-10 연차총회: 'AI 한 다리로 선 경제' + 물가 목표 상회 지속**: 10월 WEO('Resilience Under Strain, Urgent Choices')는 글로벌 성장 3.1%(2026)·3.4%(2027)로 소폭 상향했으나 동력은 AI 투자 단일 의존(Georgieva "one leg, the AI leg"), 헤드라인 물가는 4.7%→4.1%로 2% 목표 크게 상회. 동반 GFSR('Resilience, Risk, and Transformation')은 금융안정 리스크 'elevated' + 3대 현저 리스크(AI 자산가격 조정·국채금리 쇼크·사이버)를 제시 — AI 조정이 레버리지·집중으로 증폭. (L2: imf_weo_october_2026_resilience_strain / imf_gfsr_october_2026_ai_correction)
 - **아시아 긴축 지속 — 한국은행 10/22 3.0% 매파 동결**: 여름 7·8월 연속 인상(→3.0%) 후 숨고르기 동결(만장일치 7-0). Shin 총재 "제약적 기조 지속·2% 수렴까지 대응" 매파 가이던스, 시장은 11월 3.25% 추가 인상 전망. 성명이 인용한 미 금리 상단 3.75~4.0%(한·미 격차 1.0%p). 의장 교체 후 Fed 매파 레짐 + 글로벌 중앙은행 긴축 지속과 정합. (L2: bok_october_2026_hawkish_hold)
 - **Fed 내 컨센서스 붕괴 + Powell 마지막 회의 가능성**: 4/29 FOMC 8-4 양방향 dissent (1992년 10월 이후 최대) — Miran 인하·Hammack/Kashkari/Logan 매파. 시장-Fed 정책 경로 괴리 격상. Powell 임기 만료 가능성으로 6/16-17이 후임 의장 첫 회의 가능. (L2: fomc_8_4_dissent_april)
@@ -57,6 +58,10 @@ deep_dive_priority: 3
 
 ## L2 월간 요약 목록
 
+- 2026-11 `fomc_october_2026_minutes_hike_bias_202612.md` — FOMC 10/27-28 의사록(11/18 공개) 3.75~4.00% 동결 10-2(Cook·Hammack 인상 반대), 거의 모든 참석자 추가 인상 적절·일부 12월 25bp 초과 고려, 9월 PCE 3.6%·근원 3.1%, AI 수요 물가 상방·AI 부채 금융안정 취약, 데스크 12월·2027-03 인상
+- 2026-11 `beige_book_november_2026_cost_squeeze_202612.md` — Beige Book 11/25 8/12 지구 소폭~완만 성장·4곳 정체, 물가 완만·투입비용 > 판매가(마진 압박), 임금 가속, 소비 선별화·자동차 둔화·주택 약세
+- 2026-11 `bok_november_2026_hike_325_202612.md` — 한국은행 11/26 3.0%→3.25% 인상(5-2, 2인 동결), 사이클 3번째 인상, GDP 2026 3.9%·2027 4.1% 상향(AI 반도체), CPI 2.7%·2.4%, 민간소비 1.8% 하향
+- 2026-11 `bis_wp_1398_tail_event_policy_perception_202612.md` — BIS WP #1398(11/24, Baumeister·De Fiore·Xiao) 꼬리 공급충격 후 정책 반응도 과소평가 → 물가 지속 상회·산출 일시 오버슈팅, 미국 비선형 VAR 정합
 - 2026-10 `imf_weo_october_2026_resilience_strain_202611.md` — IMF WEO 10/13 'Resilience Under Strain, Urgent Choices' 글로벌 성장 3.1%(2026)·3.4%(2027, 7월 3.0%서 +0.1%p), 헤드라인 물가 4.7%→4.1%(2% 목표 상회), 성장 동력=AI 투자 단일 의존(Georgieva "one leg, the AI leg"), 2027 반등은 호르무즈 재개통 가정 조건부(유가 $130 지속 시 -0.5%p), 기술 밸류체인 밖 에너지 수입국 최악 전망
 - 2026-10 `imf_gfsr_october_2026_ai_correction_202611.md` — IMF GFSR 10/13 'Resilience, Risk, and Transformation' 금융안정 리스크 'elevated' + 3대 현저 리스크(①AI 자산가격 조정 — 레버리지·집중이 증폭 ②국채금리 쇼크 ③사이버), AI 투자 급락 시 글로벌 GDP -1.1%(2028)·미국 -1.8%, J.Wu "주식가치 소멸·부채 상환난", Georgieva 재정 취약 선진국 "negligent"
 - 2026-10 `bok_october_2026_hawkish_hold_202611.md` — 한국은행 10/22 기준금리 3.0% 만장일치(7-0) 동결, 여름 7·8월 연속 인상 후 숨고르기, 동결 사유=중동·주요국 정책·미 중간선거 불확실성, Shin 총재 "제약적 기조 지속·2% 수렴까지 대응" 매파 가이던스(11월 3.25% 시장 전망), 한·미 금리차 1.0%p

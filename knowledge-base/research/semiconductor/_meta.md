@@ -1,13 +1,13 @@
 ---
 sector: semiconductor
 created: 2026-05-12
-last_updated: 2026-11-21
+last_updated: 2026-12-05
 status: active
 related_industry_kb:
   - knowledge-base/industry/semiconductor.md
   - knowledge-base/industry/capex.md
 l1_index_count: 42
-l2_summary_count: 11
+l2_summary_count: 15
 l3_deep_dive_count: 1
 deep_dive_priority: 1
 ---
@@ -24,6 +24,9 @@ deep_dive_priority: 1
 - **차세대 메모리 아키텍처 학술 신호**: arXiv:2511.12286 Sangam — Chiplet-DRAM-PIM + CXL이 LLM 추론에서 H100 대비 디코딩 10.3×·쿼리지연 4.22×. GPU 단일 의존 thesis에 학술 도전 (2028~2030 양산 가능성). (L2: sangam_chiplet_pim_cxl)
 - **파운드리·장비 측 capex 실측 확인(2026-10 Q3 실적) — L2 승격**: TSMC Q3 2026 매출 US$46.72B(+41.2% YoY)·GM 66.4%·웨이퍼 첨단 7nm이하 79%(2nm 8%)·Q4 가이던스 US$52.3~54.3B(분기 첫 $50B+) + ASML Q3 2026 매출 €11.7B·GM 57.5%·CEO "2027·2028 공급으로 수요 미충족, 일부 고객 2029~2030 발주 희망, 2028 +30% 캐파 이상 증설 검토". AI capex 슈퍼사이클이 전공정(TSMC 가동률)·장비(ASML EUV 리드타임)까지 2030년 가시성으로 확장. (L2: foundry_equipment_q3_2026_capex)
 - **메모리 슈퍼사이클 Q3 2026 실적 확정 — SK하이닉스·삼성 사상 최대(규모 이례적, 예비·비감사)**: SK하이닉스 분기 매출 첫 100조원 돌파(규모 이례적) + HBM4 가 4Q26 HBM3E 추월 + '캐파 2029까지 약정·2027~2028 50%+ 장기계약·공급부족 2030까지' + ~100조원 주주환원. 삼성 영업이익 +782.5% YoY 사상 최대(DS가 전사 OP의 ~99%) + HBM4 매출 기여 개시·HBM 출하 +50% QoQ·Vera Rubin 수요, 그러나 파운드리 적자 지속·DX 적자 확대 + **사상 최대 실적에도 주가 -2.42%(가격·마진 지속성 의구심)**. 메모리 3강 lock-in 가시성 3년+ 로 확장되나, '사상 최대 실적 vs 주가 하락' 디버전스가 피크 경고 신호. 단, 예비·비감사 + 규모가 역사적 상식 상회 → 공식 IR 대조 필수. (L2: skhynix_q3_2026_memory_supercycle / samsung_q3_2026_memory_foundry)
+
+- **수요 정점 vs 가격 변곡 디버전스(2026-11~12) — L2 승격**: NVIDIA Q3 FY27 매출 $115.8B(+103%)·데이터센터 $107.6B·Vera Rubin NVL72 '사상 최빠른 램프'·Q4 $130.0B±3%(추가 1주) — 단 Q4 총이익률 가이던스 71~72%(Q3 74.8%)로 하향 + 임시 CEO 체제. 같은 달 TrendForce(11-27)는 통상 DRAM 상승폭 2027 축소→2H27 보합→1Q28 전 품목 하락을 기본 시나리오로 공식화(약세 4Q27), 중국 CSP 2027 발주 축소로 2027 DRAM 매출 $1.15T 하향. Marvell(12-01) 데이터센터 84%·FY28 재상향·Lumentum 전량 주식 인수로 이익 풀이 메모리→광 인터커넥트로 이동하는 신호. (L2: nvidia_q3_fy27_vera_rubin_ramp / memory_contract_price_peak_2027 / marvell_q3_fy27_lumentum_optics)
+- **수출통제 축 확장 — 칩 선적 → 클라우드 원격접근·파운드리**: BIS IFR(91 Fed. Reg. 74970, 2026-11-19 시행) — 중국계 대상 1,200만 TPP 초과 데이터센터 전 세계 라이선스·파운드리/OSAT 데이터센터칩 추정(승인 IC 설계사 마감 12-31)·동남아 4국+브라질 추가·AI Diffusion Rule 폐지. 2027-01-10 미·중 휴전 만료·02-17 전환기 종료가 다음 분기점. (L2: bis_remote_access_rule)
 
 ## Key Uncertainties (지속 추적)
 
@@ -55,6 +58,10 @@ deep_dive_priority: 1
 
 ## L2 월간 요약 목록 (최신 → 과거)
 
+- 2026-12 `nvidia_q3_fy27_vera_rubin_ramp_202612.md` — NVIDIA Q3 FY27: 매출 $115.8B(+103%)·데이터센터 $107.6B(+110%)·Vera Rubin NVL72 출하·Q4 $130.0B±3%(추가 1주)·총이익률 71~72%로 하향·임시 CEO Kress (IR 1차)
+- 2026-12 `memory_contract_price_peak_2027_202612.md` — TrendForce(11-25/27): 통상 DRAM 상승폭 2027 축소→2H27 보합→1Q28 전 품목 하락(약세 4Q27), 2027 DRAM 매출 $1.15T(+69%)·NAND $419.3B 하향, 중국 CSP 2027 발주 축소
+- 2026-12 `marvell_q3_fy27_lumentum_optics_202612.md` — Marvell Q3 FY27: 매출 $3.155B(+52%)·데이터센터 $2.650B(+75%·84%)·Q4 $3.900B±5%·FY28 재상향·Lumentum 전량 주식 인수 S-4(2027년 말 종결 목표) (IR 1차)
+- 2026-12 `bis_remote_access_rule_202612.md` — BIS IFR 'Addressing Remote Access to Advanced Semiconductors'(2026-11-19 시행): 1,200만 TPP 데이터센터 라이선스·파운드리/OSAT 추정·5개국 추가·AI Diffusion Rule 폐지 (Mayer Brown 해설)
 - 2026-11 `foundry_equipment_q3_2026_capex_202611.md` — 파운드리·장비 Q3 2026: TSMC 매출 US$46.72B(+41.2% YoY)·GM 66.4%·Q4 첫 $52B+·선단 ≤7nm 79%(2nm 8%) + ASML 분기 €11.7B·GM 57.5%·"2027·2028 공급으로 수요 미충족, 일부 고객 2029~2030 발주 희망, 2028 +30% 이상 증설 검토" (SEC 6-K 1차 공시)
 - 2026-11 `skhynix_q3_2026_memory_supercycle_202611.md` — SK하이닉스 Q3 2026 예비: 분기 매출 첫 100조원 돌파(규모 이례적, 비감사) + HBM4 4Q26 HBM3E 추월 + 캐파 2029까지 약정·2027~2028 50%+ LTA·공급부족 2030까지 + ~100조원 주주환원 (000660)
 - 2026-11 `samsung_q3_2026_memory_foundry_202611.md` — 삼성 Q3 2026 예비: 영업이익 +782.5% YoY 사상 최대(DS가 OP ~99%)·HBM4 기여 개시·HBM 출하 +50% QoQ·Vera Rubin, 그러나 파운드리 적자 지속·DX 적자 확대 + 사상 최대 실적에도 주가 -2.42%(지속성 의구심) (005930)

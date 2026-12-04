@@ -1,13 +1,13 @@
 ---
 sector: energy
 created: 2026-05-12
-last_updated: 2026-11-21
+last_updated: 2026-12-05
 status: active
 related_industry_kb:
   - knowledge-base/industry/energy.md
   - knowledge-base/industry/capex.md
 l1_index_count: 29
-l2_summary_count: 11
+l2_summary_count: 14
 l3_deep_dive_count: 1
 deep_dive_priority: 2
 ---
@@ -18,6 +18,7 @@ deep_dive_priority: 2
 
 ## 현재 thesis
 
+- **원유 레짐 전환 — 부족→과잉, 병목은 디젤**: IEA 11월 OMR — 4Q26 공급과잉 복귀, 2027 공급 +6.6Mb/d(108.1) vs 수요 +2Mb/d(104.3), 10월 관측재고 +52mb(단 육상 2016년 이후 최저), 중간유분 크랙 ~$80/bbl. EIA STEO 11월판 Brent $97(2026)·$86(2027)·4Q27 $77, 1H27 재고 +3.5Mb/d, 디젤 2027 +12% 상향. OPEC+ 42차(11/29)는 2027 쿼터를 2027-06-06로 연기·MSC 이라크/카자흐 이의(UAE 5/1 탈퇴) — 과잉 흡수 장치 공백. 11월 Brent 약 -18%로 EIA 근월 '$100' 가정과 괴리 → 12/8 STEO 수정 주시. 업스트림↓·정유(디젤 스프레드)↑ 분해. (L2: iea_omr_nov2026_surplus_return·eia_steo_nov2026_brent_inventory_build·opec_plus_42nd_onomm_msc_2027_deferral)
 - **DOE LPO disbursement 현실화 — '업레이트'가 가장 빠른 신규 원자력**: DOE EDF, Constellation 8기 기존 원전 업레이트에 최대 $5B 조건부 대출(10/27) — +~1.1GW(PJM·MISO). UPRISE(3월 출범) 기존로 5GW 목표의 95% 이미 식별. 신규 건설·SMR(2028~) 대비 기존 가동로 증설이 근시일 최저가 신규 공급. CEG 직접 수혜. (L2: constellation_doe_uprise_uprates)
 - **우라늄 가격 강세 ≠ 즉각 실적**: Cameco Q3 2026 — 현물 US$89.63·장기 US$96.50/lb 강세이나 조정순손실 C$(2)M. 계약 래그(실현가 후행)+Key Lake 정비 셧다운(생산 -20%)+Westinghouse 변동성이 완충. 단위원가 가이던스 C$67~70/lb 상향. CCJ 베타는 가격·실적 괴리 유의. (L2: cameco_q3_uranium_cycle)
 - **단기 에너지 가격 엇갈린 레그**: EIA STEO 10월판 — Brent $96(2026)·4Q26 $105, 美 원유 13.9→14.3Mb/d 사상최고, Henry Hub $3.48→$3.16(-9%). 그러나 도매 전력 +11%·PJM +41% — DC 전력 수요의 가격 전이. 유가↑·가스↓·전력↑ 레그 분해 필요. (L2: eia_steo_oct2026_oil_gas_power)
@@ -55,6 +56,9 @@ deep_dive_priority: 2
 
 ## L2 월간 요약 목록
 
+- 2026-12 `opec_plus_42nd_onomm_msc_2027_deferral_202612.md` — OPEC+ 42차 ONOMM(11/29): 2027 생산목표 미결정·43차(2027-06-06)로 연기, MSC 평가 2027 베이스라인 기준 승인(일부국 2027-03 말까지 추가 협의), 이라크 예비 4.9 vs 요구 5.9Mb/d·카자흐 이의, UAE 2026-05-01 탈퇴, JMMC 2개월마다, 11월 Brent -18%
+- 2026-12 `iea_omr_nov2026_surplus_return_202612.md` — IEA OMR 11월 "Straightening out"(11/13): 4Q26 과잉 복귀, 수요 2026 102.3(-2.7)·2027 104.3Mb/d, 공급 2026 -4.8·2027 108.1Mb/d(+6.6), 10월 재고 +52mb(해상 +86·육상 2016년 이후 최저), 북해 Dated $136→$93, 중간유분 크랙 ~$80
+- 2026-12 `eia_steo_nov2026_brent_inventory_build_202612.md` — EIA STEO 11월판(11/10): Brent $97·$86(2027)·4Q27 $77, 11~12월 ~$100 가정, 4Q26 재고 빌드·1H27 +3.5Mb/d, 중동 셧인 10월 2.5Mb/d, Henry Hub $3.37→$2.88(-8.8%), 디젤 2027 $5.03(+12%)
 - 2026-11 `cameco_q3_uranium_cycle_202611.md` — Cameco Q3 2026: 우라늄 현물 US$89.63·장기 US$96.50/lb 강세인데 조정순손실 C$(2)M — 계약 래그·Key Lake 정비 셧다운(생산 3.5Mlb, -20%)·Westinghouse 변동성(지분 순손실 C$(24)M, EBITDA 기여 C$143M)의 3중 괴리. 매출 C$619M·조정EBITDA C$267M(-14%). 2026 생산 가이던스 19.5~20.5Mlb(상단 하향)·단위원가 C$67~70/lb 상향. CCJ 베타 '가격 강세 ≠ 실적'
 - 2026-11 `constellation_doe_uprise_uprates_202611.md` — DOE EDF, Constellation 8기 기존 원전 업레이트 최대 $5B 조건부 대출(10/27) → +~1.1GW(PJM·MISO, 93만+ 가구, 1만+ 일자리). UPRISE(3월 출범) 기존로 5GW 목표 95% 식별. 신규 건설·SMR 아닌 '기존 가동로 증설'이 가장 빠른 신규 원자력. CEG 직접 수혜. 조건부+추가 시설 옵션. (energy 카탈리스트 Q4 DOE disbursement 현실화)
 - 2026-11 `eia_steo_oct2026_oil_gas_power_202611.md` — EIA STEO 10월판: Brent $96(2026)·4Q26 $105·2027 $84, 美 원유 13.9→14.3Mb/d 사상최고, Henry Hub $3.48→$3.16(-9%), 도매 전력 ~$52/MWh(+11%)·PJM +41%. 유가↑·가스↓·전력↑ 엇갈린 3레그 — DC 전력 수요의 PJM 가격 전이
