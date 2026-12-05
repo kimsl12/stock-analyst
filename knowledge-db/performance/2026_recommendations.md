@@ -320,3 +320,5 @@ read_owners: [briefing-lead, briefing-report-generator, global-macro-analyst]
 | 2026-12-04 | evening | 종목 | 000660 (SK hynix) | Bull | 중기 | 낮음 | 오픈AI 한 곳 매출≠HBM 장기계약 수요·11/26 대비 +19% 위·기관 순매수·11월 크래시 후 V자 전례(contrarian) | reports/briefing/evening_20261204.html | 진행중 |
 | 2026-12-05 | morning | ETF | SMH (VanEck Semiconductor ETF) | Bear | 단기 | 중간 | 오픈AI 수요 의심을 미 정규장이 확인(SOX −6.40%)·금리 하락일에도 AI 주 급락·12/9 인상 전망 유지(debate) | reports/briefing/morning_20261205.html | 진행중 |
 | 2026-12-05 | morning | ETF | TLT (iShares 20+ Year Treasury Bond) | Bear | 단기 | 낮음 | 고용 −6천 명에도 실업률 4.0% 하락·Core PCE 3.26%·워시 Fed 전례 = 금리 하락 기대 과도, FOMC까지(contrarian) | reports/briefing/morning_20261205.html | 진행중 |
+| 2026-12-05 | evening | ETF | SMH (VanEck Semiconductor ETF) | Bear | 단기 | 중간 | 주말 BTC $45K 이탈·S&P↔10Y +0.473 성장 우려형 동조·금리 하락에도 AI 주 미반등, FOMC까지 약세 기울기(debate) | reports/briefing/evening_20261205.html | 진행중 |
+| 2026-12-05 | evening | ETF | GLD (SPDR Gold Shares) | Bear | 단기 | 낮음 | 금 12/04 정산 +0.33%로 피난처 반응 약함·Gold↔DXY 30D 양(+) 지속·FOMC 인상 시 실질금리 부담, FOMC까지(contrarian) | reports/briefing/evening_20261205.html | 진행중 |

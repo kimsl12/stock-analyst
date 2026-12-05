@@ -1,6 +1,6 @@
 ---
-updated: 2026-12-04
-valid_until: 2026-12-07
+updated: 2026-12-05
+valid_until: 2026-12-08
 file: correlation_matrix
 category: market
 confidence: "medium-high (2026-09-18 금요일 이브닝 재산출[9/17 미 종가 반영·6쌍 중 5쌍 신규 실측 재산출, WTI↔BEI만 FRED 접속불가로 9/17 승계+WTI −6% 방향 완화 플래그] — yfinance Ticker.history(9mo) 직접 페치→공통거래일 inner join→일별 pct_change→tail(21)/tail(60) Pearson r→established μ/σ 대비 Z. 미국 레그[S&P·NASDAQ·10Y·VIX] 공통거래일 마지막=9/17(목, 오늘 밤 22:30 cash 개장 前) / 한국(KOSPI 6,894.23 +2.66%)·원화(1,386.18)·크립토(BTC $78,030)·상품(Gold $4,419.6 신고가·WTI $95.60 −6%)·DXY(100.43) 레그는 9/18(금) 오늘자 확정. ★핵심: VIX↔S&P500 90D +1.90σ→+2.05σ🔴 격상[저VIX(15.27) 속 랠리질 경계 적색 진입] + S&P500↔10Y 90D −0.89σ🟢→−1.12σ🟡 재긴장 → 9/17 🔴2/🟡1/🟢3 대비 🔴3/🟡1/🟢2 경계 재확대. WTI↔BEI +2.12σ🔴 승계이나 WTI −6% 급락으로 HV4 재활성 '$95+ 5일 고착' 조건 붕괴 임박) · 직전 (2026-09-17 목요일 이브닝 재산출[9/16 FOMC일 미 종가 반영]·6쌍 전량 신규 실측 재산출 — yfinance Ticker.history(9mo)+FRED fredgraph.csv(T10YIE) 직접 페치→공통거래일 inner join→일별 pct_change→tail(21)/tail(60) Pearson r→established μ/σ 대비 Z. 미국 레그[S&P·NASDAQ·10Y·VIX] 공통거래일 마지막=9/14(월, 오늘 밤 22:30 cash 개장 前) — 한국(KOSPI)·원화(USDKRW)·크립토(BTC)·상품(Gold·WTI)·DXY 레그는 9/15(화) 오늘자 확정치 반영(한국 정규장 마감). BEI(FRED T10YIE)는 9/14 최신치 승계(9/15 미갱신, FRED 통상 1일 지연). ⚠️ yfinance ^KS11·KRW=X 타임스탬프가 실거래일보다 1일 선행 표기되는 구조적 오프셋 발견 — +1일 보정 적용(보정 후 9/14 KOSPI 6,684.37·USDKRW 1,344.64로 orchestrator 확정치와 정합 확인). ★핵심 발견: WTI↔BEI 90D +2.13σ 🔴 신규 진입 — HV4(유가 리스크 프리미엄, 현 폐기) 재활성 2조건[WTI $95+ 5거래일 고착 AND WTI↔BEI +2σ]이 잠정 동시 충족(WTI 9/9~9/15 5거래일 연속 $95+, BEI +2.13σ) → 주간 재심사 상신 필요)"
@@ -25,7 +25,22 @@ sources:
 
 > **⚠️ [2026-11-25 정정]** 'FRED 셧다운 블랙아웃' 전제는 **폐기** -- FRED 는 정상 발표 중이다(10Y BEI `T10YIE` 관측 2026-11-24, `macro/fred_snapshot.json`; 근거는 `macro/us_economy.md` 상단 2026-11-25 정정 블록). WTI↔BEI 의 '11/11 승계'는 데이터 부재가 아니라 재산출을 하지 않은 상태이므로, 아래 표의 WTI↔BEI 값은 11/11 산출값이며 재산출이 필요하다.
 
-## CURRENT (2026-12-04 금요일 이브닝 — 6쌍 **🔴0 / 🟡5 / 🟢1** [12/03 미 레그(SOX +3.90%·NASDAQ +0.34%·BTC −10%)·12/04 아시아(KOSPI −5.01% 사이드카·오픈AI 매출 정체 보도) 반영 신규 재산출. ★NASDAQ↔BTC 90D +2.04σ→+1.02σ 🔴→🟡 — 12/03 BTC 단독 급락이 동조를 끌어내림(HV6 비대칭 정량 확인). WTI↔BEI 30D +1.08σ→+0.82σ 🟡→🟢. Gold↔DXY 30D r −0.050→+0.087(+1.64σ·역상관 붕괴 심화). 12/04 미 선물 낙폭(NQ −1.97%)은 S&P·VIX 레그 미반영])
+## CURRENT (2026-12-05 토요일 이브닝 — 6쌍 **🔴0 / 🟡4 / 🟢2** [12/04 미 레그(S&P −1.47%·NASDAQ −2.37%·VIX +17.39%·10Y −5.4bp)·BTC 12/04 일봉 −14.03% 반영 신규 재산출. ★S&P↔10Y 30D +0.394→+0.473(+1.40σ) — 주식↓·금리↓ 성장 우려형 동조 강화. ★NASDAQ↔BTC 90D +1.02σ→+0.93σ 🟡→🟢 — 방향은 같으나 BTC 낙폭 6배로 선형 상관 하락(크립토 고유 매도)])
+
+> 작성: 메인 스레드 직접 재산출 (스케줄 토 이브닝 슬롯, B-5 — correlation-monitor full 상습 maxTurns 폴백). yfinance Ticker.history(9mo) + FRED fredgraph.csv(T10YIE, 12/04 2.11%) → 공통거래일 inner join(마지막 12/04) → pct_change tail(21)/tail(60) Pearson r → established μ/σ 대비 Z. 상세: analysis/briefing/lead_evening_20261205.md B-5.
+
+| #   | 페어          | r(30D) | Z(30D) | r(90D) | Z(90D) | Alert   | 해석                                              | 하우스 뷰  |
+| --- | ------------- | ------ | ------ | ------ | ------ | ------- | ------------------------------------------------- | ---------- |
+| 1   | S&P500↔10Y    | +0.473 | +1.40σ | +0.291 | +1.12σ | 🟡(30D) | ★동조 강화 — 성장 우려형(주식↓·금리↓)             | HV1·HV2    |
+| 2   | NASDAQ↔BTC    | +0.568 | +0.64σ | +0.554 | +0.93σ | 🟢(90D) | ★🟡→🟢 — BTC 낙폭 6배가 상관을 낮춤                | HV6 고유   |
+| 3   | USD/KRW↔KOSPI | −0.553 | −1.14σ | −0.227 | −0.01σ | 🟡(30D) | 역상관 완화 — KOSPI −5%에도 원화 강세             | HV3        |
+| 4   | Gold↔DXY      | +0.083 | +1.62σ | −0.076 | +1.46σ | 🟡(30D) | 30D 양(+) 지속 — 안전자산 반응 불안정             | HV5        |
+| 5   | VIX↔S&P500    | −0.907 | −0.54σ | −0.897 | −1.26σ | 🟡(90D) | 역상관 과밀 유지                                  | HV3        |
+| 6   | WTI↔BEI       | +0.612 | +0.86σ | +0.409 | −0.26σ | 🟢(30D) | 동조 완만 — BEI 2.11%                             | HV4 미충족 |
+
+---
+
+## ARCHIVE (2026-12-04 금요일 이브닝 — 6쌍 **🔴0 / 🟡5 / 🟢1** [12/03 미 레그(SOX +3.90%·NASDAQ +0.34%·BTC −10%)·12/04 아시아(KOSPI −5.01% 사이드카·오픈AI 매출 정체 보도) 반영 신규 재산출. ★NASDAQ↔BTC 90D +2.04σ→+1.02σ 🔴→🟡 — 12/03 BTC 단독 급락이 동조를 끌어내림(HV6 비대칭 정량 확인). WTI↔BEI 30D +1.08σ→+0.82σ 🟡→🟢. Gold↔DXY 30D r −0.050→+0.087(+1.64σ·역상관 붕괴 심화). 12/04 미 선물 낙폭(NQ −1.97%)은 S&P·VIX 레그 미반영])
 
 > 작성: 메인 스레드 직접 재산출 (스케줄 금 이브닝 슬롯, B-5 — correlation-monitor full 상습 maxTurns 폴백 / briefing-lead Task 위임 갭 회피). yfinance Ticker.history(9mo) 직접 페치 + FRED fredgraph.csv(T10YIE) → 공통거래일 inner join → pct_change tail(21)/tail(60) Pearson r → established μ/σ 대비 Z. 미 레그(S&P·NASDAQ·10Y·VIX) 공통거래일 마지막=12/03 / KOSPI·원화·금·DXY=12/04(금·DXY는 장중 바) / BEI=12/03(2.13). Alert는 30D/90D 중 큰 |Z| 기준.
 
