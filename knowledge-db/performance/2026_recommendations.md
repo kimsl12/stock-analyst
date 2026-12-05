@@ -318,3 +318,5 @@ read_owners: [briefing-lead, briefing-report-generator, global-macro-analyst]
 | 2026-12-04 | morning | 종목 | NVDA (NVIDIA Corporation) | Bear | 단기 | 낮음 | 섹터 +3.90% 날 −0.76%·양당 추궁·조사 확대·12/10 러트닉 출석 = 정책 위험이 종목으로 좁혀짐(contrarian) | reports/briefing/morning_20261204.html | 진행중 |
 | 2026-12-04 | evening | ETF | SMH (VanEck Semiconductor ETF) | Bear | 단기 | 중간 | 오픈AI 매출 정체(WSJ)=수요 위험·KOSPI 장중 +3%→−5% 사이드카·NQ 선물 −1.97%·12/9 인상 96% = 금리 위안 없음(debate) | reports/briefing/evening_20261204.html | 진행중 |
 | 2026-12-04 | evening | 종목 | 000660 (SK hynix) | Bull | 중기 | 낮음 | 오픈AI 한 곳 매출≠HBM 장기계약 수요·11/26 대비 +19% 위·기관 순매수·11월 크래시 후 V자 전례(contrarian) | reports/briefing/evening_20261204.html | 진행중 |
+| 2026-12-05 | morning | ETF | SMH (VanEck Semiconductor ETF) | Bear | 단기 | 중간 | 오픈AI 수요 의심을 미 정규장이 확인(SOX −6.40%)·금리 하락일에도 AI 주 급락·12/9 인상 전망 유지(debate) | reports/briefing/morning_20261205.html | 진행중 |
+| 2026-12-05 | morning | ETF | TLT (iShares 20+ Year Treasury Bond) | Bear | 단기 | 낮음 | 고용 −6천 명에도 실업률 4.0% 하락·Core PCE 3.26%·워시 Fed 전례 = 금리 하락 기대 과도, FOMC까지(contrarian) | reports/briefing/morning_20261205.html | 진행중 |
