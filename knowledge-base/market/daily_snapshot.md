@@ -1,16 +1,16 @@
 ---
-updated: 2026-12-05
-valid_until: 2026-12-06
+updated: 2026-12-06
+valid_until: 2026-12-07
 category: market
 collection_status: SUCCESS
 confidence: high
-last_synced_from_db: 2026-12-05
+last_synced_from_db: 2026-12-06
 source: scripts/market_snapshot.py
 ---
 
 # Daily Market Snapshot
 
-## CURRENT (2026-12-05 22:04 KST 자동 수집)
+## CURRENT (2026-12-06 09:03 KST 자동 수집)
 
 > `scripts/market_snapshot.py` 가 만든다. 손으로 고치지 않는다 — 해설은 브리핑 lead 에 쓴다.
 > 종가 = 마감이 끝난 마지막 세션. 열려 있는 세션은 '장중·실시간' 칸. 기계용 원본은 `market_snapshot.json`.
@@ -76,11 +76,11 @@ source: scripts/market_snapshot.py
 
 | 항목 | 종가 | 등락률 | 기준일 | 장중·실시간 |
 | --- | --- | --- | --- | --- |
-| Bitcoin | 45,358 | -14.03% | 2026-12-04 | 41,567 (-8.36%, 12-05 22:00) |
-| Ethereum | 1,412 | -12.33% | 2026-12-04 | 1,272 (-9.94%, 12-05 22:00) |
-| Solana | 57.58 | -16.30% | 2026-12-04 | 53.95 (-6.31%, 12-05 22:00) |
+| Bitcoin | 43,298 | -4.54% | 2026-12-05 | 43,278 (-0.05%, 12-06 09:00) |
+| Ethereum | 1,318 | -6.70% | 2026-12-05 | 1,336 (+1.42%, 12-06 09:00) |
+| Solana | 56.51 | -1.86% | 2026-12-05 | 56.77 (+0.46%, 12-06 09:00) |
 
-> BTC $41,567 (실시간 기준)
+> BTC $43,278 (실시간 기준)
 
 ### 아시아 지수
 
@@ -114,3 +114,6 @@ source: scripts/market_snapshot.py
 - Copper Futures: 2026-12-03 일봉 5.62 ≠ 시간봉 마감 5.68 → 시간봉 사용
 - Copper Futures: 2026-12-04 일봉 5.58 ≠ 시간봉 마감 5.66 → 시간봉 사용
 - Brent Crude Oil: 2026-12-03 일봉 92.94 ≠ 시간봉 마감 90.15 → 시간봉 사용
+- Bitcoin: 2026-12-05 일봉 없음 → 시간봉 값 사용
+- Ethereum: 2026-12-05 일봉 없음 → 시간봉 값 사용
+- Solana: 2026-12-05 일봉 없음 → 시간봉 값 사용
