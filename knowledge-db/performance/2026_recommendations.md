@@ -325,3 +325,4 @@ read_owners: [briefing-lead, briefing-report-generator, global-macro-analyst]
 | 2026-12-05 | weekly | ETF | SMH (VanEck Semiconductor ETF) | Bear | 단기 | 중간 | 오픈AI 매출 정체로 수익화 의심 재점화·금리 하락에도 SOX −6.40%·FOMC·CPI 주간 겹침 — 경계선 종가 이탈 전 2막 미선언, 약세 기울기(debate) | reports/briefing/weekly_20261205.html | 진행중 |
 | 2026-12-05 | weekly | 종목 | 000660 (SK hynix) | Bull | 중기 | 낮음 | 금요일 −6.28%에도 주간 +12.88%·원화 −2.02% 강세(이탈 아님)·HBM 공급 부족이 수익화 의심보다 단단(contrarian) — 120만 원 3일 하회 시 철회 | reports/briefing/weekly_20261205.html | 진행중 |
 | 2026-12-06 | morning | 토큰 | BTC (Bitcoin USD) | Bear | 단기 | 낮음 | 크립토 F&G 1주째 극공포(10→9) 속 BTC −27% 추가 하락·주말 이틀 반등 없음, FOMC까지(contrarian) | reports/briefing/morning_20261206.html | 진행중 |
+| 2026-12-06 | evening | 종목 | AVGO (Broadcom Inc.) | Bear | 단기 | 낮음 | FOMC 결정·실적·CPI가 30시간 안에 겹치고 급락 원인(AI 개발사 매출 의심)이 미해소, 실적 후 첫 거래일까지(contrarian) | reports/briefing/evening_20261206.html | 진행중 |
