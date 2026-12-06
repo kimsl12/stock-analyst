@@ -1,6 +1,6 @@
 ---
-updated: 2026-11-29
-valid_until: 2026-12-29
+updated: 2026-12-06
+valid_until: 2027-01-05
 sector: science_tech
 sources:
   [
@@ -188,6 +188,9 @@ sources:
     BusinessWire,
     IDTechEx,
     phys.org,
+    Drugs.com,
+    Prime Therapeutics,
+    Chemistry World,
     EurekAlert,
     vfuturemedia,
     exoswan,
@@ -272,8 +275,8 @@ sources:
     SafeLogic,
   ]
 confidence: high
-last_synced_from_db: 2026-11-22
-db_records: 1242
+last_synced_from_db: 2026-12-06
+db_records: 1298
 ---
 
 # 과학기술(Science & Technology) Knowledge Base
@@ -397,6 +400,7 @@ db_records: 1242
 | **Amylyx avexitide Phase 3 충족 + 바이오 M&A 급증** [8/23 신규] | **Amylyx LUCIDITY(avexitide, 비만수술후 저혈당) 8/18 1차종점 충족 = Level2/3 저혈당 복합률 -55%**. 2026 바이오 M&A 급증 지속 = **Vertex-Crinetics $10B(7/6)·Actio Biosciences 선급 $820M·Scribe Therapeutics $129M IPO**(7월, 2026년 14번째 VC바이오 상장) | 2026.08 | BioSpace / STAT News / MedCity News / BioPharma Dive |
 | **Lilly-AtaiBeckley 사이키델릭 ~$3.8B + 9월 FDA PDUFA 밀집** [9/13 신규] | **Eli Lilly, AtaiBeckley $6.75/주 현금 인수(~$2.8B)+마일스톤 CVR 최대 $2.50/주(~$1.0B)=총 최대 ~$3.8B, 9월말 클로징 목표**(2026.07.16 발표). 리드 BPL-003(DMT계, 치료저항성 우울증 Phase 3)=사상 최대 사이키델릭 딜·Lilly 신경정신 진출. 9월 FDA 결정 = **UX111(MPS IIIA AAV9 유전자치료) PDUFA 9/19**·zilganersen(알렉산더병 안티센스)·levacetylleucine(A-T 우선심사) | 2026.09 | CNBC / BioPharma Dive / STAT News / BiopharmaWatch |
 
+> **2026.12.06 갱신**: ★ **FDA 11월 클러스터 미결 3건 해소 + 직전 run 오류 정정** — ① **Capricor 데라미오셀 2차 CRL(11/20 공개)**: 유효성 근거 불충분 + 핵심시험 '중대한 데이터 무결성 위반'(맹검 위반·사후 SAP 변경) ② **Savara 몰그라모스팀(MOLBREEVI) — FDA 11/22 목표일 미준수·신규 일정 미제시**(거절 아님·쟁점 CMC) ③ **Vertex 포베타시셉트 IgA신증 심사 3개월 연장 → 2027-02-28**(11/25 발표·말기 정보요청). **정정**: 11/29 갱신의 '11/30 지레데스트란트 결정일 미결'은 오류 — **Roche 지레데스트란트(Wilserdly) 11/16 ESR1변이 진행성(everolimus 병용·evERA HR 0.38) + 11/23 조기유방암 보조요법(lidERA·20여년 만의 신규 조기 내분비요법) 2건 기승인**. 기타 11월 미인덱스 승인 보완: BridgeBio Welgemda(ribitol) 11/23 LGMD2I/R9 첫 치료제(연 $983,500·PRV)·Cogent Ekitna(bezuclastinib) 11/24 GIST·Rinvoq 백반증 11/23·venglustat·cemdisiran 11/18. **window 신규 승인**: **Ono 티라브루티닙(Velexbru) 12/3 PCNSL 첫 승인약 가속승인**(ORR 68%·DoR 9.3mo·PDUFA 12/18 대비 조기)·경구 세마글루타이드 25mg(12/3). **딜**: Shionogi-F2G 선급 $800M+최대 $750M(12/1). **12월 캘린더**: imsidolimab 12/12·imlifidase 12/19·lorundrostat 12/22·anito-cel 12/23·relutrigine 12/27·SL1009 12/30·CagriSema 12월(일자 미정)·**ASH 2026 12/12~15**(in vivo CAR-T 첫 인체 데이터). [drugs.com / biopharmadive / pharmexec / hcplive / ajmc / onclive / primetherapeutics]
 > **2026.11.29 갱신**: ★ **FDA 승인 delta(직전 run 미인덱스 해소)** = **Nuvalent 넬라달킵(neladalkib·상품명 Nelkarmi) 11/17 FDA 가속승인** — 전처치 ALK 양성 국소진행/전이성 비소세포폐암(최소 1종 ALK TKI 경험), 반응률 근거 가속승인(OS/PFS/두개내반응 미입증·확증임상 요구)·Pfizer Lorbrena 경쟁·GSK 판권딜 '2번째 폐암약'. (직전 11/22 run이 ivonescimab CRL·Beren adrabetadex(Lembaz) I-NPC 승인만 인덱스하고 neladalkib 11/17 승인은 누락 → 보완.) **신규 window 전방 캘린더**: 11/30(月) 더블헤더 = **Vertex 포베타시셉트(povetacicept) IgA신증 가속승인 심사 + Roche 지레데스트란트(giredestrant)** 결정일 도래(11/29 현재 미결)·12월 Vanda imsidolimab 12/12·relutrigine 12/27. 11/22 더블(Capricor deramiocel DMD심근병증·Savara molgramostim PAP) outcome 11/29 현재 공식 미확인(deramiocel Roth 승인확률 25% 비관). (양자/SMR·핵융합/첨단소재 = 11/22~29 신규 discrete 돌파 미확인 — early-Nov 마일스톤만, frontier 소관.)
 > **2026.09.13 갱신**: 신규 대형 딜 = **Lilly-AtaiBeckley 사이키델릭 인수 ~$3.8B**(9월말 클로징 목표, 2026.07.16 발표, BPL-003 DMT계 치료저항성 우울증 Phase 3)=사상 최대 사이키델릭 M&A·Lilly 신경정신 진출. **9월 FDA PDUFA 밀집** = UX111(rebisufligene etisparvovec, MPS IIIA AAV9 유전자치료) 9/19(2025.07 CRL 후 재제출)·zilganersen(알렉산더병 안티센스)·levacetylleucine(모세혈관확장성 실조증 A-T 우선심사). (GLP-1·Intellia lonvo-z는 9/6 이후 신규 촉매 없음, 재확인.)
 > **2026.08.23 갱신**: ★ **8월 FDA 승인 확정** — 8/9 '결과 미확정'이던 **Moderna mFLUSIVA(mRNA-1010) 독감 mRNA백신 8/5 승인**(50~64 정식+65+ 가속)·**Replimune TUDRIQEV(RP1)+nivolumab 진행성 흑색종 승인**(7/30 자문위 10:3→승인, 60일 내 출시) 모두 해소. 8월말 PDUFA 잔여 밀집(Ultragenyx DTX401 8/23·피하 lecanemab 8/24·Gilead 단일정 8/27·ITM 177Lu 8/28). 임상 = **Amylyx avexitide Phase 3 -55% 저혈당** 충족. **바이오 M&A 급증 지속**(Vertex-Crinetics $10B·Actio $820M·Scribe $129M IPO). GLP-1 신규 대형딜 부재(Viking VK2735 인수후보 유지).
@@ -750,7 +754,17 @@ db_records: 1242
 
 ---
 
-### 16-C. 주간 과학기술 동향 (2026-11-22 갱신)
+### 16-C. 주간 과학기술 동향 (2026-12-06 갱신)
+
+> **2026-11-29~12-05 주간 통합 수집(web_search·fetch 16회, global-data 일요런).** 프론티어 전문(우주/양자/SMR·핵융합/첨단소재)은 12/05 토요 weekly-frontier 기반영(science_tech space subtag 11건·quantum/smr/advanced_materials 전용 jsonl — Anthropic 구조격자 양자알고리즘 논문 11/30·NSA/CISA/ONCD 12/2 PQC 공동성명·EU 핵융합 전략 12/3·NRC GLE 레이저농축 라이선스 11/30·BAAJA 하원 통과 12/1·中 Ga/Ge/Sb 유예 →2027-01-27 → 본 블록 중복 배제). 본 표 = 범용 바이오·기초과학 크로스커팅. **금주 특징 = 11월 PDUFA 클러스터 최종 정리기**(미결 3건 해소: 데라미오셀 2차 CRL·몰그라모스팀 목표일 미준수·포베타시셉트 2027-02-28 연장) + **직전 run 지레데스트란트 '미결' 오류 정정(11/16·11/23 기승인)** + 광학 시간반사 Science 첫 관측.
+
+| 분야 | 이번 주 핵심 전개 | 기준 | 출처 |
+| --- | --- | --- | --- |
+| **[바이오·FDA outcome 해소/정정]** | ① **Capricor 데라미오셀(DMD 심근병증) 2차 CRL** — 11/20 공개(목표일 11/22), 유효성 불충분 + **'중대한 데이터 무결성 위반'**(맹검 위반·사후 통계분석계획 변경). ② **Savara 몰그라모스팀(MOLBREEVI·자가면역 PAP)** — FDA 11/22 목표일 미준수·신규 일정 미제시(쟁점 CMC, 거절 아님). ③ **Vertex 포베타시셉트(IgA신증)** 심사 3개월 연장 → **2027-02-28**(11/24 통보·심사 말기 정보요청, RAINIER 36주 단백뇨 -52%). ④ **정정** — 11/29 KB '지레데스트란트 11/30 미결'은 오류: **Wilserdly 11/16(ESR1변이 진행성·everolimus 병용·evERA HR 0.38)·11/23(조기유방암 보조·lidERA) 2건 기승인**. ⑤ 11월 미인덱스 승인 보완: **BridgeBio Welgemda(ribitol) 11/23 LGMD 첫 치료제**(FORTIFY 보행속도 +0.27m/s·연 $983,500·PRV)·Cogent Ekitna(bezuclastinib) 11/24 GIST·Rinvoq 백반증·venglustat·cemdisiran | 2026.11~12 | biopharmadive / pharmexec / hcplive / fiercebiotech / ajmc / targetedonc / drugs.com |
+| **[바이오·window 신규 승인·딜·12월 캘린더]** | ★ **Ono(Deciphera) 티라브루티닙(Velexbru) 12/3 가속승인** — 기치료 원발성 CNS 림프종(PCNSL) **첫 적응증 승인약**, PROSPECT 47명 ORR 68%·mDoR 9.3개월, PDUFA 12/18 대비 조기. Novo 경구 세마글루타이드 25mg 고용량 승인(12/3·단일소스). 딜 = **Shionogi-F2G(항진균 olorofim) 선급 $800M+조건부 $750M**(12/1). **12월 PDUFA**: imsidolimab 12/12·imlifidase 12/19·lorundrostat 12/22·anito-cel 12/23·relutrigine 12/27·SL1009 12/30·**CagriSema 12월(일자 미정·12/6 결정 미보도)**·abatacept/golimumab 바이오시밀러. **ASH 2026 12/12~15 뉴올리언스**(Legend LB2501 등 in vivo CAR-T 첫 인체 데이터) | 2026.12 | drugs.com / onclive / pharmacytimes / curetoday / pharmexec / primetherapeutics / oncodaily |
+| **[기초과학·학계]** | ★ **광학 파장 '시간 반사' 최초 실험 관측**(Science·Segal 외·phys.org 12/4) — In:CdO 박막 굴절률 ~0.65를 탐침광 1주기(~13fs) 미만에 변화 → 경계면 없는 빛 역행·주파수 이동 확인(광자 시간결정·가변 증폭·양자광 경로). 엑시톤 초고체 결정 생성(12/4)·Griffith 장거리 양자통신 중간점 증폭기(12/4)·열요동이 초전도 Tc 상승 가능(Heidelberg·ETH PRL 이론). 뉴로테크 = Princeton 뇌세포 컴퓨터(11/30)·Yale BCI(12/2). 학계 = **George Whitesides(Harvard·소프트 리소그래피/미세유체 진단) 11/19 별세(87세)**. AI4Science 대형랩 신규 discrete 미확인(Gemini for Science·Co-Scientist는 2026-05 기발표). 모두 랩 단위·medium | 2026.11~12 | phys.org / Science / ScienceDaily / Chemistry World / Nature 부고 |
+
+#### (이전 주간) 2026-11-22 기록
 
 > **2026-11-15~11-22 주간 통합 수집(web_search 8회, 수동 스케줄런).** 프론티어 전문(우주/양자·SMR 세부 종목 tick)은 토요일 weekly-frontier 담당(11/21 jsonl — 우주주 11/14~20 -26~32% 급락·Vulcan LV-01 11/15 발사실패(40기 전손)·Starship Flight15 Ship 상단 타워 catch 11/14 확정·RKLB 100번째 Electron 11/14·양자주 캐피툴레이션 → 본 블록 중복 배제). 본 표 = 범용 기초과학·첨단기술 우산 크로스커팅. **금주 특징 = 11월 FDA PDUFA 클러스터 outcome 확정기 진입**(직전 run이 'outcome 미인덱스'로 남긴 건들 해소 — 이보네스시맙 CRL·adrabetadex 승인)·양자/AI프런티어/기초과학 범용 신규 discrete는 극희소(희소 섹터 억지 패딩 배제)·금주 복합군 지배 서사는 AI/반도체 캐피툴레이션發 고베타 리스크오프(SOX -10.73%·VIX 36)로 토요 weekly-frontier 소관.
 

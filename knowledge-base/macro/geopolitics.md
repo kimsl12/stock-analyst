@@ -1,6 +1,6 @@
 ---
-updated: 2026-11-29
-valid_until: 2026-12-29
+updated: 2026-12-06
+valid_until: 2027-01-05
 category: macro
 sector: geopolitics
 sources:
@@ -273,9 +273,15 @@ sources:
     NPRIllinois,
     CP24,
     AJC,
+    Kyiv Post,
+    RTE,
+    Hankook Ilbo,
+    Arab News,
+    Maritime Executive,
+    Seatrade Maritime,
   ]
 confidence: high
-last_synced_from_db: 2026-11-29
+last_synced_from_db: 2026-12-06
 ---
 
 # 지정학 리스크 Knowledge Base
@@ -287,6 +293,8 @@ last_synced_from_db: 2026-11-29
 ## ★ CURRENT (에이전트는 이 섹션만 사용) ★
 
 > **⚠️ [2026-11-25 정정]** '연방 셧다운 지속·BLS 블랙아웃' 전제는 **폐기** -- 9·10월 미국 고용·물가 지표는 FRED 관측상 발표됐다(`macro/us_economy.md` 상단 2026-11-25 정정 블록). 2026년 셧다운 발생 여부·기간은 [미검증 — 재수집 필요].
+
+> **[12.06 주간 델타 — window(11.29~12.6)·신규 확정 4건(①12.4 우크라·유럽·EU·NATO 공동성명 '러 협상날짜 합의 촉구' vs 크렘린 12.5 '유럽 입장 先 명확화' ②이스라엘 안보내각 가자 ISF 시범배치 승인·Mladenov '30~60일 내 진입' ③北 정치국 11.27 '9기 3차 전원회의 12월 하순' 소집 결정+김정은 11.25 농축시설 공개 ④CENTCOM 11.29 호르무즈 기뢰부설 이란 USV 타격)·직전 델타 누락분 정정 1건(BIS 11.19 해외 데이터센터 AI칩 규칙)·대만 신규 N/A·연도혼재 배제(스카버러 '12.4(수) 물대포·NSC Malaya steep escalation'=2024.12.4·Justice Mission-2025·2025.12 Miami/Berlin 평화라운드)]** 러-우/평화협상(신규): **12.4(금) 우크라·英·佛·獨·伊·波 국가안보보좌관+EU·NATO가 Witkoff/Kushner와 화상회의 後 공동성명 "러시아는 날짜에 합의하고 지체없이 실질 협상에 임하라"(Grynkewich 美 유럽사령관 배석)—단 Kushner는 회의만 확인하고 '날짜 촉구'에는 미동참. 12.3 Rubio가 NATO 동맹국에 'Putin은 종전에 진지하지 않다' 발언 보도. 12.5(토) 크렘린(Peskov) '협상 형식 변경 前 유럽이 입장부터 명확히·유럽 참여 여부는 Putin 결정'. 차기 회담 일정·타결 N/A[Kyiv Post 12.5·RTE 12.4·h.ua 12.5].** 직전 델타 누락 배경(11.12~14): 아부다비 2일 3자회담 돌파無·1,000명+ 포로교환 합의·US 협상팀 'NATO 가입 시 돈바스 철수?' 첫 제기(Zelensky 공개·백악관 미확인)·Zelensky '안보보장+군+재건자금 패키지 有 시에만 영토 국민투표'·EU 유럽 협상팀=英·佛·獨·伊·波+EU 확정[NBC/Reuters 11.14]. 러-우 전선/제재(신규): **러 키이우 5일 연속 공습(12.1~5)—12.4 미사일+드론 2명 사망·12명 부상, 12.5 탄도미사일 5명 부상, Suspilne 본사·외교시설 피해, UN 인권감시단 '주간 드론공격이 2022.2 이래 최고강도급'. 우크라 방공탄 부족·동맹 재원 Patriot 요격탄 펜타곤 승인 대기[Kyiv Post 12.5]. 전선 대변동 N/A(Pokrovsk·Kostiantynivka 격전 承전).** 제재 보완: 英 11.12 러 원유생산·그림자선단 제재 확대(Rosneft Vostok Oil 포함)·EU 11.23 러 보험 탱커·러 정유소 수리서비스 금지 추진[S&P Global]. Graham법 2차관세 'on hold' 承전·美 OFAC 12월 신규 N/A. 미중/칩(정정·보완): **직전(11.29) '신규 BIS N/A'는 누락—BIS 11.19 잠정최종규칙: 인니·말레이·싱가포르·태국·브라질向 첨단반도체 허가제+中·마카오 본사기업에 연산력 제공하는 해외 데이터센터向 수출 허가 의무(클라우드 임대 우회로 차단)·Biden AI Diffusion Rule 공식 폐지. 11.21 Nvidia 서버 파트너 동남아 출하 중단·CNBC 11.30 Z.AI 차기 모델 지연·Moonshot 개발주기 연장. Bessent '대중 Nvidia 추가 제한 불필요'. 中 '대응조치' 경고(구체 조치 N/A)[CNBC 11.30·TechTarget·Asia Times 12월·supply_chain 12.5].** 관세 truce·희토류 유예 2027.1.10(**D-35**) 承전·연장/확대딜 12월 신규 보도 N/A—Ga/Ge/Sb·흑연 대미 유예 1.27(D-52)은 supply_chain.md SSOT. 워치: AtlanticCouncil '칩 통제 강화→中 희토류 보복' 시나리오가 11.19 규칙으로 현실 변수화. 대만(carry): **window내 정식 명명 훈련·대규모 탐지 확정치 N/A(인덱싱된 일일 집계 날짜 미확인→미채택). 연말 드릴시즌 워치. 연도혼재 배제: 'Justice Mission-2025'(2025.12.29~31)—12월 하순 1주년 기사 혼입 주의.** 남중국해(저confidence): **USNI 11.30 '中 전투기·폭격기 스카버러 초계·필리핀군 인근'·11월 PLAN/해경 상주(보급함1·호위함2·구축함1·해경함3+)·AMTI '2026 스카버러 中해경 상주 2019 이래 최고' 承전. 연도혼재 배제: '12.4(수) 中해경 물대포·BFAR 보급선 측면충돌·NSC Malaya steep escalation·외교항의'는 2024.12.4(2026.12.4는 금요일).** 북한(신규): **정치국 11.27 결정—노동당 9기 3차 전원회의 12월 하순 소집(2026 총화·2027 사업방향)→대미/대남 메시지 분기점. 김정은 11.25 우라늄 농축시설·핵탄두 추정물 공개 '핵보유국 지위 절대 불가침·인정까지 무제한 인내'(비핵화 전제 대화 배제)·11.22 '패권·팽창 불추구'. Trump APEC 계기 회동 의향 불발. window내 신규 발사 N/A(최신 11.4 군집 承전)[한국일보 11.28·11.4].** 중동/호르무즈·이란(신규): **CENTCOM 11.29 호르무즈서 기뢰부설 시도 이란 무인수상정 타격·'주요 통항로 기뢰 없음'·IRGC 11.30 '가남섬 인근 탱커 3일새 3번째 기뢰 폭발' 주장(이란 기뢰 주장은 CENTCOM 반박 이력)[Maritime Executive·Seatrade]. Araghchi 11.30 '美 조건 수용 시 2일 내 재개방' 제안 유효 재확인·Axios 12.4 Vance가 카타르·UAE와 대이란 아웃리치 조율(본문 미확인). 美 해상봉쇄(7.12~) 유지·직접 협상 일정 N/A.** 배경: 11.6 카타르 48시간 2단계안(IAEA 사찰→재개방)·11.9 이란 '걸프 선박 공격 중지↔봉쇄해제+카타르 동결자금 ~$80억' 제안·Trump '재타격 highly unlikely'[IBTimes 11.9]. 유가는 energy/supply_chain 1차권위(geopolitics 수치 단정 안 함). 이스라엘/가자(신규): **이스라엘 안보내각 국제안정화군(ISF) 시범배치 승인(12.5 직전)—총리실 'ISF 임무=Hamas 무장해제'·'비무장화 前 재건 불가'. Mladenov(Board of Peace 가자 고위대표, AP 12.5) 'ISF 30~60일 내 진입·첫 단계 기존 Hamas 경찰 무기 인계·Hamas와 무장해제 합의 존재'·Jeffers 소장 '60일 내 ~500명'·팔 경찰 이집트 훈련 개시 임박. 이스라엘 타격 지속·주민 ~200만명 가자 ~40%에 밀집·재건 미착수[Arab News/AP 12.5].** 2단계 교착은 '이행 착수 국면'으로 한 단계 진전—단 Hamas 공식 수용 성명 N/A.
 
 > **[11.29 주간 델타 — window(11.22~29)·신규 대형 돌파 無·carry-forward 중심 희소 델타주·러-우 US중재 평화트랙 지속(APEC 선전 11.19 3자 선언 後속·아부다비/크렘린/베를린 트랙)이나 window내 타결·돌파 확정 N/A·대형 연도혼재 소스 다수 배제(real-world 2025.11~12 우크라 28→22→20개항 US평화안/Geneva수정·12월 Mar-a-Lago '95% 타결·within days'·Rosneft/Lukoil 2025.10.22 제재·셧다운 43일 종료 등)]** 러-우/평화협상(carry·저confidence): **US중재 평화트랙 지속하나 window(11.22~29)내 타결·신규 돌파 확정 N/A—APEC 선전 11.19 Trump-Xi-Putin 3자 '평화선언'(우크라 명시 無) 後속·아부다비 US-러-우 3자(돌파無)·Witkoff/Kushner 11.12 크렘린·베를린 '연합(Coalition of the Willing)' 조율(11.19 Merz 주최) 承전. 핵심 쟁점=돈바스 전면할양(Kyiv 거부·'현 접촉선 동결이 공정')·안보보장, 러 '유럽 차기라운드 참여 미동의'(Ushakov) 상충 지속. 신규 nuance: APEC 공동선언이 美의 러 에너지 제재 일부 완화 가능성 시사(단 실제 waiver/정책변경 확정 N/A)[CFR·AtlanticCouncil·newsquawk 2026.11.19·thestar/SCMP 3374650 11.17]. 연도혼재 강력 배제: real-world 2025.11~12 28→22→20개항 US평화안·Geneva수정·Mar-a-Lago '95%/within days'·Rosneft·Lukoil 제재(2025.10.22)는 2025 궤적—2026 트랙과 혼동 금지.** 러-우 전선/제재(carry): **window내 전선 대변동 N/A—Pokrovsk 최격전 承전·Graham법 2차관세 'on hold' 지속(평화트랙 진전으로 발동유인 추가 약화)·印/中 지정 N/A.** 미중/희토류·칩(carry+워치): **희토류 수출통제 유예+관세 truce 2027.1.10 承전(11.9 확정)·대중 첨단칩(HBM·EUV·H200) 통제 골격 불변·window내 신규 BIS N/A. 워치: AtlanticCouncil 11.17 '美 칩 통제 강화 시 中 희토류 보복·유예조치 재발동 리스크→export controls 2027 최대 쟁점화' 경고·USTR Greer '中 농산물·희토류 약속 완전이행 필요' 압박[AtlanticCouncil t961235/t962135·SCMP].** 대만(carry): **window내 정식 명명 대규모 훈련 확정 N/A—Xi 선전서 Trump에 '대만문제 신중 처신' 경고(summit 의제)·PLA 서태평양 상시압박 承전·11~12월 드릴시즌 워치. 연도혼재 배제: 'Justice Mission 2025' 12월 live-fire(130機/14함)·'Strait Thunder 2025A'는 2025.** 북한(carry): **window내 신규 발사 N/A—최신 11.2~5 미사일 군집(전략순항·신형 반항공·장거리 전략순항) 承전·김정은 APEC 不참석('no Kim')·김여정 美대화 거부($63억 암호화폐 탈취 주장 연계) 承전.** 중동/호르무즈·이란(carry): **window내 美-이란 타결·신규 돌파 N/A—Qatar 중재 '집중협상'·美답변 '불충분'(11.4)·Trump 11.4 이란 방공시설 타격 承전·호르무즈 탱커 공격 지속(11.11 Dominica Prosperity 피격·11.15·UANI 11.18 '7.12 봉쇄 이래 이란원유 통과 0건')·美 해상봉쇄(7.12~) 유지. 유가는 energy 섹터 1차권위(2차 carry). 연도혼재 배제: real-world US-이란 평화딜/재개방은 전쟁無 궤적.** 이스라엘/가자(carry): **2단계(무장해제·철군) 교착 지속—Netanyahu실 'Hamas 전면 무장해제 先 20개항 이행'·Hamas '무기 1점도 양도 안 함'·휴전後 사상자 73,000명+ 承전(TASS 11.11)·window내 돌파 N/A. 연도혼재 배제: 20개항+인질 전원수락은 2025.10, 7.31 Board of Peace 무장해제 합의가 2026 canon.** 미국 셧다운([2026-11-25 정정 유지]): **2026 셧다운 발생 여부·기간 [미검증—재수집 필요]·9·10월 美 고용·물가 지표 FRED 관측상 발표(us_economy.md 정정)·real-world 2025 43일 셧다운(11.12 종료)은 2025.**
 
