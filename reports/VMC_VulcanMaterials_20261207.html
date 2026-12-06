@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>벌컨머티리얼즈(VMC) — 재분석 v19 (이전 비교 미포함) (VMC) 종합 분석</title>
+<style>
+/* ===== JW Research 통합 디자인 시스템 v1 (2026-06-11) =====
+   reference/briefing_css.html 과 동일 토큰 — 두 파일이 같은 팔레트·타이포를 공유한다.
+   변수명·클래스명은 검증 게이트(검증 4)·명세 호환을 위해 보존. */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+:root{--bg:#0A1118;--card:#121B26;--card2:#0E151E;--text:#E9EDF3;--sub:#93A1B3;--border:#22303F;
+--up:#2FBF71;--down:#F4576A;--warning:#E5A43B;--highlight:#5B9DFF;--neutral:#8B97A5;
+--debate:#9D7BFF;--contrarian:#F08C4A;
+--buy:var(--up);--sell:var(--down);--warn:var(--warning);--blue:var(--highlight)}
+[data-theme="light"]{--bg:#F3F5F9;--card:#FFFFFF;--card2:#F7F9FC;--text:#19222E;--sub:#5C6878;--border:#D9E1EA;
+--up:#15803D;--down:#CE2F40;--warning:#A16207;--highlight:#1D6FE0;--neutral:#5C6878;
+--debate:#6644CC;--contrarian:#C2571F}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif;padding:20px 18px 28px;max-width:920px;margin:0 auto;font-size:15.5px;line-height:1.66;transition:background .3s,color .3s;-webkit-font-smoothing:antialiased}
+/* 마스트헤드 — 리서치 노트 스타일 (좌측 정렬 + 액센트 룰) */
+.header{text-align:left;padding:26px 0 18px;border-bottom:1px solid var(--border);margin-bottom:22px;position:relative}
+.header::after{content:"";position:absolute;left:0;bottom:-1px;width:64px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--highlight),transparent)}
+.header h1{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-bottom:6px}
+.meta{color:var(--sub);font-size:13.5px;letter-spacing:.01em}
+.badge{display:inline-block;padding:4px 12px;border-radius:7px;font-size:12.5px;font-weight:700;margin:6px 6px 0 0;letter-spacing:.02em;border:1px solid transparent}
+.b-buy{background:color-mix(in srgb,var(--buy) 13%,transparent);color:var(--buy);border-color:color-mix(in srgb,var(--buy) 35%,transparent)}
+.b-sell{background:color-mix(in srgb,var(--sell) 13%,transparent);color:var(--sell);border-color:color-mix(in srgb,var(--sell) 35%,transparent)}
+.b-hold{background:color-mix(in srgb,var(--warn) 13%,transparent);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.b-score{background:color-mix(in srgb,var(--blue) 11%,transparent);color:var(--blue);border-color:color-mix(in srgb,var(--blue) 30%,transparent)}
+/* 섹션 카드 */
+.sec{background:var(--card);border-radius:12px;padding:22px 24px;margin-bottom:16px;border:1px solid var(--border)}
+.sec h2{font-size:16.5px;font-weight:750;letter-spacing:-.01em;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px}
+.sec h2::before{content:"";width:3.5px;height:15px;border-radius:2px;background:var(--highlight);flex:none}
+.sec h3{font-size:14.5px;font-weight:700;color:var(--highlight);margin:16px 0 8px}
+/* KPI 그리드 */
+.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.ki{background:var(--card2);padding:12px 14px;border-radius:9px;text-align:left;border:1px solid var(--border)}
+.ki .kl{font-size:11.5px;color:var(--sub);margin-bottom:3px;letter-spacing:.04em}
+.ki .kv{font-size:19px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.up{color:var(--buy)}.dn{color:var(--sell)}.nt{color:var(--warn)}
+/* 표 — 금융 데이터 표준 (소형 대문자 헤더 + tabular 숫자) */
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{background:transparent;padding:8px 10px;text-align:left;font-weight:650;font-size:12px;color:var(--sub);letter-spacing:.05em;border-bottom:1.5px solid var(--border)}
+td{padding:8px 10px;border-bottom:1px solid color-mix(in srgb,var(--border) 55%,transparent)}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--text) 2.5%,transparent)}
+tr:hover{background:color-mix(in srgb,var(--highlight) 7%,transparent)}
+.tbl-fold summary{cursor:pointer;color:var(--sub);font-size:13px;padding:4px 0}
+.tbl-fold summary:hover{color:var(--highlight)}
+/* 손절/목표 카드 */
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.sb,.tb{padding:16px;border-radius:10px;text-align:center}
+.sb{background:color-mix(in srgb,var(--sell) 7%,transparent);border:1px solid color-mix(in srgb,var(--sell) 40%,transparent)}
+.tb{background:color-mix(in srgb,var(--buy) 7%,transparent);border:1px solid color-mix(in srgb,var(--buy) 40%,transparent)}
+.sb .sp{font-size:22px;font-weight:800;color:var(--sell);font-variant-numeric:tabular-nums}
+.tb .tp{font-size:22px;font-weight:800;color:var(--buy);font-variant-numeric:tabular-nums}
+.sl{font-size:11.5px;color:var(--sub);letter-spacing:.04em}
+.cb{margin:14px 0;text-align:center}
+.mw{display:inline-block;padding:4px 10px;border-radius:7px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--buy) 14%,transparent);color:var(--buy)}
+.mn{display:inline-block;padding:4px 10px;border-radius:7px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+/* 리스크 아이템 */
+.ri{padding:10px 14px;margin:7px 0;border-radius:0 8px 8px 0;border-left:3px solid var(--warn);background:var(--card2)}
+.rh{border-left-color:var(--sell);background:color-mix(in srgb,var(--sell) 5%,transparent)}
+.rm{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 5%,transparent)}
+.rl{border-left-color:var(--buy);background:color-mix(in srgb,var(--buy) 5%,transparent)}
+.disc{font-size:12px;color:var(--sub);text-align:center;padding:20px;margin-top:20px;border-top:1px solid var(--border)}
+/* 푸터·카드류 — 통합 토큰 기반 (테마는 color-mix 가 자동 처리) */
+.footer{margin-top:24px;padding:18px 20px;background:var(--card);border-radius:12px;border:1px solid var(--border)}
+.footer h3{color:var(--highlight);margin-bottom:10px;font-size:15px;font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.footer table{font-size:13px}
+.footer code{background:color-mix(in srgb,var(--text) 7%,transparent);padding:2px 8px;border-radius:4px;color:var(--warning)}
+.disclaimer{margin-top:20px;padding:14px 16px;border-top:1px solid var(--border);color:var(--sub);font-size:12px;line-height:1.6}
+.disclaimer h4{color:var(--warning);margin-bottom:6px;font-size:13px}
+.disclaimer ul{padding-left:18px}
+.disclaimer li{margin:3px 0}
+.debate-card{background:color-mix(in srgb,var(--debate) 6%,transparent);border:1px solid color-mix(in srgb,var(--debate) 22%,transparent);border-left:4px solid var(--debate);border-radius:0 10px 10px 0;padding:15px 18px;margin:14px 0}
+.debate-card .card-title{color:var(--debate);font-weight:750;margin-bottom:8px;font-size:13px;letter-spacing:.05em}
+.contrarian-card{background:color-mix(in srgb,var(--contrarian) 6%,transparent);border:1px solid color-mix(in srgb,var(--contrarian) 22%,transparent);border-left:4px solid var(--contrarian);border-radius:0 10px 10px 0;padding:15px 18px;margin:14px 0}
+.contrarian-card .card-title{color:var(--contrarian);font-weight:750;margin-bottom:8px;font-size:13px;letter-spacing:.05em}
+.strong-buy{background:color-mix(in srgb,var(--buy) 7%,transparent);border:1px solid color-mix(in srgb,var(--buy) 45%,transparent);border-left:4px solid var(--buy);border-radius:8px;padding:15px 18px;margin:12px 0}
+.strong-buy h4{color:var(--buy);font-size:15.5px;margin-bottom:8px}
+.strong-buy h4::before{content:"🟢 "}
+.strong-sell{background:color-mix(in srgb,var(--sell) 7%,transparent);border:1px solid color-mix(in srgb,var(--sell) 45%,transparent);border-left:4px solid var(--sell);border-radius:8px;padding:15px 18px;margin:12px 0}
+.strong-sell h4{color:var(--sell);font-size:15.5px;margin-bottom:8px}
+.strong-sell h4::before{content:"🔴 "}
+.dl-bar{position:sticky;top:0;z-index:99;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;justify-content:flex-end;gap:8px;margin:-20px -18px 18px}
+.dl-btn{background:var(--blue);color:#fff;border:none;padding:6px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.dl-btn:hover{opacity:0.85}
+.dl-btn svg{width:14px;height:14px;fill:currentColor}
+.theme-toggle{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text);border:1px solid var(--border);padding:6px 14px;border-radius:8px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.theme-toggle:hover{border-color:var(--highlight)}
+.cmd-guide{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:20px}
+.cmd-guide h2{font-size:15px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);color:var(--blue)}
+.cmd-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.cmd-item{background:var(--card2);padding:8px 10px;border-radius:6px;font-size:12px;border:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+.cmd-item code{color:var(--blue);font-weight:600;font-size:12px}
+.cmd-item span{color:var(--sub);display:block;margin-top:2px}
+/* 리스크 히트맵 셀 — 다크 */
+.hm-ll{fill:rgba(63,185,80,0.13)}.hm-mm{fill:rgba(210,153,34,0.16)}.hm-mh{fill:rgba(248,81,73,0.16)}.hm-hh{fill:rgba(248,81,73,0.28)}
+/* 리스크 히트맵 셀 — 라이트 (opacity 강화) */
+[data-theme="light"] .hm-ll{fill:rgba(0,160,80,0.22)}
+[data-theme="light"] .hm-mm{fill:rgba(180,100,0,0.22)}
+[data-theme="light"] .hm-mh{fill:rgba(200,30,30,0.22)}
+[data-theme="light"] .hm-hh{fill:rgba(200,30,30,0.38)}
+/* 라이트 모드 SVG 범용 보정 */
+[data-theme="light"] .radar-fill{fill:rgba(13,124,102,0.18)}
+@media print{.dl-bar{display:none}.cmd-guide{display:none}}
+@media(max-width:600px){.kg{grid-template-columns:repeat(2,1fr)}.sc{grid-template-columns:1fr}.cmd-grid{grid-template-columns:1fr 1fr}body{padding:10px;font-size:15px}.header h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="dl-bar"><button class="theme-toggle" onclick="toggleTheme()" title="라이트/다크 모드"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4C13.92 3.04 13.46 3 13 3h-1z"/></svg><span id="theme-label">라이트</span></button><button class="dl-btn" onclick="downloadReport()" title="HTML 다운로드"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18v12.17l3.59-3.58L17 12l-5 5-5-5 1.41-1.41L12 14.17V2z"/></svg>다운로드</button><button class="dl-btn" style="background:var(--border)" onclick="window.print()" title="PDF 인쇄"><svg viewBox="0 0 24 24"><path d="M19 8h-1V3H6v5H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zM8 5h8v3H8V5zm8 14H8v-4h8v4zm2-4v-2H6v2H4v-4c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v4h-2z"/></svg>PDF</button></div>
+<div class="header"><h1>벌컨머티리얼즈(VMC) — 재분석 v19 (이전 비교 미포함) (VMC)</h1><div class="meta">주식 종합 분석 리포트 | 2026-12-07</div><div style="margin-top:8px"><span class="badge b-hold">중립</span> <span class="badge b-score">59/100</span></div></div>
+<div class="sec" style="border-left:4px solid var(--highlight,#58a6ff);padding:18px 20px;margin-bottom:14px"><div style="font-size:12px;color:var(--sub);font-weight:700;letter-spacing:.5px">투자 논지</div><div style="font-size:18px;font-weight:800;line-height:1.45;margin:6px 0 10px 0">넓은 해자의 우량 골재 사업자이나, 현재가는 품질을 이미 반영했고 이익 추정 하향·고금리·공공 재원 공백이 상단을 막아 12개월 기대수익이 거의 없다(목표주가 $290, 중립).</div><div style="display:flex;gap:10px;margin:7px 0;align-items:baseline"><div style="flex:none;min-width:96px;font-size:12px;color:var(--sub);font-weight:700">반증 조건</div><div style="font-size:14px" style="color:#f5a623">EPS 추정 상향 건수가 하향을 넘어서고 2027 EPS가 $10.6 이상으로 올라가거나, 5년 인프라 재승인 법안이 통과되고 금리가 안정돼 30배 이상 멀티플이 유지되면 목표주가를 $330 이상으로 올려야 한다.</div></div></div>
+<div class="sec"><h2>핵심 지표</h2><div class="kg"><div class="ki"><div class="kl">현재가</div><div class="kv">$292.15</div></div><div class="ki"><div class="kl">시가총액</div><div class="kv">$37.5B</div></div><div class="ki"><div class="kl">PER</div><div class="kv">trailing 34.2 / fwd 29.1</div></div><div class="ki"><div class="kl">52주 범위</div><div class="kv">$237.03~$331.09</div></div><div class="ki"><div class="kl">EV/EBITDA</div><div class="kv">약 18.6배</div></div><div class="ki"><div class="kl">FCF 수익률</div><div class="kv">약 1.9%</div></div><div class="ki"><div class="kl">순차입/EBITDA</div><div class="kv">약 2.3배</div></div><div class="ki"><div class="kl">영업이익률</div><div class="kv">19.8%</div></div><div class="ki"><div class="kl">2027 EPS 추정(90일 변화)</div><div class="kv">$10.06 (-6.7%)</div></div><div class="ki"><div class="kl">증권사 평균 제시가</div><div class="kv">$313.6 (23명)</div></div></div></div>
+<div class="sec"><h2>손절/목표가 (ATR 기반)</h2><div class="sc"><div class="sb"><div class="sl">손절가 (ATR 2x)</div><div class="sp">$277.00</div><div class="dn" style="font-size:13px">-5.2%</div></div><div class="tb"><div class="sl">목표가 (R:R 1:2)</div><div class="tp">$290.00</div><div class="up" style="font-size:13px">-0.7%</div></div></div><div class="cb"><svg viewBox="0 0 380 85" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:380px;"><rect x="30" y="30" width="320" height="16" fill="var(--border)" rx="8"/><rect x="166" y="30" width="44" height="16" fill="rgba(66,165,245,0.15)" rx="8"/><line x1="166" y1="26" x2="166" y2="50" stroke="var(--sell)" stroke-width="2"/><text x="166" y="22" fill="var(--sell)" font-size="10" text-anchor="middle">$277</text><line x1="218" y1="24" x2="218" y2="52" stroke="var(--text)" stroke-width="3"/><text x="218" y="66" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">$292</text><line x1="210" y1="26" x2="210" y2="50" stroke="var(--buy)" stroke-width="2"/><text x="210" y="22" fill="var(--buy)" font-size="10" text-anchor="middle">$290</text><text x="30" y="80" fill="var(--sub)" font-size="9">52주 저: $237</text><text x="350" y="80" fill="var(--sub)" font-size="9" text-anchor="end">52주 고: $331</text></svg></div><p style="color:var(--sub);font-size:13px;text-align:center">ATR(14): $7.57 | R:R 1:2</p></div>
+<div class="sec"><h2>핵심 요약</h2><p>벌컨머티리얼즈는 미국 최대 골재 생산자로, 채석장 인허가 장벽과 짧은 운송 반경에서 나오는 지역 과점 해자가 넓다. 매출이 전년 대비 -4.7% 줄었는데도 영업이익률 19.8%를 지킨 것이 그 증거다. 그러나 가격 시점 2026-12-04 종가 $292.15에서 후행 PER 34.2배, 선행 PER 29.1배, EV/EBITDA 약 18.6배, FCF 수익률 약 1.9%로 미 10년물 5.08% 대비 매력이 낮다. 이익 추정치는 하향으로 기울어(2026·2027 연간 EPS 30일 하향 16건 대 상향 2~3건, 2027 EPS 90일 -6.7%) 고밸류를 정당화할 상향 동력이 보이지 않는다. 종합 점수 59점, 중립. 12개월 목표주가 $290(PER·EV/EBITDA·증권사 평균 제시가 가중), 손절가 $277.</p></div>
+<div class="sec"><h2>스코어카드</h2><div class="cb"><svg viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:280px;"><polygon points="140.0,100.0 169.4,109.5 187.6,134.5 187.6,165.5 169.4,190.5 140.0,200.0 110.6,190.5 92.4,165.5 92.4,134.5 110.6,109.5" fill="none" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="3,3"/><polygon points="140.0,50.0 198.8,69.1 235.1,119.1 235.1,180.9 198.8,230.9 140.0,250.0 81.2,230.9 44.9,180.9 44.9,119.1 81.2,69.1" fill="none" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="3,3"/><polygon points="140.0,50.0 198.8,69.1 235.1,119.1 235.1,180.9 198.8,230.9 140.0,250.0 81.2,230.9 44.9,180.9 44.9,119.1 81.2,69.1" fill="none" stroke="var(--border)" stroke-width="1"/><polygon class="radar-fill" points="140.0,65.0 169.4,109.5 201.8,129.9 201.8,170.1 160.6,178.3 140.0,205.0 110.6,190.5 63.9,174.7 78.2,129.9 116.5,117.6" fill="rgba(38,166,154,0.22)" stroke="var(--buy)" stroke-width="2"/><line x1="140" y1="150" x2="140.0" y2="50.0" stroke="var(--border)" stroke-width="0.5"/><text x="140.0" y="25.0" fill="var(--sub)" font-size="11" text-anchor="middle" dominant-baseline="middle">경제적 해자</text><circle cx="140.0" cy="65.0" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="198.8" y2="69.1" stroke="var(--border)" stroke-width="0.5"/><text x="213.5" y="48.9" fill="var(--sub)" font-size="11" text-anchor="start" dominant-baseline="middle">성장성</text><circle cx="169.4" cy="109.5" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="235.1" y2="119.1" stroke="var(--border)" stroke-width="0.5"/><text x="258.9" y="111.4" fill="var(--sub)" font-size="11" text-anchor="start" dominant-baseline="middle">수익성</text><circle cx="201.8" cy="129.9" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="235.1" y2="180.9" stroke="var(--border)" stroke-width="0.5"/><text x="258.9" y="188.6" fill="var(--sub)" font-size="11" text-anchor="start" dominant-baseline="middle">재무 건전성</text><circle cx="201.8" cy="170.1" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="198.8" y2="230.9" stroke="var(--border)" stroke-width="0.5"/><text x="213.5" y="251.1" fill="var(--sub)" font-size="11" text-anchor="start" dominant-baseline="middle">밸류에이션</text><circle cx="160.6" cy="178.3" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="140.0" y2="250.0" stroke="var(--border)" stroke-width="0.5"/><text x="140.0" y="275.0" fill="var(--sub)" font-size="11" text-anchor="middle" dominant-baseline="middle">모멘텀·기술</text><circle cx="140.0" cy="205.0" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="81.2" y2="230.9" stroke="var(--border)" stroke-width="0.5"/><text x="66.5" y="251.1" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">리스크(하방)</text><circle cx="110.6" cy="190.5" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="44.9" y2="180.9" stroke="var(--border)" stroke-width="0.5"/><text x="21.1" y="188.6" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">산업·경쟁 지위</text><circle cx="63.9" cy="174.7" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="44.9" y2="119.1" stroke="var(--border)" stroke-width="0.5"/><text x="21.1" y="111.4" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">경영·자본배분</text><circle cx="78.2" cy="129.9" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="81.2" y2="69.1" stroke="var(--border)" stroke-width="0.5"/><text x="66.5" y="48.9" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">매크로 적합성</text><circle cx="116.5" cy="117.6" r="3" fill="var(--buy)"/></svg></div><details class="tbl-fold"><summary style="cursor:pointer;color:var(--sub);font-size:13px;padding:4px 0">상세 데이터 표 펼치기 (10행)</summary><table><thead><tr><th>항목</th><th>점수</th><th>만점</th></tr></thead><tbody><tr><td>경제적 해자</td><td>8.5</td><td>/10</td></tr><tr><td>성장성</td><td>5.0</td><td>/10</td></tr><tr><td>수익성</td><td>6.5</td><td>/10</td></tr><tr><td>재무 건전성</td><td>6.5</td><td>/10</td></tr><tr><td>밸류에이션</td><td>3.5</td><td>/10</td></tr><tr><td>모멘텀·기술</td><td>5.5</td><td>/10</td></tr><tr><td>리스크(하방)</td><td>5.0</td><td>/10</td></tr><tr><td>산업·경쟁 지위</td><td>8.0</td><td>/10</td></tr><tr><td>경영·자본배분</td><td>6.5</td><td>/10</td></tr><tr><td>매크로 적합성</td><td>4.0</td><td>/10</td></tr></tbody></table></details><p style="text-align:right;font-weight:700;margin-top:8px">종합: 59/100</p></div>
+<div class="sec"><h2>버전 추이</h2><table><thead><tr><th>버전</th><th>분석일</th><th>점수</th><th>등급</th><th>목표가</th></tr></thead><tbody><tr><td>v16</td><td>2026-11-07</td><td>63</td><td>중립</td><td>$312</td></tr><tr><td>v17</td><td>2026-11-16</td><td>63</td><td>중립</td><td>$300</td></tr><tr><td>v18</td><td>2026-11-26</td><td>65</td><td>중립</td><td>$313</td></tr></tbody></table><p style="color:var(--sub);font-size:12.5px;margin-top:6px">최근 3개 버전 <span class="up">+2pt (직전 대비)</span> — 각 버전은 BLIND 재분석(이전 결론 미참조) 독립 산출</p></div>
+<div class="sec"><h2>기업개요 & Moat <span class="mw">넓음(Wide)</span></h2><p>벌컨머티리얼즈(Vulcan Materials, NYSE: VMC)는 쇄석·모래·자갈 등 건설용 골재를 주력으로 아스팔트·레미콘 사업을 함께 하는 미국 건자재 기업이다. 시가총액 약 $37.5B, 주식수 약 1.283억 주, TTM 매출 약 $8.01B. 골재는 도로·교량 등 공공 인프라, 비주거 건설(데이터센터·공장), 주거 건설에 고루 투입된다. 기관 보유 비중 98.4%, 공매도 비중 유통주식의 4.4%.</p><h3>Moat 상세</h3><p>골재는 톤당 가격이 낮고 무거워 육상 운송비가 제품값을 빠르게 넘어서므로, 시장이 채석장 주변 반경으로 쪼개진다. 신규 채석장은 환경·지역 인허가로 사실상 새로 열기 어렵고, 기존 매장량을 보유한 사업자가 지역 과점을 누린다. 이 구조 때문에 물량이 줄어드는 국면에서도 가격을 올려 이익을 방어할 수 있다. 2026-3분기 매출 $2.185B로 전년 동기 대비 -4.7%였지만 영업이익 $0.524B로 -3.5%에 그쳐 마진을 거의 지켰다. 해자 자체의 훼손 신호는 입력 자료에서 확인되지 않는다.</p></div>
+<div class="sec"><h2>재무분석</h2><h3>분석</h3><p>TTM 매출 약 $8.01B(YoY -4.7%), 매출총이익률 27.5%, 영업이익률 19.8%, 순이익률 13.8%, ROE 12.9%. 분기 흐름은 계절성이 뚜렷하다 — 2026-1분기 매출 $1.756B·영업이익 $0.266B로 저점, 2분기 $2.156B·$0.467B, 3분기 $2.185B·$0.524B. 3분기 회계 기준 희석 EPS $2.80은 전년 동기 $2.82와 비슷하다. 영업현금흐름 $1.514B 중 약 $0.80B가 설비투자로 나가 FCF는 $711M에 그쳐, 순이익(분기 합산 약 $1.10B)의 약 64%만 현금으로 남는다. 총차입 $5.32B, 현금 $107M, 순차입 약 $5.22B로 EBITDA $2.30B 대비 약 2.3배다. 감당 가능한 수준이지만 금리 5%대 환경에서 차환 비용은 부담이다.</p></div>
+<div class="sec"><h2>밸류에이션</h2><p>현재가 $292.15 기준 후행 PER 34.2배(TTM EPS $8.55), 선행 PER 29.1배(2027 EPS 추정 $10.06), PEG 2.0, PBR 4.5배, PSR 4.7배, EV 약 $42.7B로 EV/EBITDA 약 18.6배, EV/매출 5.3배. FCF 수익률은 약 1.9%로 미 10년물 5.08%보다 크게 낮다. 목표주가는 세 방법 가중 평균이다. ① 2027 EPS $10.06 × 28배 = 약 $282(가중 50%). ② 2027 EBITDA 약 $2.49B(TTM $2.30B에 매출 +4.7%와 소폭 마진 개선 가정) × 17배 = EV 약 $42.3B, 순차입 $5.22B 차감 후 주당 약 $289(가중 30%). ③ 증권사 평균 제시가 $313.6(가중 20%). 합산 약 $290.4로 12개월 목표주가 $290, 현재가 대비 약 -0.7%. 골재 업종이 역사적으로 프리미엄을 받아온 점을 감안해도 기대수익은 거의 없다.</p></div>
+<div class="sec"><h2>모멘텀 & 컨센서스</h2><p>주가는 50일선 $268.7, 200일선 $277.4를 모두 웃돌고 52주 범위($237.03~$331.09)의 59% 위치에 있어 가격 추세는 양호하다. 반면 이익 추정치 흐름은 약하다. 2027 EPS 추정은 90일 전 $10.78에서 $10.06으로 -6.7%, 30일간 하향 16건 대 상향 3건. 2026 4분기 EPS 추정 $2.09는 90일 -7.4%. 실적 서프라이즈도 2026-1분기 +22.3% → 2분기 +4.9% → 3분기 +0.7%로 상회 폭이 줄고 있다. 증권사 의견은 최근 90일 12건 모두 유지였고 제시가는 상향 8건(3분기 실적 직후 집중)·하향 4건, 평균 제시가 $313.6·중앙값 $320으로 현재가보다 약 7~10% 높다. 가격과 추정치 방향이 엇갈리는 상태다.</p></div>
+<div class="sec"><h2>산업 & 경쟁구도</h2><p>수요처별로 엇갈린다(infrastructure KB, 2026-12-04 갱신, 2026-10 FRED·Census 기준). 데이터센터 건설지출은 $105.2B로 +93.9% YoY, 사상 처음 $100B를 넘어 비주거 골재 수요를 받친다. 공공 건설은 $550.3B로 +1.4%. 반면 민간 주거는 -6.2%(30년 모기지 7.21%, NAHB 주택시장지수 25), 데이터센터 제외 민간 비주거는 -3.8%, 총건설지출은 -1.1%다. 공공 쪽 불확실성이 크다 — IIJA 지상교통 권한이 2026-09-30 만료돼 2026-12-11까지 단기 연장됐으나 선지급 예산이 빠져 주정부 도로·교량 재원이 13% 줄 수 있다는 우려가 있고, 5년 $580B 규모 후속 법안은 하원 교통위만 통과한 상태다. 같은 KB는 2026 계획 미국 AI 데이터센터의 30~50%가 전력장비 부족으로 지연·취소될 수 있다고 적고 있어, 데이터센터 수요도 일정 리스크가 있다. 2027 매출 추정 +4.7%는 공공 재원 정상화를 일부 전제한 숫자로 본다.</p></div>
+<div class="sec"><h2>리스크 분석</h2><p>핵심 리스크는 밸류에이션이다. 선행 PER 29배, FCF 수익률 1.9%는 금리 5%대에서 멀티플 압축 여지가 크다는 뜻이고, 12/9 FOMC 인상 가능성이 그 촉매가 될 수 있다. 둘째, 이익 추정 하향이 이어지는 중이다. 셋째, 공공 인프라 재원 공백(IIJA 단기 연장의 12/11 기한)이다. 넷째, 주거 건설 위축이 길어지는 것이다. 재무 구조(순차입/EBITDA 약 2.3배)는 관리 가능한 수준이고, 베타 0.97·ATR 2.6%로 변동성은 보통이다.</p><div class="cb"><svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:320px;"><rect class="hm-ll" x="60" y="170" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mm" x="60" y="100" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mh" x="60" y="30" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mm" x="140" y="170" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mm" x="140" y="100" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mh" x="140" y="30" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mh" x="220" y="170" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mh" x="220" y="100" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-hh" x="220" y="30" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><circle cx="180" cy="120" r="5" fill="var(--buy)"/><text x="189" y="124" fill="var(--text)" font-size="10">고금리발 멀티플 압축</text><circle cx="180" cy="138" r="5" fill="var(--buy)"/><text x="189" y="142" fill="var(--text)" font-size="10">이익 추정 하향 지속</text><circle cx="180" cy="156" r="5" fill="var(--buy)"/><text x="189" y="160" fill="var(--text)" font-size="10">공공 인프라 재원 공백</text><circle cx="180" cy="174" r="5" fill="var(--buy)"/><text x="189" y="178" fill="var(--text)" font-size="10">주거 건설 위축 장기화</text><circle cx="180" cy="192" r="5" fill="var(--buy)"/><text x="189" y="196" fill="var(--text)" font-size="10">데이터센터 일정 지연</text><text x="100" y="258" fill="var(--sub)" font-size="11" text-anchor="middle">저</text><text x="50" y="205" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">저</text><text x="180" y="258" fill="var(--sub)" font-size="11" text-anchor="middle">중</text><text x="50" y="135" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">중</text><text x="260" y="258" fill="var(--sub)" font-size="11" text-anchor="middle">고</text><text x="50" y="65" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">고</text><text x="180.0" y="272" fill="var(--sub)" font-size="12" text-anchor="middle">발생가능성 →</text></svg></div><div class="ri rl"><strong>고금리발 멀티플 압축</strong> (발생: 높음, 영향: 주가 -10~20%)<br><span style="color:var(--sub);font-size:13px">선행 PER 29.1배·FCF 수익률 1.9%로 미 10년물 5.08% 대비 매력이 낮다. 12/9 FOMC 인상과 10년물 5%대 고착 시 이익 변화 없이도 할인율 상승으로 주가가 압축될 수 있다.</span></div><div class="ri rl"><strong>이익 추정 하향 지속</strong> (발생: 높음, 영향: 2027 EPS 성장률 축소)<br><span style="color:var(--sub);font-size:13px">2026·2027 연간 EPS 30일 하향 16건 대 상향 2~3건, 2027 EPS 90일 -6.7%. 실적 서프라이즈 폭도 +22.3%→+4.9%→+0.7%로 줄고 있다.</span></div><div class="ri rl"><strong>공공 인프라 재원 공백</strong> (발생: 중간, 영향: 공공 물량 감소)<br><span style="color:var(--sub);font-size:13px">IIJA 지상교통 권한 2026-09-30 만료 후 2026-12-11까지 단기 연장, 선지급 예산 미포함으로 주정부 도로·교량 재원 13% 감소 우려(KB 2026-12-04 기준). 후속 5년 법안은 본회의 미통과.</span></div><div class="ri rl"><strong>주거 건설 위축 장기화</strong> (발생: 중간, 영향: 주거용 골재 물량 감소)<br><span style="color:var(--sub);font-size:13px">2026-10 민간 주거 건설지출 -6.2% YoY, 30년 모기지 7.21%, NAHB 지수 25(KB 2026-12-04 기준). 매파 금리 레짐이 이어지면 회복이 늦어진다.</span></div><div class="ri rl"><strong>데이터센터 일정 지연</strong> (발생: 낮음, 영향: 비주거 수요 기대 약화)<br><span style="color:var(--sub);font-size:13px">KB는 2026 계획 미국 AI 데이터센터의 30~50%가 전력장비 부족으로 지연·취소될 수 있다고 적는다. 데이터센터 건설지출 급증($105.2B, +93.9%)이 골재 수요로 이어지는 속도가 기대보다 느릴 수 있다.</span></div></div>
+<div class="sec"><h2>매매 전략</h2><p>중립. 현재가는 목표주가 $290과 거의 같아 신규 매수 근거가 약하다. 보유자는 50일선($268.7)·200일선($277.4) 위 추세가 유지되는 동안 보유하고, 종가 기준 $277(2×ATR 손절) 이탈 시 비중을 줄인다. 다음 실적일은 2027-02-16로 30일 밖이며, 단기 변수는 12/9 FOMC, 12/10 11월 CPI, 12/11 IIJA 단기 연장 기한이다. 신규 진입은 선행 PER 25배 안팎(약 $250)까지 조정되거나 EPS 추정 상향 건수가 하향을 넘어설 때 검토한다.</p></div>
+<div class="sec"><h2>§ 신뢰 구간</h2>약세($225): 2027 EPS 추정이 현재 하향 속도대로 약 $9.3까지 내려가고, FOMC 인상과 10년물 5%대 고착으로 PER이 24배로 압축되는 경우. IIJA 후속 처리가 늦어질수록 확률이 오른다. / 기본($290): 2026 4분기 EPS가 추정 $2.09 부근, 2027 매출 +4% 안팎 회복, 가격 인상이 물량 약세를 상쇄하되 고밸류가 상단을 막아 현 수준 근처에서 횡보. / 강세($340): 인프라 재승인 통과와 데이터센터 건설 호조로 2027 EPS가 $10.6 이상 상향되고, 금리 안정 시 32배 멀티플 유지. 증권사 제시가 상단 $365에 근접.</div>
+<div class="sec"><h2>§ 약한 가정 3개 (가장 취약한 가정)</h2>1. 가격 인상이 물량 감소를 계속 상쇄한다 — 반증 시 영업이익률 19.8%가 무너지며 2027 EPS +14% 성장 전제가 깨지고 약세 시나리오로 이동. / 2. IIJA 공백이 단기 연장·후속 법안으로 메워진다 — 12/11 이후 연장이 끊기거나 선지급 예산 삭감이 현실화하면 2027 매출 +4.7% 추정이 하향. / 3. 고금리가 멀티플을 28배 이하로 끌어내리지 않는다 — 12/9 FOMC 인상과 10년물 5% 이상 고착 시 이익 변화 없이도 주가가 10~15% 압축될 수 있음.</div>
+<div class="sec"><h2>§ 최근 변화</h2>이익 추정 하향: 2027 연간 EPS 추정 $10.06은 90일 전 $10.78 대비 -6.7%, 30일간 하향 16건 대 상향 3건. 2026 연간도 90일 -3.8%(하향 16 대 상향 2), 2026 4분기 추정 $2.09는 90일 -7.4%(30일 하향 12 대 상향 2). / 실적 서프라이즈 둔화: 최근 4개 분기 조정 EPS 서프라이즈 2025-4Q -19.5%, 2026-1Q +22.3%, 2Q +4.9%, 3Q +0.7%. 2026-3Q 매출 $2.185B로 전년 동기 $2.292B 대비 -4.7%. / 증권사 의견: 최근 90일 12건 모두 의견 유지, 증권사 제시가 상향 8건(3분기 실적 직후 집중, 예: 12/02 $300→$315)·하향 4건(주로 10월 중순~말). 평균 증권사 제시가 $313.6, 범위 $240~$365. / 매크로·산업(infrastructure KB, 2026-12-04 갱신): 2026-10 총건설지출 $2,215.7B(-1.1% YoY), 데이터센터 $105.2B(+93.9%), 민간 주거 -6.2%, 공공 +1.4%. IIJA 2026-09-30 만료 후 2026-12-11까지 단기 연장(선지급 예산 미포함). 30년 모기지 7.21%. / 금리: 미 10년물 5.08%(2026-12-03 관측, 1개월 전 4.95%), 12/9 FOMC 인상 예상 다수라는 프리뷰. / 보도 제목 기준: 'Vulcan Materials (VMC) Stock Looks Fully Priced On Its Cash Flow Outlook'(11/28), 'Why Does CRH Stock Get Half Vulcan's Multiple?'(12/01) 등. 제목만으로 방향을 판단하지 않으며, 12/05자 동종사 제목은 가격 시점(12/04)보다 늦다.</div>
+<div class="disc disclaimer"><h4 style="display:none">⚠️ 주의사항</h4>이 리포트는 AI가 자동 생성한 참고 자료이며, 투자 권유가 아닙니다.<br>투자 결정은 본인의 판단과 책임 하에 이루어져야 합니다.<br>생성일: 2026-12-07 | 종목분석 에이전트 v3.5 (생성: report-generator)</div>
+
+<div class="cmd-guide footer">
+<h2>명령어 가이드</h2>
+<div class="cmd-grid">
+<div class="cmd-item"><code>/종목분석</code><span>종목 심층 분석</span></div>
+<div class="cmd-item"><code>/빠른분석</code><span>핵심 지표 + ATR</span></div>
+<div class="cmd-item"><code>/비교분석</code><span>두 종목 비교</span></div>
+<div class="cmd-item"><code>/손절계산</code><span>ATR 손절/목표가</span></div>
+<div class="cmd-item"><code>/리포트</code><span>HTML 재생성</span></div>
+<div class="cmd-item"><code>/모닝브리핑</code><span>오전 시장 브리핑</span></div>
+<div class="cmd-item"><code>/이브닝브리핑</code><span>저녁 시장 브리핑</span></div>
+<div class="cmd-item"><code>/주간리포트</code><span>주간 종합 분석</span></div>
+<div class="cmd-item"><code>/크립토브리핑</code><span>크립토 시장</span></div>
+<div class="cmd-item"><code>/글로벌인텔리전스</code><span>매크로 4축 분석</span></div>
+<div class="cmd-item"><code>/모델포트폴리오</code><span>4종 모델 비교</span></div>
+<div class="cmd-item"><code>/내포트폴리오</code><span>내 자산 분석</span></div>
+<div class="cmd-item"><code>/리밸런싱</code><span>포트폴리오 조정</span></div>
+<div class="cmd-item"><code>/성과리뷰</code><span>과거 제안 적중률</span></div>
+<div class="cmd-item"><code>/풀브리핑</code><span>A+B+C+E 4편</span></div>
+<div class="cmd-item"><code>/KB업데이트</code><span>섹터 KB 갱신</span></div>
+<div class="cmd-item"><code>/KB점검</code><span>KB 건강 점검</span></div>
+<div class="cmd-item"><code>/애널리스트PDF</code><span>IB PDF 드롭존 처리</span></div>
+<div class="cmd-item"><code>/애널리스트스크랩</code><span>웹 자동 수집 (IB·미디어·한국·YT)</span></div>
+<div class="cmd-item"><code>/리서치업데이트</code><span>Research KB 갱신 (학술·씽크탱크)</span></div>
+<div class="cmd-item"><code>/재분석실행</code><span>대상 자동 검출 + 일괄 재분석</span></div>
+<div class="cmd-item"><code>/재분석점검</code><span>재분석 후보 미리보기</span></div>
+</div>
+</div>
+
+<script>function toggleTheme(){var b=document.body,t=b.getAttribute("data-theme")==="light"?"dark":"light";if(t==="light"){b.setAttribute("data-theme","light");document.getElementById("theme-label").textContent="다크";}else{b.removeAttribute("data-theme");document.getElementById("theme-label").textContent="라이트";}localStorage.setItem("theme",t);}function downloadReport(){var a=document.createElement("a");a.href="data:text/html;charset=utf-8,"+encodeURIComponent(document.documentElement.outerHTML);a.download="VMC_VulcanMaterials_20261207.html";a.click();}(function(){var t=localStorage.getItem("theme");if(t==="light"){document.body.setAttribute("data-theme","light");var l=document.getElementById("theme-label");if(l)l.textContent="다크";}})();</script>
+</body>
+</html>
