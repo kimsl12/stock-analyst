@@ -366,6 +366,12 @@ SUPPLY_CHAIN_PLACEHOLDER
 > **[2026-11-25 정정 안내]** 아래 KB 업데이트 이력 표의 과거 날짜 행은 이력 보존 원문이다. 이 가운데 '셧다운 블랙아웃·9·10월 BLS 미발표' 서술은 `macro/us_economy.md` 상단 2026-11-25 정정 블록으로 대체됨.
 
 | 날짜 | 파일 | 변경 | 레코드 |
+| 2026-12-07 | `industry/semiconductor.md` | 6개월 공백 전면 재작성: 3Q26 실적(삼성 OP 107.4조·SK 83.3조·TSMC 10월 NT$586.9B·NVDA $115.8B), 메모리 가격 모멘텀 급감속·NAND 첫 하락, DRAM 점유율 삼성 38% 1위, yfinance 실측 밸류(SOX 고점 -36%), BIS 원격접근 규칙, 11월 반도체 수출 +264.9% | +27 |
+| 2026-12-07 | `industry/ai.md` | 6개월 공백 전면 재작성: capex ~$730B·NVDA Q3 $115.8B/지배구조 쇼크·Anthropic 상장(ANT)·OpenAI 정체·AI주 고점 대비 -30~-65%(yfinance)·EU 고위험 연기·네카오 Q3 | +27 |
+| 2026-12-07 | `industry/robotics.md` | 6개월 공백 전면 재작성: IFR WR2026 사상최대 설치 vs 로봇주 급락 괴리, Optimus 초기생산(판매 2027말), Unitree 상장, BD RMAC, 한국 로봇 3Q 적자 지속, yfinance 주가 실측 | +26 |
+| 2026-12-07 | `industry/battery.md` | 6개월 공백 전면 재작성: SNE 1~10월 점유(CATL 38.4%·LGES 7.8%), K3 3Q(LGES 7,560억·SDI 4,078억 흑전·SK온 -805억), 리튬 86,500위안 1년 최저, ESS 셀 1,043GWh, EU PHEV 상한, 배터리주 6월比 -30~60% | +27 |
+| 2026-12-07 | `industry/auto.md` | 6개월 공백 전면 재작성: 관세 15% 유지(Section 301 중첩 쟁점)·현대 3Q OP 2.68조/가이던스 하향·기아 3Q OP 1.82조·현대차 6M -57%·4Q 원화강세 역풍·SAAR 15.71M(FRED)·중국 NEV 수출 +145%·EU BEV 23.4%·OEM 3Q·로보택시 | +26 |
+| 2026-12-07 | `industry/defense_industry.md` | 6개월 만의 전면 재작성: K-방산 3분기 어닝쇼크·수주 공백·LIG D&A 제재, 미 Primes 3분기 백로그 신기록(LMT $292B·RTX $340B), Rheinmetall 2차 하향, FY27 미 예산 $1.15조, NATO 앙카라, 2027 국방예산 72.66조, yfinance 주가 실측 | +25 |
 | 2026-12-06 | `market/economic_calendar.md` | **/KB점검 P1 auto-trigger 재수집(11-15 이후 첫 정식 갱신)** -- CURRENT 2026-12-07~2027-01-09(12/9 FOMC 25bp 인상 base·12/10 11월 CPI·12/15 PPI·12/16 소매판매·12/17~18 ECB/BOE/BOJ·12/23 PCE+Q3 GDP 3차·1/8 12월 NFP·1/14 BOK)·확정 결과 11/16~12/05(NFP −6천·BOK 11/26 3.25% 인상·ISM 55.4/55.8·근원 PCE 3.26%)·vu 12-13 | +8 (`market/economic_calendar.jsonl`) |
 | 2026-12-06 | `macro/geopolitics.md` | **러-우 '협상 날짜' 공동촉구 vs 크렘린 거부·키이우 5일 연속 공습, 가자 ISF 시범배치 승인** -- 北 12월 하순 전원회의 소집, 호르무즈 이란 기뢰부설 무인정 타격(11.29), BIS 11.19 칩 규칙 누락분 정정, 미중 truce 1.10 D-35 유지, 스카버러 12.4 물대포설 2024 판정 배제 | +8 |
 | 2026-12-06 | `macro/global_risk_factors.md` | **신용 정상화(HY -29bp) vs AI 지배구조 쇼크·크립토 붕괴로 리스크자산 재균열** -- 12/4 NVDA 10-Q 지연·OpenAI 매출 정체·NFP -6K → SOX -6.4%·VIX 21.67, BTC $43.1K(-28%), 12/9 인상 사실상 확정, Top5 재편(크립토 3위·신용 4위), 금 $3,783·브렌트 $91.6 정정 | +12 |
@@ -425,21 +431,6 @@ SUPPLY_CHAIN_PLACEHOLDER
 | 2026-11-21 | `industry/telecom_next.md` | **NVIDIA 황 CEO 사임+기록 비트 속 AI/반도체 캐피툴레이션(NVDA -14%·SOX -10.73%·VIX 36)** -- Marvell-Lumentum 115B달러 인수(gap-fill 소급)·LGU+ AIDC 1,317억 SKT(1,261억) 추월·통신3사 증설경쟁(SKT 15GW/KT 1GW/LGU+ 파주 200MW)·SPCX T-Mobile 딜 재거부+Dec8 락업 D-17·RAN#114(12/7-10) D-16 마이그레이션 옵션 이월 | +5 |
 | 2026-11-21 | `industry/advanced_materials.md` | **희토류 지수 반등·탄산리튬 연저점·한국 脫中** -- CREIA 254.7(11/9)→259.6(11/18) 중희토·이트륨 견인 / 中 탄산리튬 ~¥90,000/t 2026 최저·GFEX 수산화리튬 선물 11/26 / 고려아연·포스코·LS 美 희토류 진출·LS에코에너지 사마륨 양산 | +6 |
 | 2026-11-21 | `industry/capex.md` | **AI 디레버리징 2막 — NVDA Q3 전면 비트에도 세미 캐피툴레이션** -- capex 수요(NVDA DC $107.6B·off밸런스 $102B·AMAT WFE +30%·HBM +70~140%)는 검증됐으나 Huang 사임·CoreWeave/Oracle 신용 균열·SOX -10.73%·VIX 36으로 밸류/신용 디레이팅이 주가 지배. 한국 전력기기 3사 수주잔고 38조 돌파 | +6 |
-| 2026-11-15 | `macro/geopolitics.md` | 中 희토류 유예+美中 truce 2027.1.10 재연장 확정·11.10 만료 워치 해소·Trump-Xi APEC 선전 회담 임박·대만 PLA 급증·러-우 3자회담 저conf 플래그 | +11 |
-| 2026-11-15 | `macro/global_risk_factors.md` | 리스크오프 쇼크→변동성 진정 & 매파 금리 급백업(VIX 28.18→18.7·10Y 5.1·2Y 4.86·bear flattening)·희토류 1/10 연장(해소)·BTC ~$64K·12월 인상 ~85% | +13 |
-| 2026-11-15 | `macro/political_cycle.md` | 美 셧다운 ~45일째 지속(종료 미확인·2025 종료딜 배제·SSOT 정합)·중간선거 후속 민주 거버넌스(이란전 종전 배제)·트럼프 32%·브라질 Lula 제도권 승인·韓 갤럽 41% | +7 |
-| 2026-11-15 | `industry/energy.md` | 유가 안정화(WTI $88.56·Brent $95.84 주간 -~2.5%)·HH $3.23 vs TTF -18% 디버전스·SMR 반등 미지속(NuScale 신저가)·한전 -9.0%·OPEC+ 11/29 각료회의 | +6 |
-| 2026-11-15 | `macro/tech_breakthrough.md` | 소프트뱅크 엔비디아 전량매각·CoreWeave Q3 백로그 $132.5B 재점화·메모리 주가-DRAM 디커플링·Tesla 로보택시 샌안토니오 | +5 |
-| 2026-11-15 | `industry/science_tech.md` | 11월 FDA PDUFA 1차 결정기 진입(미타피바트·이보네스시맙 결정일 경과·outcome 미인덱스)+범용 기초과학 희소 정직처리 | +2 |
-| 2026-11-14 | `macro/us_economy.md` | **10Y 5% 재돌파·채권 매도 + 가격 리스크온 반등이나 비둘기 피벗 정반대·Fed 매파 공고 (weekly-macro)** -- 10Y 4.84%(11/5)→5.15%(^TNX 11/13)·2Y 4.46→4.86%(11/10 +17bp 19개월래 최대)=flight-to-quality 되돌림. S&P 7,561.67(+2.5%)·SOX 10,146·VIX 28→18.7·HY 3.48→3.20% 타이트닝 BUT 金 $3,887.6($4,000 하회)·DXY 103.41 강세=매파 리프라이싱. Waller '12월 50bp 환영'·Logan '겨울 2회·50bp 개방'→CME 50bp ~14%(25bp base)·12월 인상 base·2026 인하 배제. 셧다운 ~45일 블랙아웃+FRED 10월 CPI/UNRATE/NFP real-world 2025 누수 전면 배제 | +13 |
-| 2026-11-14 | `macro/korea_economy.md` | **증시 반등 주간 — 코스피 +4.56%(5,290.53)·수출 연 1조달러 임박 (weekly-macro)** -- 코스피 주간 +4.56%(11/6 5,059.69→11/13 5,290.53 ^KS11)·코스닥 +8.6%·원/달러 1,333.78(~1.7% 강세)·외국인 매수전환. 11월1~10일 수출 $334.6억(+111.9%)·반도체 $166.3억(+331.2%·비중 49.7%)·연누적 $9,637억. catch-up: 3Q GDP +1.0%QoQ(전망 3배)·10월 고용 +13.9만·10월 가계대출 1,203.9조(첫 1,200조 돌파). 기준금리 3.00%·11/26 금통위 3.25% 여지·「N주 연속」금지 준수·real-world 2025 오염 4건 배제 | +10 |
-| 2026-11-14 | `macro/supply_chain.md` | **희토류 D-3 유예 Jan 10 2027 연장 결판 + 유가·LNG 동반 추가 하락(디스인플레) (weekly-macro)** -- 中 11/9 Nov 10 만료예정 추가 수출통제 유예를 Jan 10 2027로 2개월 연장 공식화(heavy RE 프리미엄 이연). WTI $88.92/Brent $96.08(11/13·10/26주 $117.64서 ~18%↓·정산 아티팩트 없음)·TTF $28.0/JKM low-$32s(10/30 $34서 급락)·호르무즈 flow+OPEC 증산+공급과잉. 메모리 TrendForce Q4 DRAM +10~15%/NAND +15~20%/HBM 2027 ASP +121%YoY 승계. BDI/WCI/구리 당주 미색인 승계(low)·흑연 수출통제 유예 D-13 부기 | +9 |
-| 2026-11-14 | `industry/quantum.md` | **양자 3사 Q3 어닝 집결** -- QNT 매출 $9.1M +233%·FY가이던스 상향, D-Wave $4.5M +21%·RPO $38.3M·EPS미스, Rigetti $1.4M -27% 컨센미스+Cepheus-1-108Q 99.5% 충실도 달성·3사 $100M CHIPS 확정·양자주 11-06 급반등후 되돌림 | +4 |
-| 2026-11-14 | `industry/space.md` | **RKLB·ASTS Q3 실적(11/9)·우주주 주간 강반등** -- RKLB 매출 $267.8M/백로그 $3.57B 기록 비트했으나 Neutron 첫발사 2027 공식 슬립·Q4 가이드 $270~290M, ASTS 궤도 ~45기 목표 2027중반 슬립+Blacklift 재사용로켓 발표. 우주주 11/5 저점서 강반등(RKLB +15.9%·LUNR +24.1%). Starship Flight 15 11/13 발사·Booster catch 불발·Ship catch 미확인. Amazon Leo 첫 Vulcan LV-01 11/14로 슬립 | +5 |
-| 2026-11-14 | `industry/smr.md` | **SMR·원자력 11/6 V반등 주중반 고베타 디레버리징에 되돌림(휩소)** -- OKLO $23.93(반등 라운드트립)·NuScale $4.66(신저점)·방어주 XE/BWXT·한국 부분반등, 우라늄 장기계약가 US$99 1996년래 최고·셧다운 ~44일 지속[2025 종료보도 미채택]·Westinghouse/핵융합 무변화 | +6 |
-| 2026-11-14 | `industry/telecom_next.md` | **광통신 Lumentum·Coherent Q1 FY2027 동반 어닝비트+Q2 대폭 상향 · KT Q3 실적으로 통신3사 Q3 완성** -- AI-RAN·6G·D2C 델타 얇아 carry, 당주 배경 AI·반도체 디레이팅·고베타 디레버리징 | +5 |
-| 2026-11-14 | `industry/advanced_materials.md` | **희토류 11/10 D-day 실측 결판** -- 中 상무부 11/9 확대통제 유예 2개월 공식 연장(→2027.01.10, 11/10 회귀 아님) + 전력반도체(SiC/GaN) Wolfspeed FQ1'27·Navitas Q3'26 실적 AI DC 피벗 + 탄산리튬 11월초 반락. 전고체·MP·탄소섬유·美 임계광물 재확인 | +10 |
-| 2026-11-14 | `industry/capex.md` | **AI 버블 디레이팅 확산·고베타 디레버리징 (11/14 모닝 AMD -8.75%)** -- Morgan Stanley 11/08 노트 2027 하이퍼스케일 capex 1.6T(S&P 6사 1.3T 대비 공격적) · CoreWeave Q3 2026 매출 3.66B(+168%)·백로그 132.5B·총부채 47B · WFE 2027 KLA 200B+ vs BofA 183B dissent · 다음 촉매 Nvidia 11/17 | +4 |
 
 <!-- blackout-check: end -->
 
