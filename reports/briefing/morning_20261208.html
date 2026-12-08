@@ -1,0 +1,1438 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>모닝 브리핑 — 2026-12-08</title>
+    <style>
+      /* ===== JW Research 통합 디자인 시스템 v1 (2026-06-11) =====
+     report_template.py 와 동일 토큰 — 종목·브리핑 리포트가 같은 팔레트·타이포 공유.
+     변수명·클래스명은 generator 명세 호환을 위해 보존. */
+      @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+      :root {
+        --bg: #0a1118;
+        --card: #121b26;
+        --card2: #0e151e;
+        --text: #e9edf3;
+        --sub: #93a1b3;
+        --border: #22303f;
+        --up: #2fbf71;
+        --down: #f4576a;
+        --neutral: #8b97a5;
+        --highlight: #5b9dff;
+        --warning: #e5a43b;
+        --debate: #9d7bff;
+        --contrarian: #f08c4a;
+      }
+
+      /* 라이트 모드 — 토큰만 교체 (컴포넌트는 color-mix 가 자동 추종) */
+      [data-theme="light"] {
+        --bg: #f3f5f9;
+        --card: #ffffff;
+        --card2: #f7f9fc;
+        --text: #19222e;
+        --sub: #5c6878;
+        --border: #d9e1ea;
+        --up: #15803d;
+        --down: #ce2f40;
+        --neutral: #5c6878;
+        --highlight: #1d6fe0;
+        --warning: #a16207;
+        --debate: #6644cc;
+        --contrarian: #c2571f;
+      }
+      [data-theme="light"] .warning-13f {
+        background: #fff8c5 !important;
+        color: #a16207;
+        border-color: #a16207;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          "Pretendard Variable",
+          Pretendard,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          "Apple SD Gothic Neo",
+          "Noto Sans KR",
+          sans-serif;
+        padding: 20px 18px 28px;
+        max-width: 920px;
+        margin: 0 auto;
+        font-size: 15.5px;
+        line-height: 1.66;
+        transition:
+          background 0.3s,
+          color 0.3s;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* 마스트헤드 — 리서치 노트 스타일 (좌측 정렬 + 액센트 룰) */
+      .header {
+        text-align: left;
+        padding: 26px 0 18px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 22px;
+        position: relative;
+      }
+      .header::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 64px;
+        height: 3px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, var(--highlight), transparent);
+      }
+      .header h1 {
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+        margin-bottom: 6px;
+      }
+      .header .meta {
+        color: var(--sub);
+        font-size: 13.5px;
+        letter-spacing: 0.01em;
+      }
+
+      /* 레짐 스트립 [v3.29] — 최근 30일 위험선호 레짐 (regime.json strip_html 그대로 삽입) */
+      .regime-strip {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        margin-top: 9px;
+      }
+      .regime-strip .rg-cell {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        display: inline-block;
+        opacity: 0.85;
+      }
+      .regime-strip .rg-label {
+        font-size: 11px;
+        color: var(--sub);
+        margin-left: 7px;
+      }
+
+      /* 색상 클래스 */
+      .up {
+        color: var(--up);
+      }
+      .down {
+        color: var(--down);
+      }
+      .neutral {
+        color: var(--neutral);
+      }
+      .highlight {
+        color: var(--highlight);
+      }
+      .warning {
+        color: var(--warning);
+      }
+
+      /* 셀 배경 */
+      .bg-up {
+        background: color-mix(in srgb, var(--up) 10%, transparent);
+      }
+      .bg-down {
+        background: color-mix(in srgb, var(--down) 10%, transparent);
+      }
+      .bg-warning {
+        background: color-mix(in srgb, var(--warning) 10%, transparent);
+      }
+      .bg-highlight {
+        background: color-mix(in srgb, var(--highlight) 10%, transparent);
+      }
+
+      /* 섹션 카드 */
+      .sec {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 22px 24px;
+        margin-bottom: 16px;
+        border: 1px solid var(--border);
+      }
+      .sec h2 {
+        font-size: 16.5px;
+        font-weight: 750;
+        letter-spacing: -0.01em;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .sec h2::before {
+        content: "";
+        width: 3.5px;
+        height: 15px;
+        border-radius: 2px;
+        background: var(--highlight);
+        flex: none;
+      }
+      .sec h3 {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--highlight);
+        margin: 16px 0 8px;
+      }
+
+      /* 표 — 금융 데이터 표준 (소형 헤더 + tabular 숫자) */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 13.5px;
+        font-variant-numeric: tabular-nums;
+      }
+      th {
+        background: transparent;
+        padding: 8px 10px;
+        text-align: left;
+        font-weight: 650;
+        font-size: 12px;
+        color: var(--sub);
+        letter-spacing: 0.05em;
+        border-bottom: 1.5px solid var(--border);
+      }
+      td {
+        padding: 8px 10px;
+        border-bottom: 1px solid
+          color-mix(in srgb, var(--border) 55%, transparent);
+      }
+      tbody tr:nth-child(even) {
+        background: color-mix(in srgb, var(--text) 2.5%, transparent);
+      }
+      tr:hover {
+        background: color-mix(in srgb, var(--highlight) 7%, transparent);
+      }
+
+      /* debate-card (보라) — 핵심 논쟁 */
+      .debate-card {
+        background: color-mix(in srgb, var(--debate) 6%, transparent);
+        border: 1px solid color-mix(in srgb, var(--debate) 22%, transparent);
+        border-left: 4px solid var(--debate);
+        border-radius: 0 10px 10px 0;
+        padding: 15px 18px;
+        margin: 14px 0;
+      }
+      .debate-card .card-title {
+        color: var(--debate);
+        font-weight: 750;
+        margin-bottom: 8px;
+        font-size: 13px;
+        letter-spacing: 0.05em;
+      }
+      .debate-card .bull {
+        color: var(--up);
+        margin-top: 6px;
+      }
+      .debate-card .bear {
+        color: var(--down);
+        margin-top: 6px;
+      }
+      .debate-card .verdict {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px dashed
+          color-mix(in srgb, var(--debate) 30%, transparent);
+      }
+
+      /* contrarian-card (주황) — 과소평가 포인트 */
+      .contrarian-card {
+        background: color-mix(in srgb, var(--contrarian) 6%, transparent);
+        border: 1px solid color-mix(in srgb, var(--contrarian) 22%, transparent);
+        border-left: 4px solid var(--contrarian);
+        border-radius: 0 10px 10px 0;
+        padding: 15px 18px;
+        margin: 14px 0;
+      }
+      .contrarian-card .card-title {
+        color: var(--contrarian);
+        font-weight: 750;
+        margin-bottom: 8px;
+        font-size: 13px;
+        letter-spacing: 0.05em;
+      }
+      .contrarian-card .assumption {
+        color: var(--neutral);
+        font-style: italic;
+        margin-top: 6px;
+      }
+      .contrarian-card .signal {
+        margin-top: 6px;
+      }
+      .contrarian-card .probability {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px dashed
+          color-mix(in srgb, var(--contrarian) 30%, transparent);
+      }
+
+      /* 시그널 바 */
+      .signal-bar {
+        margin: 8px 0;
+        height: 8px;
+        background: color-mix(in srgb, var(--text) 7%, transparent);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .signal-bar .fill {
+        height: 100%;
+        border-radius: 4px;
+      }
+      .signal-bar.up .fill {
+        background: linear-gradient(90deg, var(--up), #2ea043);
+      }
+      .signal-bar.down .fill {
+        background: linear-gradient(90deg, var(--down), #da3633);
+      }
+      .signal-bar.warning .fill {
+        background: linear-gradient(90deg, var(--warning), #b08800);
+      }
+      .signal-bar.neutral .fill {
+        background: linear-gradient(90deg, var(--neutral), #6e7681);
+      }
+
+      /* 히트맵 (6셀) */
+      .heatmap {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+        margin: 12px 0;
+      }
+      .heatmap .cell {
+        padding: 10px;
+        border-radius: 6px;
+        text-align: center;
+        font-size: 13px;
+      }
+      .heatmap .green {
+        background: color-mix(in srgb, var(--up) 14%, transparent);
+        color: var(--up);
+      }
+      .heatmap .yellow {
+        background: color-mix(in srgb, var(--warning) 14%, transparent);
+        color: var(--warning);
+      }
+      .heatmap .red {
+        background: color-mix(in srgb, var(--down) 14%, transparent);
+        color: var(--down);
+      }
+
+      /* 시나리오 트리 (G-8) */
+      .scenario-tree {
+        margin: 14px 0;
+      }
+      .scenario-tree .root {
+        text-align: center;
+        padding: 12px;
+        background: color-mix(in srgb, var(--text) 5%, transparent);
+        border-radius: 8px;
+        margin-bottom: 14px;
+        border: 1px solid var(--border);
+      }
+      .scenario-tree .branches {
+        display: flex;
+        gap: 14px;
+      }
+      .scenario-tree .branch {
+        flex: 1;
+        padding: 14px;
+        border-radius: 8px;
+      }
+      .scenario-tree .branch.a {
+        background: color-mix(in srgb, var(--up) 6%, transparent);
+        border: 1px solid var(--up);
+      }
+      .scenario-tree .branch.b {
+        background: color-mix(in srgb, var(--down) 6%, transparent);
+        border: 1px solid var(--down);
+      }
+      .scenario-tree .prob-bar {
+        width: 100%;
+        background: color-mix(in srgb, var(--text) 5%, transparent);
+        height: 6px;
+        border-radius: 3px;
+        margin-top: 8px;
+      }
+      .scenario-tree .prob-bar .fill {
+        height: 6px;
+        border-radius: 3px;
+      }
+
+      /* 연쇄 효과 플로우 (G-6) */
+      .cascade {
+        margin: 14px 0;
+      }
+      .cascade .step {
+        padding: 12px 16px;
+        border-radius: 0 8px 8px 0;
+        margin: 8px 0;
+      }
+      .cascade .first {
+        background: color-mix(in srgb, var(--text) 5%, transparent);
+        border-left: 3px solid var(--neutral);
+      }
+      .cascade .second {
+        background: color-mix(in srgb, var(--highlight) 8%, transparent);
+        border-left: 3px solid var(--highlight);
+      }
+      .cascade .third {
+        background: color-mix(in srgb, var(--warning) 8%, transparent);
+        border-left: 3px solid var(--warning);
+      }
+
+      /* 4종 포트폴리오 그리드 */
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin: 16px 0;
+      }
+      .portfolio-card {
+        background: color-mix(in srgb, var(--text) 4%, transparent);
+        padding: 16px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+      }
+      .portfolio-card h4 {
+        font-size: 15px;
+        margin-bottom: 10px;
+      }
+
+      /* 태그 시스템 */
+      .tag {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-right: 4px;
+      }
+      .tag-red {
+        background: color-mix(in srgb, var(--down) 14%, transparent);
+        color: var(--down);
+      }
+      .tag-green {
+        background: color-mix(in srgb, var(--up) 14%, transparent);
+        color: var(--up);
+      }
+      .tag-yellow {
+        background: color-mix(in srgb, var(--warning) 14%, transparent);
+        color: var(--warning);
+      }
+      .tag-blue {
+        background: color-mix(in srgb, var(--highlight) 14%, transparent);
+        color: var(--highlight);
+      }
+      .tag-purple {
+        background: color-mix(in srgb, var(--debate) 14%, transparent);
+        color: var(--debate);
+      }
+
+      /* 이벤트 배지 */
+      .event-badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        margin: 2px;
+      }
+      .badge-critical {
+        background: color-mix(in srgb, var(--down) 18%, transparent);
+        color: var(--down);
+        border: 1px solid var(--down);
+      }
+      .badge-high {
+        background: color-mix(in srgb, var(--warning) 18%, transparent);
+        color: var(--warning);
+        border: 1px solid var(--warning);
+      }
+      .badge-normal {
+        background: color-mix(in srgb, var(--highlight) 14%, transparent);
+        color: var(--highlight);
+        border: 1px solid var(--highlight);
+      }
+
+      /* 이슈 카드 */
+      .issue-card {
+        background: color-mix(in srgb, var(--text) 3%, transparent);
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin: 10px 0;
+        border-left: 3px solid var(--border);
+      }
+      .issue-card.critical {
+        border-left-color: var(--down);
+      }
+      .issue-card.high {
+        border-left-color: var(--warning);
+      }
+      .issue-card.normal {
+        border-left-color: var(--highlight);
+      }
+      .issue-title {
+        font-weight: 700;
+        margin-bottom: 6px;
+        font-size: 15px;
+      }
+      .issue-secondary {
+        color: var(--sub);
+        font-size: 13px;
+        margin-top: 4px;
+        padding-top: 4px;
+        border-top: 1px dashed color-mix(in srgb, var(--text) 7%, transparent);
+      }
+
+      /* 시그널 아이템 (수평 정렬) */
+      .signal-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 6px 0;
+        font-size: 14px;
+      }
+      .signal-label {
+        width: 120px;
+        flex-shrink: 0;
+        color: var(--sub);
+      }
+      .signal-value {
+        width: 120px;
+        flex-shrink: 0;
+        font-weight: 600;
+      }
+      .signal-bar-wrap {
+        flex: 1;
+      }
+
+      /* 위험도 게이지 */
+      .risk-gauge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .risk-dots {
+        display: flex;
+        gap: 4px;
+      }
+      .risk-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--text) 7%, transparent);
+      }
+      .risk-dot.active-1,
+      .risk-dot.active-2 {
+        background: var(--up);
+      }
+      .risk-dot.active-3 {
+        background: var(--warning);
+      }
+      .risk-dot.active-4,
+      .risk-dot.active-5 {
+        background: var(--down);
+      }
+
+      /* 프리마켓 배지 */
+      .premarket-badge {
+        display: inline-block;
+        background: rgba(88, 166, 255, 0.12);
+        border: 1px solid var(--highlight);
+        color: var(--highlight);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-left: 6px;
+      }
+
+      /* 13F 시차 경고 */
+      .warning-13f {
+        background: color-mix(in srgb, var(--warning) 10%, transparent);
+        border: 1px solid var(--warning);
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin: 14px 0;
+        color: var(--warning);
+        font-size: 14px;
+      }
+      .warning-13f::before {
+        content: "⚠️ ";
+      }
+
+      /* 푸터 */
+      .footer {
+        margin-top: 32px;
+        padding: 20px;
+        background: var(--card);
+        border-radius: 10px;
+        border: 1px solid var(--border);
+      }
+      .footer h3 {
+        color: var(--highlight);
+        margin-bottom: 12px;
+        font-size: 16px;
+      }
+      .footer table {
+        font-size: 13px;
+      }
+      .footer code {
+        background: color-mix(in srgb, var(--text) 7%, transparent);
+        padding: 2px 8px;
+        border-radius: 4px;
+        color: var(--warning);
+      }
+      .cmd-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      /* 주의사항 (F-7, G-9) */
+      .disclaimer {
+        margin-top: 24px;
+        padding: 16px;
+        border-top: 1px solid var(--border);
+        color: var(--sub);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .disclaimer h4 {
+        color: var(--warning);
+        margin-bottom: 8px;
+        font-size: 13px;
+      }
+
+      /* 예측 시장 (Polymarket) */
+      .prediction-bar {
+        margin: 6px 0;
+        height: 24px;
+        background: color-mix(in srgb, var(--text) 7%, transparent);
+        border-radius: 4px;
+        overflow: hidden;
+        position: relative;
+      }
+      .prediction-bar .fill {
+        height: 100%;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        padding-left: 8px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #fff;
+      }
+      .prediction-bar .fill.high {
+        background: linear-gradient(90deg, var(--up), #2ea043);
+      }
+      .prediction-bar .fill.mid {
+        background: linear-gradient(90deg, var(--warning), #b08800);
+      }
+      .prediction-bar .fill.low {
+        background: linear-gradient(90deg, var(--down), #da3633);
+      }
+      .prediction-bar .pct {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .pm-change-up {
+        color: var(--up);
+        font-size: 12px;
+      }
+      .pm-change-down {
+        color: var(--down);
+        font-size: 12px;
+      }
+      .pm-source {
+        color: var(--sub);
+        font-size: 11px;
+        font-style: italic;
+        margin-top: 6px;
+      }
+
+      /* 모바일 */
+      @media (max-width: 600px) {
+        body {
+          padding: 12px;
+          font-size: 15px;
+        }
+        .header h1 {
+          font-size: 22px;
+        }
+        .heatmap {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .portfolio-grid {
+          grid-template-columns: 1fr;
+        }
+        .scenario-tree .branches {
+          flex-direction: column;
+        }
+        .signal-label {
+          width: 80px;
+        }
+        .signal-value {
+          width: 90px;
+        }
+        .cmd-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      style="
+        position: sticky;
+        top: 0;
+        z-index: 99;
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        padding: 8px 16px;
+        display: flex;
+        justify-content: flex-end;
+      "
+    >
+      <button
+        onclick="toggleTheme()"
+        style="
+          background: transparent;
+          color: var(--text);
+          border: 1px solid var(--border);
+          padding: 6px 16px;
+          border-radius: 8px;
+          font-size: 13px;
+          cursor: pointer;
+          font-family: inherit;
+        "
+      >
+        <span id="theme-icon">☀️</span>
+        <span id="theme-label">라이트 모드</span>
+      </button>
+    </div>
+<div class="header">
+  <h1>🌅 모닝 브리핑 — 2026-12-08 (화)</h1>
+  <div class="meta">
+    메인 스레드 직접 작성(스케줄 모닝 슬롯) | KST 09:03 | 데이터 기준: 미국 직전
+    정규장(D-1) = 월 12/07 종가 · 미 지수 선물 = KST 08:00 재개장 직후 · 크립토
+    실시간(KST 09:00) · 아시아 = 12/07 확정 종가(전날 이브닝 기록분·오늘 시가
+    미집계) · 중앙 수집 market_snapshot.py 44/44
+  </div>
+  <div class="meta" style="margin-top: 4px">
+    레짐: 🔴 리스크오프 1일째(regime.json·중립 7일에서 전환) — 추세 하락(MA20
+    −1.7%) · VIX 23.3 · 10Y 5.0%(상승·20일 +14bp) · CNN F&amp;G 32(공포)·크립토
+    6(극공포) → 가중치 하락장
+  </div>
+  <div class="regime-strip"><span class="rg-cell" style="background:var(--down)" title="2026-11-09 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-10 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-11 리스크오프"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-11-12 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-11-13 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-11-14 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-11-15 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-11-16 중립"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-17 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-18 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-19 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-20 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-21 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-22 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-23 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-24 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-25 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-26 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-27 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-28 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-29 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-30 리스크오프"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-01 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-02 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-03 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-04 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-05 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-06 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-07 중립"></span><span class="rg-cell" style="background:var(--down)" title="2026-12-08 리스크오프"></span><span class="rg-label">레짐 최근 30일</span></div>
+</div>
+
+<div class="sec" style="border-left: 4px solid var(--highlight)">
+  <h2><span>오늘의 핵심 논지 (3초 Triage)</span></h2>
+  <p>
+    <strong
+      >🔴 레짐이 리스크오프로 넘어갔다. 간밤 미 정규장은 S&amp;P500
+      −1.02%·NASDAQ −1.49%로 이틀째 밀렸고, SOX는 8,991.85(−3.96%)로 경계선
+      9,000을 종가로 처음 내줬다. 엔비디아는 10-Q 지연이 이어지며
+      −5.72%(130.87), 테슬라는 SpaceX와의 합병 협상 종료로 −10.36%(368.12)였다.
+      메모리 대표 MU가 −6.73%로 가장 크게 빠졌다 — 오늘 하이닉스(1,234,000)에
+      가장 직접적인 재료다. 반대로 META +3.98%·MSFT +1.90%·AAPL +1.04%는 올랐다
+      — 지수 낙폭이 반도체 낙폭의 4분의 1에 그친 이유다. 금은 정산 $3,804.6으로
+      $3,800 위에 섰다(HV5 게이트 1/5). 신호판은 🔴2/🟡3/🟢1에서 🔴4/🟡2/🟢0으로
+      기울었다. 판정 일정은 그대로다 — 12/9(ET) FOMC 결정(KST 12/10
+      04:00)·브로드컴 FQ4·엔비디아 10-Q 연장 기한 → 12/10 11월 CPI(KST
+      22:30·예상 +3.7% YoY). 톤: 약세 쪽 기울기 강화. 행동: 매매 없음.</strong
+    >
+  </p>
+  <ul>
+    <li>
+      <strong>★간밤 — 반도체 −3.96%, 플랫폼 +1~4%.</strong> 같은 'AI' 안에서
+      방향이 갈렸다. 칩(NVDA·MU·AMD·TSM)은 규제·수요 두 갈래 의심을 받고,
+      플랫폼(META·MSFT·AAPL)은 피난처처럼 움직였다. Dow는 캐터필러·유나이티드
+      항공·페덱스 등 경기민감주가 끌어내렸다(−0.67%).
+    </li>
+    <li>
+      <strong>★오늘 아시아 — 하이닉스 120만 원(−2.8%)이 1차 시험.</strong> MU
+      −6.73%·SOX −3.96%는 어제 한국장 마감 뒤 나온 숫자다. KOSPI는 5,000까지
+      4.3% 여유, 원화는 1,312.6으로 강세 출발.
+    </li>
+    <li>
+      <strong>오늘 행동:</strong> ① 매매 없음 — 12/9 이벤트 전 반도체 선매수
+      금지. ② 오전 10시 이후 하이닉스 120만 원·KOSPI 5,000 종가 흐름 확인. ③ 금
+      추격 금지 — 게이트 1/5일 뿐. ④ 레짐 하락장 가중치 — 공격형 신규 매수 중단
+      유지.
+    </li>
+  </ul>
+</div>
+
+<div class="sec">
+  <h2><span>A-1. 미국 시장 마감 핵심 (★D-1 = 월 12/07 종가)</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th>자산</th>
+        <th>12/07 종가·정산</th>
+        <th>등락</th>
+        <th>해석</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>S&amp;P500 / 선물</td>
+        <td>7,222.54 / 7,217.00</td>
+        <td class="down">−1.02% / −1.20%</td>
+        <td>이틀 합산 −2.5%·선물 08:00 보합</td>
+      </tr>
+      <tr>
+        <td>NASDAQ / NQ</td>
+        <td>23,826.04 / 26,432.00</td>
+        <td class="down">−1.49% / −1.88%</td>
+        <td>이틀 합산 −3.8%</td>
+      </tr>
+      <tr>
+        <td>Russell 2000</td>
+        <td>2,725.26</td>
+        <td class="down">−1.72%</td>
+        <td>금요일 버틴 소형주도 하락</td>
+      </tr>
+      <tr>
+        <td>SOX / SMH</td>
+        <td>8,991.85 / 423.32</td>
+        <td class="down">−3.96% / −3.96%</td>
+        <td>★경계선 9,000 종가 하회(−0.09%)</td>
+      </tr>
+      <tr>
+        <td>NVDA / MU</td>
+        <td>130.87 / 678.12</td>
+        <td class="down">−5.72% / −6.73%</td>
+        <td>10-Q 지연 / 메모리 직격</td>
+      </tr>
+      <tr>
+        <td>TSM / AVGO</td>
+        <td>340.80 / 310.22</td>
+        <td class="down">−4.91% / −2.19%</td>
+        <td>대만 −5.07% 뒤 ADR 추가 하락 / 실적 앞둠</td>
+      </tr>
+      <tr>
+        <td>META / MSFT</td>
+        <td>650.60 / 458.57</td>
+        <td class="up">+3.98% / +1.90%</td>
+        <td>플랫폼 쪽 회전(원인 기사 미확보)</td>
+      </tr>
+      <tr>
+        <td>TSLA</td>
+        <td>368.12</td>
+        <td class="down">−10.36%</td>
+        <td>SpaceX 합병 협상 종료</td>
+      </tr>
+      <tr>
+        <td>VIX</td>
+        <td>23.26</td>
+        <td class="down">+7.34%</td>
+        <td>25까지 1.74pt</td>
+      </tr>
+      <tr>
+        <td>10Y / 30Y</td>
+        <td>5.00% / 5.37%</td>
+        <td class="neutral">−1.8bp / −1.2bp</td>
+        <td>금리 소폭 하락에도 주식 하락</td>
+      </tr>
+      <tr>
+        <td>금 / 은</td>
+        <td>$3,804.6 / $45.53</td>
+        <td class="up">+0.56% / −1.30%</td>
+        <td>★정산 $3,800 위 — HV5 게이트 1/5</td>
+      </tr>
+      <tr>
+        <td>WTI / Brent</td>
+        <td>$81.16 / $89.40</td>
+        <td class="down">−2.39% / −2.43%</td>
+        <td>경기 둔화 쪽 하락</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="margin-top: 10px">
+    이틀 연속 하락이지만 성격이 금요일과 다르다. 금요일은 'AI 개발사 매출
+    의심'으로 칩·플랫폼이 함께 빠졌다(MSFT −3.66%). 월요일은 칩만 빠지고
+    플랫폼은 올랐다. 엔비디아의 대만 선적 재검토·10-Q 지연이라는 칩 고유 위험이
+    얹힌 결과로 읽힌다 — 다만 META·MSFT 상승의 직접 원인은 기사로 확인하지
+    못했다. 금리는 소폭 내렸고(10Y −1.8bp) 유가는 −2.4%였다. 성장 둔화 쪽 신호가
+    겹친 하루다.
+  </p>
+</div>
+
+<div class="sec">
+  <h2><span>A-2. 어젯밤 주요 뉴스</span></h2>
+  <ol>
+    <li>
+      <strong
+        >[반도체] 엔비디아 −5.72%(130.87) — 10-Q 지연 지속 → SOX 9,000 하회 (🔴
+        상·실측)</strong
+      >
+      — AP 기사(BNN Bloomberg 게재)는 분기 보고서 제출 연기를 하락 원인으로
+      들고, 황 CEO 관련 국가안보 조사(첨단 칩의 중국 유입)가 계속된다고 전했다.
+      12/04 NT 10-Q 이후 새 공시는 없다. MU −6.73%·AMD −4.98%·TSM −4.91%·AVGO
+      −2.19%가 뒤따라 SOX 8,991.85. <strong>영향 방향:</strong> 한국 메모리·대만
+      파운드리에 약세. 12/9 10-Q 연장 기한이 첫 답.
+    </li>
+    <li>
+      <strong
+        >[테슬라] −10.36%(368.12) — SpaceX와의 합병 협상 종료 (🔴
+        상·실측)</strong
+      >
+      — AP는 '역사상 최대가 될 수 있었던 합병'의 협상 종료로 적었고, SpaceX도
+      −2.9%였다. 조건·종료 사유는 기사에 없다.
+      <strong>영향 방향:</strong> 머스크 계열 재편 기대가 빠졌다. 한국
+      2차전지·자율주행 테마주에 약세 심리(직접 펀더멘털 영향은 제한).
+    </li>
+    <li>
+      <strong
+        >[회전] META +3.98%·MSFT +1.90%·AAPL +1.04%·GOOGL +0.83% (🟡
+        중·실측)</strong
+      >
+      — 원인 기사 미확보. 칩 매도 속 플랫폼 매수라는 결과만 확인된다.
+      <strong>영향 방향:</strong> 지수 낙폭을 줄였다(NASDAQ −1.49% vs SOX
+      −3.96%). 한국엔 플랫폼 대응 종목이 적어 혜택이 거의 없다(중립).
+    </li>
+    <li>
+      <strong
+        >[원자재·금리] 금 정산 $3,804.6(+0.56%)·유가 −2.4%·10Y 5.00% (🟡
+        중·실측)</strong
+      >
+      — 금은 리스크오프 날 올라 $3,800 위에서 정산했고, 유가는 WTI $81.16·Brent
+      $89.40으로 밀렸다. <strong>영향 방향:</strong> 금은 HV5 게이트 첫
+      카운트(중립~강세). 유가 하락은 에너지·정유주 약세, 인플레 기대엔 완화(BEI
+      2.11%).
+    </li>
+    <li>
+      <strong
+        >[FOMC] 오늘(12/8 ET) 이틀 회의 개시 — 월가 '인상' 대체로 예상 (🔴
+        상·예정)</strong
+      >
+      — AP는 인상 쪽 기울기를 전했고, 11월 CPI는 목요일 발표·전년 대비 +3.7%
+      예상, 트럼프 대통령은 인하를 요구한다고 적었다. 결정 KST 12/10(목) 04:00.
+      <strong>영향 방향:</strong> 인상은 가격에 들어갔다. 남은 변수는 점도표의
+      2027년 경로와 CPI(약세 쪽 위험).
+    </li>
+  </ol>
+</div>
+
+<div class="sec">
+  <h2>
+    <span>A-3. 오늘 아시아 시장 전망 (09:00 개장 · 수집 시점 시가 미집계)</span>
+  </h2>
+  <table>
+    <thead>
+      <tr>
+        <th>지수</th>
+        <th>12/07 종가</th>
+        <th>등락</th>
+        <th>오늘 관전</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>KOSPI</td>
+        <td>5,223.94</td>
+        <td class="down">−0.34%</td>
+        <td>5,000까지 −4.3%</td>
+      </tr>
+      <tr>
+        <td>KOSDAQ</td>
+        <td>707.27</td>
+        <td class="down">−0.58%</td>
+        <td>테슬라 −10%發 2차전지 심리</td>
+      </tr>
+      <tr>
+        <td>SK하이닉스 / 삼성전자</td>
+        <td>1,234,000 / 185,500</td>
+        <td class="down">−1.52% / −1.75%</td>
+        <td>★하이닉스 120만 원까지 −2.8%·MU −6.73%</td>
+      </tr>
+      <tr>
+        <td>대만 가권</td>
+        <td>38,886.28</td>
+        <td class="down">−5.07%</td>
+        <td>TSM ADR −4.91% 추가 — 이틀째 압박</td>
+      </tr>
+      <tr>
+        <td>Nikkei 225</td>
+        <td>59,623.36</td>
+        <td class="down">−0.54%</td>
+        <td>엔 160.21(강세 전환)·반도체 장비주 약세</td>
+      </tr>
+      <tr>
+        <td>상하이 / HSI</td>
+        <td>3,600.62 / 22,351.86</td>
+        <td class="neutral">−0.50% / +0.36%</td>
+        <td>AI 노출 낮아 상대 방어</td>
+      </tr>
+      <tr>
+        <td>센섹스</td>
+        <td>84,199.85</td>
+        <td class="up">+0.48%</td>
+        <td>이틀째 아시아 최강 — 분산 피난처 관찰 유지</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="margin-top: 10px">
+    어제 한국은 엔비디아 공시를 장중에 받고도 −0.34%로 버텼다. 그런데 간밤
+    미국은 같은 재료에 MU −6.73%·SOX −3.96%로 더 크게 반응했다 — 한국이 아직
+    받지 않은 몫이다. 그래서 오늘은 하락 출발 가능성이 높다. 정보는 '얼마나
+    빠지나'보다 '어디서 멈추나'다. 하이닉스가 120만 원 위에서 종가를 지키면
+    '한국은 대만과 다르다'는 어제 판단이 이어지고, 밑에서 마감하면 HV3 세 경계선
+    중 두 개가 이틀 사이 무너지는 셈이다. 원화 강세 출발(1,312.6)은 외국인
+    환차손 부담을 덜어 준다.
+  </p>
+  <p style="margin-top: 6px; font-size: 12px; color: var(--sub)">
+    ※ 오늘 아침 스냅샷은 아시아 12/07 일봉이 빠져 시간봉 값으로 대체됐다(KOSPI
+    5,206.76·대만 39,032.41 등 — 마감 동시호가 전 값). 표는 전날 저녁 일봉이
+    있을 때 기록된 12/07 이브닝 확정 종가를 쓴다.
+  </p>
+</div>
+
+<div class="sec">
+  <h2><span>A-4. 오늘의 체크포인트 (주시 vs 무시)</span></h2>
+  <p><strong>👁️ 주시:</strong></p>
+  <ul>
+    <li>
+      <strong>하이닉스 120만 원·KOSPI 5,000 종가</strong> — HV3 남은 두 경계선.
+      오전 10시 이후 흐름으로 판단(시가 갭은 무시).
+    </li>
+    <li>
+      <strong>대만 가권 38,000~40,000 구간</strong> — 이틀째 엔비디아 규제
+      위험을 받는다. TSM ADR −4.91%만큼 더 반영하는지.
+    </li>
+    <li>
+      <strong>오늘 밤 금 정산</strong> — $3,800 위 2일째면 HV5 게이트 2/5. 정산
+      전 값으로 세지 않는다.
+    </li>
+    <li>
+      <strong>오늘 밤 미 정규장 SOX 9,000 회복 여부</strong> — 하루
+      이탈(−0.09%)은 노이즈일 수 있다. 연속 이탈이면 2막 증거가 쌓인다.
+    </li>
+  </ul>
+  <p><strong>🙈 무시:</strong></p>
+  <ul>
+    <li>
+      <strong>선물 재개장 직후 보합</strong> — 08:00 이후 1시간 호가는 얇다.
+    </li>
+    <li>
+      <strong>테슬라 −10% 자체</strong> — 합병 협상 종료는 머스크 계열 고유
+      사건이다. 반도체 판단과 섞지 않는다.
+    </li>
+  </ul>
+</div>
+
+<div class="sec">
+  <h2>
+    <span
+      >A-5. 거물 투자자 동향 스냅샷 (13F 시차 경고 + 인사이더 오버레이)</span
+    >
+  </h2>
+  <p class="warning-13f">
+    ⚠️ 13F 시차 경고: 최신 13F는 Q3 2026(포지션일 9/30·공시 마감 11/14) — 11월
+    급락·11/27 이후 반등·12/03~07 AI 반도체 급락·대만 급락 전부 미반영. 현
+    포지션 추론 금지·Q4 13F는 2027-02 공시.
+  </p>
+  <ul>
+    <li>
+      <strong
+        >8인
+        워치리스트(Buffett·Ackman·Druckenmiller·Tepper·Burry·Dalio·Icahn·Cathie
+        Wood):</strong
+      >
+      신규 13F/13D 공시 없음. 공개 성향 기준 방향 참고만 — 테슬라 −10%는 고베타
+      혁신주 비중이 큰 Cathie Wood(ARK) 쪽에 직접 역풍, 칩 약세·플랫폼 강세
+      회전은 메가캡 플랫폼 성향(Tepper)에 상대 우호, AI 과열 경고
+      성향(Burry)과는 정합. 포지션 변화 근거는 아니다.
+    </li>
+    <li>
+      <strong>인사이더(12/08 06:40 갱신·신규 클러스터 있음):</strong> BPRE(사모
+      부동산 펀드) 3인 $43.7M(거래일 12/03)·TMS 4인 $2.0M·XRN 4인 $1.5M·OTF 3인
+      $745K. 부동산·폐쇄형 펀드·소형주 쪽이고 AI·반도체 대형주 인사이더 매수는
+      여전히 없다. 장기 신호·단기 추종 금지.
+    </li>
+  </ul>
+</div>
+
+<div class="sec">
+  <h2><span>A-6. 모델 포트폴리오 4종 방향 (어제 대비)</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th>포트폴리오</th>
+        <th>방향</th>
+        <th>어제 대비</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>🚀 공격형</td>
+        <td>보유·신규 매수 중단</td>
+        <td>
+          경계 강화 — 레짐 하락장 가중치·SOX 9,000 이탈. 반도체 비중 점검(매도
+          지시 아님)
+        </td>
+      </tr>
+      <tr>
+        <td>⚖️ 균형형</td>
+        <td>보유·dry powder 대기</td>
+        <td>불변 — BTC 재투입 조건($60K 3일 안착)과 거리 −21%. 판정 영역 밖</td>
+      </tr>
+      <tr>
+        <td>🛡️ 보수형</td>
+        <td>현금·SGOV·방어 유지</td>
+        <td>불변 — 금 게이트 1/5라 추격 금지. 인상 확인 시 SGOV 캐리 유리</td>
+      </tr>
+      <tr>
+        <td>💰 배당/인컴</td>
+        <td>보유·저베타 방어 확인</td>
+        <td>
+          소폭 경계 — 유가 −2.4%로 에너지 배당주 약세. 경기민감(Dow 운송·기계)
+          하락 확인
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="margin-top: 10px">
+    4종 모두 포지션 변화 없음. 레짐 전환은 '사지 않는다'를 더 단단하게 만들 뿐,
+    12/9 이벤트 전에 '판다'로 넘어갈 근거는 아니다. 판정 정보(FOMC·
+    브로드컴·10-Q·CPI)는 이틀 뒤에 나온다.
+  </p>
+</div>
+
+<div class="sec">
+  <h2><span>A-7. 글로벌 매크로 핵심 시사점 (MODULE G 연계)</span></h2>
+  <ul>
+    <li>
+      <strong>기술·지정학 축 — 칩 위험이 '규제'로 굳어진다:</strong> 12/07
+      이브닝이 짚은 '수요 의심 + 규제·지배구조' 두 갈래 중, 간밤엔 규제 쪽이
+      가격을 끌었다(엔비디아 10-Q 지연·국가안보 조사 지속 보도). 같은 날
+      플랫폼은 올랐다 — 시장이 'AI 전체'가 아니라 '수출통제에 걸린 칩 공급망'을
+      골라 팔기 시작했다는 신호로 읽힌다. 한국 메모리는 HBM이 엔비디아 가속기에
+      들어가는 만큼 이 분류에서 칩 쪽이다.
+    </li>
+    <li>
+      <strong>통화·정치 축 — 인상 확실, 점도표·CPI가 남았다:</strong> AP 기준
+      월가는 인상을 예상하고 트럼프 대통령은 인하를 요구한다. 근원 PCE
+      3.26%·11월 CPI 예상 +3.7%·10Y 5.00%. 인상 뒤 점도표가 2027년 추가 인상을
+      그리면 고멀티플 칩이 한 번 더 눌리고, 정치권의 인하 압력은 장기금리의
+      불확실성 프리미엄을 키운다(HV1·HV2).
+    </li>
+  </ul>
+</div>
+
+<div class="sec debate-card">
+  <h2>
+    <span
+      >🃏 debate-card — "SOX 9,000 종가 이탈: 2막 시작 vs 이벤트 앞
+      과매도"</span
+    >
+  </h2>
+  <ul>
+    <li>
+      <strong>🐂 과매도:</strong> 이탈 폭은 −0.09%로 하루 노이즈 범위다.
+      금요일(−6.40%)·월요일(−3.96%) 이틀 합산 −10%로, 12/9 이벤트 세 개를 앞두고
+      포지션이 이미 크게 줄었다. 금리는 오히려 내렸고(10Y −1.8bp), 같은 AI
+      안에서도 플랫폼은 올랐다 — 'AI 투자 사이클 붕괴'라면 플랫폼도 같이
+      빠졌어야 한다. 엔비디아 공시는 위반을 인정하지 않았다.
+      <strong>판별자:</strong> 오늘 밤 SOX 9,000 위 종가 복귀, 엔비디아 10-Q가
+      12/9 기한 안에 재작성 없이 제출, 브로드컴 가이던스 유지.
+    </li>
+    <li>
+      <strong>🐻 2막 시작:</strong> 레짐이 리스크오프로 바뀌었고(MA20 −1.74%),
+      칩 매도는 대만(−5.07%)→미국(SOX −3.96%)으로 이어졌다. MU −6.73%는
+      '규제'만이 아니라 메모리 수요 의심까지 섞였다는 뜻이다. 엔비디아 국가안보
+      조사는 10-Q 하나로 끝나지 않을 수 있다. 12/9 하루에 FOMC 인상·점도표까지
+      겹쳐 그 전에 저가 매수가 들어올 이유가 약하다.
+      <strong>판별자:</strong> SOX 9,000 아래 연속 종가, 하이닉스 120만 원 종가
+      하회, 10-Q 기한 경과.
+    </li>
+    <li>
+      <strong
+        >현 판정: 🔴 약세 쪽 기울기 강화 — 단, '2막 확정'은 12/9 이후.</strong
+      >
+      하루 −0.09% 이탈로 판정을 바꾸지 않는다(모닝 권한도 점검만). 미 메모리
+      대표 MU에 단기 약세를 기록한다(확신 낮음, SOX가 9,000 위 종가로 복귀하고
+      MU가 12/04 종가 727.08을 회복하면 철회). 반도체
+      전반(SMH)·엔비디아·TSM·브로드컴 약세 기록은 이미 있어 중복하지 않는다.
+    </li>
+  </ul>
+</div>
+
+<div class="sec contrarian-card">
+  <h2>
+    <span
+      >🎯 contrarian-card — "SOX가 9,000을 깼으니 KOSPI 5,000도 깨진다"</span
+    >
+  </h2>
+  <ul>
+    <li>
+      <strong>군중:</strong> "미국 반도체가 경계선을 깼다. 대만은 이미 40,000이
+      무너졌다. 한국도 오늘부터 5,000을 향해 미끄러진다."
+    </li>
+    <li>
+      <strong>과소평가 포인트:</strong> KOSPI는 5,000까지 4.3%의 여유가 있고,
+      금요일(−5.01%)에 미국 급락을 먼저 맞았다. 어제는 엔비디아 대만 공시를
+      장중에 받고도 −0.34%로 버텼다 — 대만 −5.07%와 달리 '대만 선적' 고유 노출이
+      없다. 원화는 1,312.6으로 강세 출발해 외국인의 환차손 압력도 낮다. 간밤
+      지수 낙폭(S&amp;P −1.02%)은 반도체 낙폭의 4분의 1로, 미국 전체가 무너진
+      날이 아니었다. 그래서 오늘 한국의 실제 위험은 지수 5,000이 아니라 종목
+      하이닉스 120만 원이다.
+    </li>
+    <li>
+      <strong>역-반론:</strong> MU −6.73%는 어제 한국장 뒤에 나온 메모리 직격
+      재료이고, KOSPI 시가총액에서 반도체 두 종목 비중이 크다. 레짐 리스크오프
+      전환으로 외국인 위험 축소가 이어질 수 있고, 한국 수급 기사를 이틀째
+      확보하지 못했다.
+      <strong
+        >방향 판단: KOSPI 대표 ETF(KODEX 200·069500)에 단기 강세를 낮은 확신으로
+        기록한다</strong
+      >(KOSPI 5,000 종가 하회 시 철회). 어제 기록한 하이닉스 단기 강세(120만 원
+      종가 하회 시 철회)는 유지하되 오늘 철회 가능성이 높다는 점을 밝혀 둔다.
+    </li>
+  </ul>
+</div>
+
+<div class="sec">
+  <h2><span>📋 하우스 뷰 점검 (모닝 — 권한: 점검만 · v23)</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th>명제</th>
+        <th>상태</th>
+        <th>모닝 점검(12/08)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>HV1 인플레 재가속·Fed 매파 장기화</td>
+        <td>약화</td>
+        <td>변화 없음 — 12/9 FOMC가 판별(AP: 월가 인상 예상)</td>
+      </tr>
+      <tr>
+        <td>HV2 금리發 멀티플 압축·디레이팅</td>
+        <td>유효</td>
+        <td>변화 없음 — 10Y 5.00%·반증선 4.20% 연속 5일 미달</td>
+      </tr>
+      <tr>
+        <td>HV3 AI 디레버리징→1막 반등 시험대</td>
+        <td>유효</td>
+        <td>
+          ★SOX 9,000 종가 첫 이탈(8,991.85·−0.09%). KOSPI 5,000·하이닉스 120만
+          원은 오늘 시험
+        </td>
+      </tr>
+      <tr>
+        <td>HV4 중동 유가 리스크 프리미엄</td>
+        <td>약화</td>
+        <td>변화 없음 — 판정 유종 WTI $81.16(−2.39%)·프리미엄 축소 쪽</td>
+      </tr>
+      <tr>
+        <td>HV5 Gold 구조적 강세</td>
+        <td>약화</td>
+        <td>
+          ★12/07 정산 $3,804.6 — upgrade 게이트($3,800 위 정산 5일) 첫 카운트
+          1/5
+        </td>
+      </tr>
+      <tr>
+        <td>HV6 크립토-나스닥 비대칭 재커플</td>
+        <td>유효(크립토 고유 리스크 병존)</td>
+        <td>
+          NASDAQ −1.49% 중 BTC 12/07 일봉 +2.71%(시간봉 대체값) — 주식과 반대
+          방향 나흘째
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="margin-top: 10px">
+    check_house_view.py 반증 도달 0건(HV1 10Y 5.00 vs 4.00·HV2 vs 4.20 연속 5일
+    미달·HV5 금 3,804.80 vs 3,400). 점검만 — 상태 변경·개정 제안 없음. HV3의 SOX
+    경계선 이탈은 증거로 넘긴다: 세 경계선과 12/9 두 신호(브로드컴 가이던스·
+    엔비디아 10-Q)를 함께 보는 판정은 이브닝·주간 권한이다(12/06·12/07 이브닝
+    상신안과 같은 틀).
+  </p>
+</div>
+
+<div class="sec">
+  <h2><span>신호판 (6종)</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th>신호</th>
+        <th>상태</th>
+        <th>판정</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>레짐</td>
+        <td>★리스크오프 1일째(MA20 −1.74%)</td>
+        <td>🔴</td>
+      </tr>
+      <tr>
+        <td>CNN F&amp;G</td>
+        <td>★32(공포·전일 39.8)</td>
+        <td>🔴</td>
+      </tr>
+      <tr>
+        <td>HY</td>
+        <td>3.55%(관측 12/04·1주 전 3.68%)</td>
+        <td>🟡</td>
+      </tr>
+      <tr>
+        <td>VIX</td>
+        <td>23.26(+7.34%)</td>
+        <td>🟡</td>
+      </tr>
+      <tr>
+        <td>10Y</td>
+        <td>5.00%(20일 +14bp)</td>
+        <td>🔴</td>
+      </tr>
+      <tr>
+        <td>크립토</td>
+        <td>BTC $47.4K·F&amp;G 6</td>
+        <td>🔴</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="margin-top: 10px">
+    <strong>종합 🔴4/🟡2/🟢0 — 어제 🔴2/🟡3/🟢1에서 악화.</strong>
+    레짐(중립→리스크오프)과 CNN F&amp;G(35 하회)가 적색으로, HY는 3.5%를 다시
+    넘어(3.55%) 녹색에서 황색으로 내려왔다 — 다만 1주 전(3.68%)보다는 낮고
+    월요일 급락을 아직 담지 않은 12/04 관측치라 적색은 보류했다. 다음 적색 후보:
+    VIX 25 돌파 또는 HY 다음 관측치 3.6% 이상. 다음 녹색 후보: VIX 20 아래 복귀.
+  </p>
+  <p class="warning">
+    전일 판단 점검: 12/07 이브닝 TSM 약세(단기·낮음) — 기준 358.41 →
+    340.80(−4.91%)로 유리. 12/07 모닝 000660 강세(단기·낮음) — 1,253,000 →
+    1,234,000(−1.52%)로 불리, 철회선 120만 원까지 −2.8%·오늘 시험. 12/06 모닝
+    BTC 약세(단기·낮음) — $43,278 → $47,412로 불리, 철회 조건 '$45K 위 3일
+    안착'은 12/06·12/07 일봉으로 2일 충족 — 오늘 일봉이 $45K 위면 철회 확정.
+    12/06 이브닝 AVGO 약세(317.18 → 310.22)·12/06 글로벌 SMH 약세(440.79 →
+    423.32)·12/04 모닝 NVDA 약세(→ 130.87)는 유리, 12/05 이브닝 GLD 약세는 금
+    정산 $3,804.6로 불리 — 모두 12/9 이후 판정. 최종 채점은 성과리뷰가 한다.
+  </p>
+</div>
+
+<div class="sec">
+  <h2><span>채점 판단 기록 (calls)</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th>대상</th>
+        <th>방향</th>
+        <th>시간축</th>
+        <th>확신</th>
+        <th>근거</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>MU</td>
+        <td class="down">약세</td>
+        <td>단기</td>
+        <td>낮음</td>
+        <td>
+          SOX 9,000 종가 이탈·레짐 리스크오프 전환 속 메모리 직격(−6.73%), 12/9
+          이벤트 전 반등 근거 약함 — SOX 9,000 복귀+727.08 회복 시 철회(debate)
+        </td>
+      </tr>
+      <tr>
+        <td>069500</td>
+        <td class="up">강세</td>
+        <td>단기</td>
+        <td>낮음</td>
+        <td>
+          KOSPI 5,000까지 4.3% 여유·금요일 선반영·대만 선적 고유 노출 없음·원화
+          강세 출발 — KOSPI 5,000 종가 하회 시 철회(contrarian)
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sec">
+  <h2><span>📌 명령어 가이드</span></h2>
+  <p style="margin-bottom: 14px">
+    월요일 아침 — 주말 위험회피는 넘어오지 않았다. BTC $46,427(일 아침 대비
+    +7.3%)·NQ 선물 +0.62%·금 $3,840.8(정산 전). 아시아는 금 12/04 종가(KOSPI
+    5,241.55·하이닉스 1,253,000)에서 출발. 다음 분기점: 오늘 KOSPI
+    5,000·하이닉스 120만 원 · 12/9 FOMC·브로드컴·NVDA 10-Q · 12/10 CPI.
+  </p>
+  <div class="cmd-grid">
+    <div><code>/모닝브리핑</code> 오전 시장</div>
+    <div><code>/이브닝브리핑</code> 저녁 시장</div>
+    <div><code>/주간리포트</code> 주간 심층</div>
+    <div><code>/크립토브리핑</code> 크립토</div>
+    <div><code>/글로벌인텔리전스</code> 매크로 4축</div>
+    <div><code>/내포트폴리오</code> 내 자산</div>
+    <div><code>/리밸런싱</code> 포트 조정</div>
+    <div><code>/성과리뷰</code> 적중률</div>
+    <div><code>/풀브리핑</code> A+B+C+E</div>
+    <div><code>/KB업데이트</code> KB 갱신</div>
+    <div><code>/KB점검</code> KB 건강 점검</div>
+    <div><code>/손절계산</code> ATR 계산</div>
+    <div><code>/리포트</code> HTML 재생성</div>
+    <div><code>/애널리스트PDF</code> IB PDF 드롭존</div>
+    <div><code>/애널리스트스크랩</code> 웹 자동 수집</div>
+    <div><code>/리서치업데이트</code> 리서치 KB 갱신</div>
+    <div><code>/재분석실행</code> 자동 재분석</div>
+  </div>
+  <p style="margin-top: 14px; font-size: 12px; color: var(--sub)">
+    데이터 소스: yfinance 중앙 수집(market_snapshot.py 12/08 09:03 KST·미 지수/개별주/채권/원자재 = 월 12/07 종가·정산·미 지수 선물 = 12/08 08:00 재개장 직후·FX·크립토 실시간·아시아 일봉 미생성분은 12/07 이브닝 확정 종가로 대체) · regime.json(리스크오프 1일째) · fear_greed.json(CNN 32·크립토 6) · fred_snapshot.json(12/08 06:40·HY 3.55%[12/04]·UNRATE 4.0%[11월]·PAYEMS −6천 명[11월]) · insider_signals.json(12/08 06:40) · house_view v23(check_house_view.py 도달 0건) · 웹 검색 4회 + 기사 1건(BNN Bloomberg/AP 12/07 마감 기사 — META·MSFT 상승 원인·12/08 아시아 개장 기사 미확보) | 생성: 메인 스레드 직접(스케줄 모닝)
+  </p>
+  <p style="margin-top: 8px; font-size: 12px; color: var(--sub)">
+    주의사항: 본 브리핑은 시장·모델 수준 정보이며 개인 맞춤 투자 권유가 아니다.
+    13F는 분기 시차가 있어 현재 포지션을 반영하지 않는다. 크립토 실매매는 별도
+    자동 운용 영역으로 여기서는 방향 판단만 기록한다.
+  </p>
+</div>
+
+    <script>
+      function applyTheme(light) {
+        if (light) {
+          document.body.setAttribute("data-theme", "light");
+          document.getElementById("theme-icon").textContent = "🌙";
+          document.getElementById("theme-label").textContent = "다크 모드";
+        } else {
+          document.body.removeAttribute("data-theme");
+          document.getElementById("theme-icon").textContent = "☀️";
+          document.getElementById("theme-label").textContent = "라이트 모드";
+        }
+        localStorage.setItem("theme", light ? "light" : "dark");
+      }
+      function toggleTheme() {
+        applyTheme(document.body.getAttribute("data-theme") !== "light");
+      }
+      (function () {
+        applyTheme(localStorage.getItem("theme") === "light");
+      })();
+    </script>
+  </body>
+</html>

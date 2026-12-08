@@ -331,3 +331,5 @@ read_owners: [briefing-lead, briefing-report-generator, global-macro-analyst]
 | 2026-12-06 | global | ETF | GLD (SPDR Gold Shares) | Bull | 중기 | 중간 | 숨은 테마: BTC 주간 −24% vs 금 +3.95%·HV5 게이트 $3,800까지 0.45% | reports/briefing/global_intelligence_20261206.html | 진행중 |
 | 2026-12-07 | morning | 종목 | 000660 (SK hynix) | Bull | 단기 | 낮음 | 주말 BTC +7%·NQ 선물 +0.62%·원화 보합으로 금요일 −6.28% 일부 회복 쪽 우위, 12/9 이벤트 전까지·120만 원 종가 하회 시 철회(debate) | reports/briefing/morning_20261207.html | 진행중 |
 | 2026-12-07 | evening | 종목 | TSM (Taiwan Semiconductor Manufactur) | Bear | 단기 | 낮음 | 엔비디아 대만 통제 품목 선적 재검토·대만 수출통제 확대 검토로 대만 공급망 규제 위험이 12/9 10-Q 기한까지 미해소, 재작성 없는 제출+358.41 위면 철회(debate) | reports/briefing/evening_20261207.html | 진행중 |
+| 2026-12-08 | morning | 종목 | MU (Micron Technology, Inc.) | Bear | 단기 | 낮음 | SOX 9,000 종가 이탈·레짐 리스크오프 전환 속 메모리 직격(−6.73%), 12/9 이벤트 전 반등 근거 약함 — SOX 9,000 복귀+727.08 회복 시 철회(debate) | reports/briefing/morning_20261208.html | 진행중 |
+| 2026-12-08 | morning | ETF | 069500 (KODEX 200) | Bull | 단기 | 낮음 | KOSPI 5,000까지 4.3% 여유·금요일 선반영·대만 선적 고유 노출 없음·원화 강세 출발 — KOSPI 5,000 종가 하회 시 철회(contrarian) | reports/briefing/morning_20261208.html | 진행중 |
