@@ -366,6 +366,12 @@ SUPPLY_CHAIN_PLACEHOLDER
 > **[2026-11-25 정정 안내]** 아래 KB 업데이트 이력 표의 과거 날짜 행은 이력 보존 원문이다. 이 가운데 '셧다운 블랙아웃·9·10월 BLS 미발표' 서술은 `macro/us_economy.md` 상단 2026-11-25 정정 블록으로 대체됨.
 
 | 날짜 | 파일 | 변경 | 레코드 |
+| 2026-12-09 | `industry/bio_pharma.md` | 주간 증분: Sanofi-Insmed $41B(주당 $175)·WuXi 1260H 삭제(OMB 12/18 미발표)·XBI $157.57(12/3 고점 대비 -4.3%)/IBB 신고점 $228.32·DGS10 5.01%·삼바 12/8 1,364,000원(+4.7%)·셀트리온 YTD +27.3% 정정 | +13 |
+| 2026-12-09 | `industry/healthcare_service.md` | 주간 증분: CY2028 MA Star 제안(-$100B+/10년, UNH 4성+ 68→9%) 보완·EW 2027 EPS $3.35~3.45·VEEV FY27 상향·HIMS 신저가 $14.24·CI §1.7·PBM §5.2 신설·시세 12/8 | +19 |
+| 2026-12-09 | `industry/banking_capital.md` | BOK 3.25% 인상 확인·10Y 5.01%/T10Y2Y 0.18%p/HY 3.63%·FOMC 25bp 인상 예상(미확정)·美 은행 1주 -3~5% vs 한국 지주 +4~7%·증권 4Q 컨센 -43.8%·BTC $43K | +18 |
+| 2026-12-09 | `industry/insurance.md` | 주간 증분: 10Y 5.01%·허리케인 시즌 named 10/허리케인 1 종료·1/1/27 재보험 -10~-15% 전망·PGR 10월 CR 91.2(+1.5pt)·NAIC recapture RBC 세후 3.8%·삼성화재 캐노피우스 80.56%·K-ICS 기본자본 50% 2027 시행·시세 재측정 | +16 |
+| 2026-12-09 | `industry/crypto_bitcoin.md` | BTC $47.3K(주간 -19.6%, 12/5 장중 $40.9K)·NSA 암호 경고 급락·ETF 12월 -$1.16B·MSTR 853,000 BTC·해시프라이스 $19 사상 최저·신규 리스크 R11(양자 암호) | +16 |
+| 2026-12-09 | `industry/real_estate.md` | 주간 증분: 서울 아파트 11/30 -0.01% 하락 전환(94주 상승 마감), BOK 3.25% 인상 확정, 모기지 7.21% 보합·10Y 5.01%, Pending -16.7% YoY 사상최저, TOL 순주문 -15%, Trepp CMBS 7.73%·오피스 11.87%(-46bp), 미분양 67,412호, 시세표 12/8 재측정 | +15 |
 | 2026-12-07 | `industry/semiconductor.md` | 6개월 공백 전면 재작성: 3Q26 실적(삼성 OP 107.4조·SK 83.3조·TSMC 10월 NT$586.9B·NVDA $115.8B), 메모리 가격 모멘텀 급감속·NAND 첫 하락, DRAM 점유율 삼성 38% 1위, yfinance 실측 밸류(SOX 고점 -36%), BIS 원격접근 규칙, 11월 반도체 수출 +264.9% | +27 |
 | 2026-12-07 | `industry/ai.md` | 6개월 공백 전면 재작성: capex ~$730B·NVDA Q3 $115.8B/지배구조 쇼크·Anthropic 상장(ANT)·OpenAI 정체·AI주 고점 대비 -30~-65%(yfinance)·EU 고위험 연기·네카오 Q3 | +27 |
 | 2026-12-07 | `industry/robotics.md` | 6개월 공백 전면 재작성: IFR WR2026 사상최대 설치 vs 로봇주 급락 괴리, Optimus 초기생산(판매 2027말), Unitree 상장, BD RMAC, 한국 로봇 3Q 적자 지속, yfinance 주가 실측 | +26 |
