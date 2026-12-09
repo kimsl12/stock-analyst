@@ -1,6 +1,6 @@
 ---
-updated: 2026-12-08
-valid_until: 2026-12-09
+updated: 2026-12-09
+valid_until: 2026-12-10
 file: correlation_matrix
 category: market
 confidence: "medium-high (2026-09-18 금요일 이브닝 재산출[9/17 미 종가 반영·6쌍 중 5쌍 신규 실측 재산출, WTI↔BEI만 FRED 접속불가로 9/17 승계+WTI −6% 방향 완화 플래그] — yfinance Ticker.history(9mo) 직접 페치→공통거래일 inner join→일별 pct_change→tail(21)/tail(60) Pearson r→established μ/σ 대비 Z. 미국 레그[S&P·NASDAQ·10Y·VIX] 공통거래일 마지막=9/17(목, 오늘 밤 22:30 cash 개장 前) / 한국(KOSPI 6,894.23 +2.66%)·원화(1,386.18)·크립토(BTC $78,030)·상품(Gold $4,419.6 신고가·WTI $95.60 −6%)·DXY(100.43) 레그는 9/18(금) 오늘자 확정. ★핵심: VIX↔S&P500 90D +1.90σ→+2.05σ🔴 격상[저VIX(15.27) 속 랠리질 경계 적색 진입] + S&P500↔10Y 90D −0.89σ🟢→−1.12σ🟡 재긴장 → 9/17 🔴2/🟡1/🟢3 대비 🔴3/🟡1/🟢2 경계 재확대. WTI↔BEI +2.12σ🔴 승계이나 WTI −6% 급락으로 HV4 재활성 '$95+ 5일 고착' 조건 붕괴 임박) · 직전 (2026-09-17 목요일 이브닝 재산출[9/16 FOMC일 미 종가 반영]·6쌍 전량 신규 실측 재산출 — yfinance Ticker.history(9mo)+FRED fredgraph.csv(T10YIE) 직접 페치→공통거래일 inner join→일별 pct_change→tail(21)/tail(60) Pearson r→established μ/σ 대비 Z. 미국 레그[S&P·NASDAQ·10Y·VIX] 공통거래일 마지막=9/14(월, 오늘 밤 22:30 cash 개장 前) — 한국(KOSPI)·원화(USDKRW)·크립토(BTC)·상품(Gold·WTI)·DXY 레그는 9/15(화) 오늘자 확정치 반영(한국 정규장 마감). BEI(FRED T10YIE)는 9/14 최신치 승계(9/15 미갱신, FRED 통상 1일 지연). ⚠️ yfinance ^KS11·KRW=X 타임스탬프가 실거래일보다 1일 선행 표기되는 구조적 오프셋 발견 — +1일 보정 적용(보정 후 9/14 KOSPI 6,684.37·USDKRW 1,344.64로 orchestrator 확정치와 정합 확인). ★핵심 발견: WTI↔BEI 90D +2.13σ 🔴 신규 진입 — HV4(유가 리스크 프리미엄, 현 폐기) 재활성 2조건[WTI $95+ 5거래일 고착 AND WTI↔BEI +2σ]이 잠정 동시 충족(WTI 9/9~9/15 5거래일 연속 $95+, BEI +2.13σ) → 주간 재심사 상신 필요)"
@@ -25,7 +25,20 @@ sources:
 
 > **⚠️ [2026-11-25 정정]** 'FRED 셧다운 블랙아웃' 전제는 **폐기** -- FRED 는 정상 발표 중이다(10Y BEI `T10YIE` 관측 2026-11-24, `macro/fred_snapshot.json`; 근거는 `macro/us_economy.md` 상단 2026-11-25 정정 블록). WTI↔BEI 의 '11/11 승계'는 데이터 부재가 아니라 재산출을 하지 않은 상태이므로, 아래 표의 WTI↔BEI 값은 11/11 산출값이며 재산출이 필요하다.
 
-## CURRENT (2026-12-08 화요일 이브닝 — 6쌍 **🔴0 / 🟡3 / 🟢3** [12/07 미 레그(S&P −1.02%·NASDAQ −1.49%·VIX +7.34%·10Y −1.8bp)·12/08 아시아(KOSPI +2.00%·원화 1,320.6 약세) 반영 신규 재산출. ★NASDAQ↔BTC 30D +0.568→+0.467(+0.64→+0.15σ) — 월요일 NASDAQ↓·BTC +2.14% 역방향 첫 반영(HV6 고유 리스크). ★USD/KRW↔KOSPI 30D −1.14→−0.72σ 🟡→🟢 — KOSPI↑·원화 약세 동행. Gold↔DXY 30D +1.74σ 양(+) 확대])
+## CURRENT (2026-12-09 수요일 이브닝 — 6쌍 **🔴1 / 🟡2 / 🟢3** [12/08 미 레그(S&P +0.48%·NASDAQ +0.84%·VIX −6.15%·10Y 보합)·12/09 아시아(KOSPI −1.27%·원화 1,320.9 약세) 반영 신규 재산출. ★Gold↔DXY 30D +0.114→+0.212(+1.74→+2.10σ) 🟡→🔴 — 금·달러 동반 상승 고착(12/09 장중 바 포함 잠정). WTI↔BEI 30D +0.39→+0.77σ])
+
+> 작성: 메인 스레드 직접 재산출 (스케줄 수 이브닝 슬롯, B-5 — correlation-monitor full 상습 maxTurns 폴백). yfinance(9mo) + FRED fredgraph.csv(T10YIE, 12/08 2.13%) → 공통거래일 inner join(미 레그 마지막 12/08 / KOSPI·원화·금·DXY 12/09, 금·DXY 장중 바) → pct_change tail(21)/tail(60) Pearson r → established μ/σ 대비 Z(기준선 직전 회차와 동일). 상세: analysis/briefing/lead_evening_20261209.md B-5.
+
+| #   | 페어          | r(30D) | Z(30D) | r(90D) | Z(90D) | Alert   | 해석                                              | 하우스 뷰  |
+| --- | ------------- | ------ | ------ | ------ | ------ | ------- | ------------------------------------------------- | ---------- |
+| 1   | S&P500↔10Y    | +0.429 | +1.29σ | +0.288 | +1.10σ | 🟡(30D) | 성장 우려형 동조 유지                             | HV1·HV2    |
+| 2   | NASDAQ↔BTC    | +0.466 | +0.15σ | +0.521 | +0.56σ | 🟢      | 기준선 근처 유지                                  | HV6 고유   |
+| 3   | USD/KRW↔KOSPI | −0.404 | −0.66σ | −0.230 | −0.02σ | 🟢      | KOSPI↓·원화↓ 동행                                 | HV3        |
+| 4   | Gold↔DXY      | +0.212 | +2.10σ | −0.069 | +1.49σ | 🔴(30D) | ★🟡→🔴 — 금·달러 동반 상승 고착(잠정)              | HV5        |
+| 5   | VIX↔S&P500    | −0.944 | −0.81σ | −0.896 | −1.24σ | 🟡(90D) | 역상관 과밀 유지                                  | HV3        |
+| 6   | WTI↔BEI       | +0.594 | +0.77σ | +0.365 | −0.59σ | 🟢      | 30D 동조 소폭 확대 — BEI 2.13%                    | HV4 미충족 |
+
+## ARCHIVE (2026-12-08 화요일 이브닝 — 6쌍 **🔴0 / 🟡3 / 🟢3** [12/07 미 레그(S&P −1.02%·NASDAQ −1.49%·VIX +7.34%·10Y −1.8bp)·12/08 아시아(KOSPI +2.00%·원화 1,320.6 약세) 반영 신규 재산출. ★NASDAQ↔BTC 30D +0.568→+0.467(+0.64→+0.15σ) — 월요일 NASDAQ↓·BTC +2.14% 역방향 첫 반영(HV6 고유 리스크). ★USD/KRW↔KOSPI 30D −1.14→−0.72σ 🟡→🟢 — KOSPI↑·원화 약세 동행. Gold↔DXY 30D +1.74σ 양(+) 확대])
 
 > 작성: 메인 스레드 직접 재산출 (스케줄 화 이브닝 슬롯, B-5 — correlation-monitor full 상습 maxTurns 폴백). yfinance(9mo·VIX는 1y 다운로드 폴백) + FRED fredgraph.csv(T10YIE, 12/07 2.12%) → 공통거래일 inner join(미 레그 마지막 12/07 / KOSPI·원화·금·DXY 12/08, 금·DXY 장중 바) → pct_change tail(21)/tail(60) Pearson r → established μ/σ 대비 Z(기준선 직전 회차와 동일). 상세: analysis/briefing/lead_evening_20261208.md B-5.
 
