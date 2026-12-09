@@ -285,8 +285,28 @@ def collect_quote(t, info, today):
     dy_from_rate = round(div_rate / price * 100, 2) if (div_rate and price) else None
     dy_pct = round(dy, 2) if dy is not None else (round(y * 100, 2) if y is not None else dy_from_rate)
     if dy_pct and dy_from_rate and not (0.33 <= dy_pct / dy_from_rate <= 3):
-        notes.append(f"dividendYield_pct {dy_pct}→{dy_from_rate} 교정 (yfinance 단위 괴리 — dividendRate/price 채택)")
-        dy_pct = dy_from_rate
+        # 두 값이 어긋나면 실제 지급 내역(분할 조정된 최근 1년 배당 합)으로 판정한다.
+        # dividendRate 는 최근 분할 후에도 분할 전 금액으로 남을 수 있다 (SOXX 2026-11 3:1 분할 사례).
+        ttm_pct = None
+        try:
+            dv = t.dividends
+            if dv is not None and len(dv):
+                cutoff = dv.index[-1] - __import__("pandas").Timedelta(days=365)
+                ttm = float(dv[dv.index > cutoff].sum())
+                if ttm > 0 and price:
+                    ttm_pct = round(ttm / price * 100, 2)
+        except Exception:
+            ttm_pct = None
+        if ttm_pct:
+            pick = min((dy_pct, dy_from_rate), key=lambda v: abs(v / ttm_pct - 1))
+            if pick != dy_pct:
+                notes.append(f"dividendYield_pct {dy_pct}→{pick} 교정 (최근 1년 실지급 {ttm_pct}% 기준)")
+            else:
+                notes.append(f"dividendRate/price {dy_from_rate}% 무시 — 최근 1년 실지급 {ttm_pct}% 가 dividendYield {dy_pct}% 와 일치 (분할 미조정 의심)")
+            dy_pct = pick
+        else:
+            notes.append(f"dividendYield_pct {dy_pct}→{dy_from_rate} 교정 (yfinance 단위 괴리 — dividendRate/price 채택)")
+            dy_pct = dy_from_rate
 
     quote_type = g(info, "quoteType", "typeDisp")
 
