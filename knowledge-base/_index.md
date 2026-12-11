@@ -366,6 +366,12 @@ SUPPLY_CHAIN_PLACEHOLDER
 > **[2026-11-25 정정 안내]** 아래 KB 업데이트 이력 표의 과거 날짜 행은 이력 보존 원문이다. 이 가운데 '셧다운 블랙아웃·9·10월 BLS 미발표' 서술은 `macro/us_economy.md` 상단 2026-11-25 정정 블록으로 대체됨.
 
 | 날짜 | 파일 | 변경 | 레코드 |
+| 2026-12-11 | `industry/consumer_retail.md` | 주간 증분: 미 11월 CPI 3.73%(MoM -0.08%)·미시간 12월 55.7 반등·COST 11월 조정 comp +8.0%·DG/DLTR comp +3.1/+4.6% vs LULU 미주 -16%·XLY YTD -4.2% 전환·한국 11월 CPI 2.7% | +16 |
+| 2026-12-11 | `industry/luxury.md` | 주간 증분: 12-10 AI 매도로 TPR -5.1%·EL -4.6%, Hermès 주간 -4.2%(€1,247), Richemont YTD -0.9% 전환, Kering 주얼리 €1.2B→€2.4B(2030), Signet 동일점 -2.2%, 한국 10월 백화점 +1.0% | +15 |
+| 2026-12-11 | `industry/food_agriculture.md` | 주간 증분: 12월 WASDE 옥수수 재고 1,858mn(+100, 예상 상회)·대두 300mn 동결, FAO 11월 132.0(-1.3%), 미국 가정내 식품 CPI 11월 YoY +3.1%(전월비 +0.65%), 순농가소득 $143.6B(-11.8%), CPB 조정 EPS -42%, AGCO 주간 -10% | +10 |
+| 2026-12-11 | `industry/logistics.md` | 주간 증분: Xeneta 12/3 북유럽 +13.9%·지중해 +17.2%·미 서안 ~$7,484, BDI 3,298p, 클락슨 11월 中81%/韓14%, 다우운송 주간 −6.0%(UPS −8.3%·SYM −18.7%) vs ZIM 52주 고점권 | +12 |
+| 2026-12-11 | `industry/infrastructure.md` | 주간 증분: DC 자금 경색(Nscale Monarch 축소)에 GEV -18%·VRT -17%·CAT 고점 -50%, IIJA 하원 3월 연장안 계류, 모기지 7.23%, Dodge 11월 +6.8%, 국토부 2027 예산 69.4조(도로 -15.1%) | +13 |
+| 2026-12-11 | `industry/education.md` | 주간 증분: WLY Q2 매출 +8%(유기적 +3%)·AI $26M, GOTU Q3 첫 영업흑자에도 주간 -16.9%, NSC 석사 -3.7%, COUR YTD -49.2%·CHGG $0.48, 메가스터디 +6.6% | +10 |
 | 2026-12-09 | `industry/bio_pharma.md` | 주간 증분: Sanofi-Insmed $41B(주당 $175)·WuXi 1260H 삭제(OMB 12/18 미발표)·XBI $157.57(12/3 고점 대비 -4.3%)/IBB 신고점 $228.32·DGS10 5.01%·삼바 12/8 1,364,000원(+4.7%)·셀트리온 YTD +27.3% 정정 | +13 |
 | 2026-12-09 | `industry/healthcare_service.md` | 주간 증분: CY2028 MA Star 제안(-$100B+/10년, UNH 4성+ 68→9%) 보완·EW 2027 EPS $3.35~3.45·VEEV FY27 상향·HIMS 신저가 $14.24·CI §1.7·PBM §5.2 신설·시세 12/8 | +19 |
 | 2026-12-09 | `industry/banking_capital.md` | BOK 3.25% 인상 확인·10Y 5.01%/T10Y2Y 0.18%p/HY 3.63%·FOMC 25bp 인상 예상(미확정)·美 은행 1주 -3~5% vs 한국 지주 +4~7%·증권 4Q 컨센 -43.8%·BTC $43K | +18 |
