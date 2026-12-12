@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>오라클(ORCL) — 재분석 v24 (이전 비교 미포함) (ORCL) 종합 분석</title>
+<style>
+/* ===== JW Research 통합 디자인 시스템 v1 (2026-06-11) =====
+   reference/briefing_css.html 과 동일 토큰 — 두 파일이 같은 팔레트·타이포를 공유한다.
+   변수명·클래스명은 검증 게이트(검증 4)·명세 호환을 위해 보존. */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+:root{--bg:#0A1118;--card:#121B26;--card2:#0E151E;--text:#E9EDF3;--sub:#93A1B3;--border:#22303F;
+--up:#2FBF71;--down:#F4576A;--warning:#E5A43B;--highlight:#5B9DFF;--neutral:#8B97A5;
+--debate:#9D7BFF;--contrarian:#F08C4A;
+--buy:var(--up);--sell:var(--down);--warn:var(--warning);--blue:var(--highlight)}
+[data-theme="light"]{--bg:#F3F5F9;--card:#FFFFFF;--card2:#F7F9FC;--text:#19222E;--sub:#5C6878;--border:#D9E1EA;
+--up:#15803D;--down:#CE2F40;--warning:#A16207;--highlight:#1D6FE0;--neutral:#5C6878;
+--debate:#6644CC;--contrarian:#C2571F}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif;padding:20px 18px 28px;max-width:920px;margin:0 auto;font-size:15.5px;line-height:1.66;transition:background .3s,color .3s;-webkit-font-smoothing:antialiased}
+/* 마스트헤드 — 리서치 노트 스타일 (좌측 정렬 + 액센트 룰) */
+.header{text-align:left;padding:26px 0 18px;border-bottom:1px solid var(--border);margin-bottom:22px;position:relative}
+.header::after{content:"";position:absolute;left:0;bottom:-1px;width:64px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--highlight),transparent)}
+.header h1{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-bottom:6px}
+.meta{color:var(--sub);font-size:13.5px;letter-spacing:.01em}
+.badge{display:inline-block;padding:4px 12px;border-radius:7px;font-size:12.5px;font-weight:700;margin:6px 6px 0 0;letter-spacing:.02em;border:1px solid transparent}
+.b-buy{background:color-mix(in srgb,var(--buy) 13%,transparent);color:var(--buy);border-color:color-mix(in srgb,var(--buy) 35%,transparent)}
+.b-sell{background:color-mix(in srgb,var(--sell) 13%,transparent);color:var(--sell);border-color:color-mix(in srgb,var(--sell) 35%,transparent)}
+.b-hold{background:color-mix(in srgb,var(--warn) 13%,transparent);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.b-score{background:color-mix(in srgb,var(--blue) 11%,transparent);color:var(--blue);border-color:color-mix(in srgb,var(--blue) 30%,transparent)}
+/* 섹션 카드 */
+.sec{background:var(--card);border-radius:12px;padding:22px 24px;margin-bottom:16px;border:1px solid var(--border)}
+.sec h2{font-size:16.5px;font-weight:750;letter-spacing:-.01em;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px}
+.sec h2::before{content:"";width:3.5px;height:15px;border-radius:2px;background:var(--highlight);flex:none}
+.sec h3{font-size:14.5px;font-weight:700;color:var(--highlight);margin:16px 0 8px}
+/* KPI 그리드 */
+.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.ki{background:var(--card2);padding:12px 14px;border-radius:9px;text-align:left;border:1px solid var(--border)}
+.ki .kl{font-size:11.5px;color:var(--sub);margin-bottom:3px;letter-spacing:.04em}
+.ki .kv{font-size:19px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.up{color:var(--buy)}.dn{color:var(--sell)}.nt{color:var(--warn)}
+/* 표 — 금융 데이터 표준 (소형 대문자 헤더 + tabular 숫자) */
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{background:transparent;padding:8px 10px;text-align:left;font-weight:650;font-size:12px;color:var(--sub);letter-spacing:.05em;border-bottom:1.5px solid var(--border)}
+td{padding:8px 10px;border-bottom:1px solid color-mix(in srgb,var(--border) 55%,transparent)}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--text) 2.5%,transparent)}
+tr:hover{background:color-mix(in srgb,var(--highlight) 7%,transparent)}
+.tbl-fold summary{cursor:pointer;color:var(--sub);font-size:13px;padding:4px 0}
+.tbl-fold summary:hover{color:var(--highlight)}
+/* 손절/목표 카드 */
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.sb,.tb{padding:16px;border-radius:10px;text-align:center}
+.sb{background:color-mix(in srgb,var(--sell) 7%,transparent);border:1px solid color-mix(in srgb,var(--sell) 40%,transparent)}
+.tb{background:color-mix(in srgb,var(--buy) 7%,transparent);border:1px solid color-mix(in srgb,var(--buy) 40%,transparent)}
+.sb .sp{font-size:22px;font-weight:800;color:var(--sell);font-variant-numeric:tabular-nums}
+.tb .tp{font-size:22px;font-weight:800;color:var(--buy);font-variant-numeric:tabular-nums}
+.sl{font-size:11.5px;color:var(--sub);letter-spacing:.04em}
+.cb{margin:14px 0;text-align:center}
+.mw{display:inline-block;padding:4px 10px;border-radius:7px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--buy) 14%,transparent);color:var(--buy)}
+.mn{display:inline-block;padding:4px 10px;border-radius:7px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+/* 리스크 아이템 */
+.ri{padding:10px 14px;margin:7px 0;border-radius:0 8px 8px 0;border-left:3px solid var(--warn);background:var(--card2)}
+.rh{border-left-color:var(--sell);background:color-mix(in srgb,var(--sell) 5%,transparent)}
+.rm{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 5%,transparent)}
+.rl{border-left-color:var(--buy);background:color-mix(in srgb,var(--buy) 5%,transparent)}
+.disc{font-size:12px;color:var(--sub);text-align:center;padding:20px;margin-top:20px;border-top:1px solid var(--border)}
+/* 푸터·카드류 — 통합 토큰 기반 (테마는 color-mix 가 자동 처리) */
+.footer{margin-top:24px;padding:18px 20px;background:var(--card);border-radius:12px;border:1px solid var(--border)}
+.footer h3{color:var(--highlight);margin-bottom:10px;font-size:15px;font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.footer table{font-size:13px}
+.footer code{background:color-mix(in srgb,var(--text) 7%,transparent);padding:2px 8px;border-radius:4px;color:var(--warning)}
+.disclaimer{margin-top:20px;padding:14px 16px;border-top:1px solid var(--border);color:var(--sub);font-size:12px;line-height:1.6}
+.disclaimer h4{color:var(--warning);margin-bottom:6px;font-size:13px}
+.disclaimer ul{padding-left:18px}
+.disclaimer li{margin:3px 0}
+.debate-card{background:color-mix(in srgb,var(--debate) 6%,transparent);border:1px solid color-mix(in srgb,var(--debate) 22%,transparent);border-left:4px solid var(--debate);border-radius:0 10px 10px 0;padding:15px 18px;margin:14px 0}
+.debate-card .card-title{color:var(--debate);font-weight:750;margin-bottom:8px;font-size:13px;letter-spacing:.05em}
+.contrarian-card{background:color-mix(in srgb,var(--contrarian) 6%,transparent);border:1px solid color-mix(in srgb,var(--contrarian) 22%,transparent);border-left:4px solid var(--contrarian);border-radius:0 10px 10px 0;padding:15px 18px;margin:14px 0}
+.contrarian-card .card-title{color:var(--contrarian);font-weight:750;margin-bottom:8px;font-size:13px;letter-spacing:.05em}
+.strong-buy{background:color-mix(in srgb,var(--buy) 7%,transparent);border:1px solid color-mix(in srgb,var(--buy) 45%,transparent);border-left:4px solid var(--buy);border-radius:8px;padding:15px 18px;margin:12px 0}
+.strong-buy h4{color:var(--buy);font-size:15.5px;margin-bottom:8px}
+.strong-buy h4::before{content:"🟢 "}
+.strong-sell{background:color-mix(in srgb,var(--sell) 7%,transparent);border:1px solid color-mix(in srgb,var(--sell) 45%,transparent);border-left:4px solid var(--sell);border-radius:8px;padding:15px 18px;margin:12px 0}
+.strong-sell h4{color:var(--sell);font-size:15.5px;margin-bottom:8px}
+.strong-sell h4::before{content:"🔴 "}
+.dl-bar{position:sticky;top:0;z-index:99;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;justify-content:flex-end;gap:8px;margin:-20px -18px 18px}
+.dl-btn{background:var(--blue);color:#fff;border:none;padding:6px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.dl-btn:hover{opacity:0.85}
+.dl-btn svg{width:14px;height:14px;fill:currentColor}
+.theme-toggle{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text);border:1px solid var(--border);padding:6px 14px;border-radius:8px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.theme-toggle:hover{border-color:var(--highlight)}
+.cmd-guide{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:20px}
+.cmd-guide h2{font-size:15px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);color:var(--blue)}
+.cmd-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.cmd-item{background:var(--card2);padding:8px 10px;border-radius:6px;font-size:12px;border:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+.cmd-item code{color:var(--blue);font-weight:600;font-size:12px}
+.cmd-item span{color:var(--sub);display:block;margin-top:2px}
+/* 리스크 히트맵 셀 — 다크 */
+.hm-ll{fill:rgba(63,185,80,0.13)}.hm-mm{fill:rgba(210,153,34,0.16)}.hm-mh{fill:rgba(248,81,73,0.16)}.hm-hh{fill:rgba(248,81,73,0.28)}
+/* 리스크 히트맵 셀 — 라이트 (opacity 강화) */
+[data-theme="light"] .hm-ll{fill:rgba(0,160,80,0.22)}
+[data-theme="light"] .hm-mm{fill:rgba(180,100,0,0.22)}
+[data-theme="light"] .hm-mh{fill:rgba(200,30,30,0.22)}
+[data-theme="light"] .hm-hh{fill:rgba(200,30,30,0.38)}
+/* 라이트 모드 SVG 범용 보정 */
+[data-theme="light"] .radar-fill{fill:rgba(13,124,102,0.18)}
+@media print{.dl-bar{display:none}.cmd-guide{display:none}}
+@media(max-width:600px){.kg{grid-template-columns:repeat(2,1fr)}.sc{grid-template-columns:1fr}.cmd-grid{grid-template-columns:1fr 1fr}body{padding:10px;font-size:15px}.header h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="dl-bar"><button class="theme-toggle" onclick="toggleTheme()" title="라이트/다크 모드"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4C13.92 3.04 13.46 3 13 3h-1z"/></svg><span id="theme-label">라이트</span></button><button class="dl-btn" onclick="downloadReport()" title="HTML 다운로드"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18v12.17l3.59-3.58L17 12l-5 5-5-5 1.41-1.41L12 14.17V2z"/></svg>다운로드</button><button class="dl-btn" style="background:var(--border)" onclick="window.print()" title="PDF 인쇄"><svg viewBox="0 0 24 24"><path d="M19 8h-1V3H6v5H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zM8 5h8v3H8V5zm8 14H8v-4h8v4zm2-4v-2H6v2H4v-4c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v4h-2z"/></svg>PDF</button></div>
+<div class="header"><h1>오라클(ORCL) — 재분석 v24 (이전 비교 미포함) (ORCL)</h1><div class="meta">주식 종합 분석 리포트 | 2026-12-13</div><div style="margin-top:8px"><span class="badge b-hold">중립</span> <span class="badge b-score">53/100</span></div></div>
+<div class="sec" style="border-left:4px solid var(--highlight,#58a6ff);padding:18px 20px;margin-bottom:14px"><div style="font-size:12px;color:var(--sub);font-weight:700;letter-spacing:.5px">투자 논지</div><div style="font-size:18px;font-weight:800;line-height:1.45;margin:6px 0 10px 0">오라클은 이익 기준으로 싸졌지만(선행 PER 8.8배), 차입 의존 설비투자와 고객 집중 위험이 매크로 신용 경색과 맞물려 있어 지금은 중립이 적절하다.</div><div style="display:flex;gap:10px;margin:7px 0;align-items:baseline"><div style="flex:none;min-width:96px;font-size:12px;color:var(--sub);font-weight:700">반증 조건</div><div style="font-size:14px" style="color:#f5a623">2026-12-15 실적에서 잔여 이행 의무와 FY28 성장 경로가 재확인되고 조달 계획이 지분 희석 없이 제시되며 주가가 50일선($121)을 회복하면 매수 쪽으로 재평가가 필요하다. 반대로 대형 고객 계약 축소나 추가 대규모 차입이 확인되고 $84 손절선이 깨지면 매도 쪽 재평가가 필요하다.</div></div></div>
+<div class="sec"><h2>핵심 지표</h2><div class="kg"><div class="ki"><div class="kl">현재가</div><div class="kv">$97.18</div></div><div class="ki"><div class="kl">시가총액</div><div class="kv">$303.0B</div></div><div class="ki"><div class="kl">PER</div><div class="kv">trailing 15.2 / fwd 8.8</div></div><div class="ki"><div class="kl">52주 범위</div><div class="kv">$92.27~$250.25</div></div><div class="ki"><div class="kl">매출 성장(TTM)</div><div class="kv">+29.6%</div></div><div class="ki"><div class="kl">영업이익률</div><div class="kv">34.3%</div></div><div class="ki"><div class="kl">잉여현금흐름(TTM)</div><div class="kv">-$45.9B</div></div><div class="ki"><div class="kl">총부채 / D/E</div><div class="kv">$169.1B / 252%</div></div><div class="ki"><div class="kl">EV/EBITDA</div><div class="kv">12.6배</div></div><div class="ki"><div class="kl">다음 실적일</div><div class="kv">2026-12-15</div></div></div></div>
+<div class="sec"><h2>손절/목표가 (ATR 기반)</h2><div class="sc"><div class="sb"><div class="sl">손절가 (ATR 2x)</div><div class="sp">$84.06</div><div class="dn" style="font-size:13px">-13.5%</div></div><div class="tb"><div class="sl">목표가 (R:R 1:2)</div><div class="tp">$110.00</div><div class="up" style="font-size:13px">+13.2%</div></div></div><div class="cb"><svg viewBox="0 0 380 85" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:380px;"><rect x="30" y="30" width="320" height="16" fill="var(--border)" rx="8"/><rect x="30" y="30" width="36" height="16" fill="rgba(66,165,245,0.15)" rx="8"/><line x1="13" y1="26" x2="13" y2="50" stroke="var(--sell)" stroke-width="2"/><text x="13" y="22" fill="var(--sell)" font-size="10" text-anchor="middle">$84</text><line x1="40" y1="24" x2="40" y2="52" stroke="var(--text)" stroke-width="3"/><text x="40" y="66" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">$97</text><line x1="66" y1="26" x2="66" y2="50" stroke="var(--buy)" stroke-width="2"/><text x="66" y="22" fill="var(--buy)" font-size="10" text-anchor="middle">$110</text><text x="30" y="80" fill="var(--sub)" font-size="9">52주 저: $92</text><text x="350" y="80" fill="var(--sub)" font-size="9" text-anchor="end">52주 고: $250</text></svg></div><p style="color:var(--sub);font-size:13px;text-align:center">ATR(14): $6.56 | R:R 1:2</p></div>
+<div class="sec"><h2>핵심 요약</h2><p>오라클은 데이터베이스·기업용 애플리케이션이라는 현금 창출 사업 위에, 차입으로 짓는 대규모 AI 클라우드(OCI)를 올려놓은 회사다. 최근 12개월 매출 $71.8B(+29.6%), 영업이익률 34.3%, ROE 41.2%, 최근 4개 분기 조정 EPS 모두 예상 상회로 손익은 강하다. 반면 잉여현금흐름 -$45.9B, 총부채 $169.1B(D/E 252%), 순부채/EBITDA 약 3.8배로 현금·재무는 취약하다. 주가 $97.18은 52주 범위 하단 3%로 고점 대비 약 61% 하락했고 선행 PER 8.8배까지 내려왔지만, 하이일드 스프레드 확대와 차입 의존 AI 수요처의 자금 조달 우려라는 매크로가 정확히 이 약점을 겨냥한다. 12월 첫째 주 증권사 제시가 하향 8건, 실적 발표 2026-12-15. 종합 53점 중립, 12개월 목표주가 $110(시나리오 확률 가중), 손절가 $84.06.</p></div>
+<div class="sec"><h2>스코어카드</h2><div class="cb"><svg viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:280px;"><polygon points="140.0,100.0 169.4,109.5 187.6,134.5 187.6,165.5 169.4,190.5 140.0,200.0 110.6,190.5 92.4,165.5 92.4,134.5 110.6,109.5" fill="none" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="3,3"/><polygon points="140.0,50.0 198.8,69.1 235.1,119.1 235.1,180.9 198.8,230.9 140.0,250.0 81.2,230.9 44.9,180.9 44.9,119.1 81.2,69.1" fill="none" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="3,3"/><polygon points="140.0,50.0 198.8,69.1 235.1,119.1 235.1,180.9 198.8,230.9 140.0,250.0 81.2,230.9 44.9,180.9 44.9,119.1 81.2,69.1" fill="none" stroke="var(--border)" stroke-width="1"/><polygon class="radar-fill" points="140.0,75.0 187.0,85.3 201.8,129.9 163.8,157.7 181.1,206.6 140.0,165.0 125.3,170.2 82.9,168.5 92.4,134.5 125.3,129.8" fill="rgba(38,166,154,0.22)" stroke="var(--buy)" stroke-width="2"/><line x1="140" y1="150" x2="140.0" y2="50.0" stroke="var(--border)" stroke-width="0.5"/><text x="140.0" y="25.0" fill="var(--sub)" font-size="11" text-anchor="middle" dominant-baseline="middle">경제적 해자</text><circle cx="140.0" cy="75.0" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="198.8" y2="69.1" stroke="var(--border)" stroke-width="0.5"/><text x="213.5" y="48.9" fill="var(--sub)" font-size="11" text-anchor="start" dominant-baseline="middle">성장성</text><circle cx="187.0" cy="85.3" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="235.1" y2="119.1" stroke="var(--border)" stroke-width="0.5"/><text x="258.9" y="111.4" fill="var(--sub)" font-size="11" text-anchor="start" dominant-baseline="middle">수익성</text><circle cx="201.8" cy="129.9" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="235.1" y2="180.9" stroke="var(--border)" stroke-width="0.5"/><text x="258.9" y="188.6" fill="var(--sub)" font-size="11" text-anchor="start" dominant-baseline="middle">재무 건전성</text><circle cx="163.8" cy="157.7" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="198.8" y2="230.9" stroke="var(--border)" stroke-width="0.5"/><text x="213.5" y="251.1" fill="var(--sub)" font-size="11" text-anchor="start" dominant-baseline="middle">밸류에이션</text><circle cx="181.1" cy="206.6" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="140.0" y2="250.0" stroke="var(--border)" stroke-width="0.5"/><text x="140.0" y="275.0" fill="var(--sub)" font-size="11" text-anchor="middle" dominant-baseline="middle">모멘텀·기술</text><circle cx="140.0" cy="165.0" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="81.2" y2="230.9" stroke="var(--border)" stroke-width="0.5"/><text x="66.5" y="251.1" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">리스크(하방)</text><circle cx="125.3" cy="170.2" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="44.9" y2="180.9" stroke="var(--border)" stroke-width="0.5"/><text x="21.1" y="188.6" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">산업·경쟁 지위</text><circle cx="82.9" cy="168.5" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="44.9" y2="119.1" stroke="var(--border)" stroke-width="0.5"/><text x="21.1" y="111.4" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">경영·자본배분</text><circle cx="92.4" cy="134.5" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="81.2" y2="69.1" stroke="var(--border)" stroke-width="0.5"/><text x="66.5" y="48.9" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">매크로 적합성</text><circle cx="125.3" cy="129.8" r="3" fill="var(--buy)"/></svg></div><details class="tbl-fold"><summary style="cursor:pointer;color:var(--sub);font-size:13px;padding:4px 0">상세 데이터 표 펼치기 (10행)</summary><table><thead><tr><th>항목</th><th>점수</th><th>만점</th></tr></thead><tbody><tr><td>경제적 해자</td><td>7.5</td><td>/10</td></tr><tr><td>성장성</td><td>8.0</td><td>/10</td></tr><tr><td>수익성</td><td>6.5</td><td>/10</td></tr><tr><td>재무 건전성</td><td>2.5</td><td>/10</td></tr><tr><td>밸류에이션</td><td>7.0</td><td>/10</td></tr><tr><td>모멘텀·기술</td><td>1.5</td><td>/10</td></tr><tr><td>리스크(하방)</td><td>2.5</td><td>/10</td></tr><tr><td>산업·경쟁 지위</td><td>6.0</td><td>/10</td></tr><tr><td>경영·자본배분</td><td>5.0</td><td>/10</td></tr><tr><td>매크로 적합성</td><td>2.5</td><td>/10</td></tr></tbody></table></details><p style="text-align:right;font-weight:700;margin-top:8px">종합: 53/100</p></div>
+<div class="sec"><h2>버전 추이</h2><table><thead><tr><th>버전</th><th>분석일</th><th>점수</th><th>등급</th><th>목표가</th></tr></thead><tbody><tr><td>v21</td><td>2026-11-16</td><td>60</td><td>중립</td><td>$145</td></tr><tr><td>v22</td><td>2026-11-25</td><td>59</td><td>중립</td><td>$135</td></tr><tr><td>v23</td><td>2026-12-04</td><td>55</td><td>중립</td><td>$130</td></tr></tbody></table><p style="color:var(--sub);font-size:12.5px;margin-top:6px">최근 3개 버전 <span class="dn">-4pt (직전 대비)</span> — 각 버전은 BLIND 재분석(이전 결론 미참조) 독립 산출</p></div>
+<div class="sec"><h2>기업개요 & Moat <span class="mn">보통(Narrow) — 핵심 DB·애플리케이션은 넓으나 OCI는 자본집약·고객 집중형</span></h2><p>오라클은 세계 최대 상업용 데이터베이스 업체이자 Fusion·NetSuite 등 기업용 클라우드 애플리케이션 공급사이며, OCI(Oracle Cloud Infrastructure)로 AI 학습·추론용 대규모 클라우드 인프라 사업을 빠르게 키우고 있다. 섹터는 기술, 산업 분류는 인프라 소프트웨어다. 시가총액 약 $303.0B, 발행주식 약 31.2억 주, 내부자 지분 37.4%로 창업자 지배력이 크다. 회계연도는 5월 말 종료이며 FY27 매출 추정 $90.5B(+34.3%), FY28 $131.5B(+45.3%)다.</p><h3>Moat 상세</h3><p>데이터베이스와 ERP는 기업 핵심 업무 시스템이라 교체 비용이 매우 크고 갱신 매출 비중이 높다(공개 일반지식). 이 부분만 보면 넓은 해자다. 성장을 끌어오는 OCI는 하이퍼스케일러 3사 대비 후발이며, 대형 AI 모델 개발사와의 장기 계약에 기대는 비중이 커 상대방 위험과 고객 집중도가 높다. 2026-11-07 수집 KB는 IMF 경고 맥락에서 ORCL을 CoreWeave와 함께 네오클라우드 범주로 언급했다. 설비 자체는 경쟁사가 복제 가능한 자산이라, 회사 전체 해자는 '보통'으로 본다.</p></div>
+<div class="sec"><h2>재무분석</h2><h3>분석</h3><p>분기 영업이익은 2025-08 분기 $4.69B에서 2026-08 분기 $6.82B로 1년 새 약 45% 증가했다. 이익률은 매출총이익률 64.0%, 영업이익률 34.3%, 순이익률 26.4%, ROE 41.2%로 우수하다. 다만 2025-11 분기 순이익 $6.135B가 같은 분기 영업이익 $5.158B보다 커 영업외 일회성 이익이 섞인 것으로 보이며 trailing EPS $6.38에 반영돼 있다. 핵심 약점은 현금이다. 영업현금흐름 $46.9B를 넘는 설비투자(역산 추정 약 $92.8B)로 FCF가 -$45.9B이고, 현금 $37.1B 대비 총부채 $169.1B, 순부채 약 $132.1B, D/E 252%, 순부채/EBITDA 약 3.8배다. 하이일드 스프레드가 1주 만에 3.48%에서 3.76%로 벌어진 환경에서는 추가 조달 비용 상승 위험이 크다.</p></div>
+<div class="sec"><h2>밸류에이션</h2><p>EV 약 $435B(시총 $303.0B + 순부채 $132.1B), EV/매출 6.0배, EV/EBITDA 12.6배, trailing PER 15.2배, 선행 PER 8.8배(FY28 EPS $11.04), FY27 EPS $8.15 기준 약 11.9배, 배당수익률 2.06%. 12개월 목표주가는 시나리오 확률 가중으로 산출했다. 12개월 선행 EPS를 FY27E와 FY28E의 시간 가중(약 4:6)으로 약 $9.9로 두고, 기본 11.5배(약 $115·확률 50%), 약세 FY28 EPS 25% 하향 후 8배(약 $65·30%), 강세 FY28 EPS $11 유지 후 15배(약 $165·20%)를 가중해 $110을 얻었다. 증권사 평균 제시가 $224.3(41명)은 하향이 진행 중인 지연 지표라 근거로 쓰지 않았다.</p></div>
+<div class="sec"><h2>모멘텀 & 컨센서스</h2><p>주가 $97.18은 52주 범위($92.27~$250.25)의 3% 위치이고 50일선 $121.3 대비 약 -20%, 200일선 $149.7 대비 약 -35%다. 베타 1.81, ATR 14일 $6.56(6.75%)로 변동성이 크다. EPS 추정치는 30일간 거의 그대로이고(당분기 0.0%, FY28 -0.2%) 상·하향 건수는 하향이 근소하게 많다. 증권사 제시가는 2026-12-07~11 사이 8건이 14~39% 하향됐고 의견은 대부분 매수 유지였다. 이익 추정은 그대로인데 제시가만 내려간 것은 배수와 위험 프리미엄의 재평가로 해석한다. 공매도 비중은 유통주식 대비 2.6%로 낮다.</p></div>
+<div class="sec"><h2>산업 & 경쟁구도</h2><p>2026-11-07 수집 KB 기준 하이퍼스케일러 5사 FY26 설비투자는 $803~828B로 재가속했고 2027 추가 증가가 예고됐다. AI 인프라 수요의 총량은 오라클에 우호적이다. 그러나 2026-12-07 갱신 산업 KB는 국면을 '설비투자는 사상 최대, 주가는 디레버리징'으로 규정하고, 네오클라우드 주가가 고점 대비 30~65% 하락한 원인으로 capex-매출 갭·순환금융·신용 우려·OpenAI 매출 정체(연환산 약 $50B)를 들었다. 2026-12-12 주간 레짐은 AI 공급망이 분화돼 수요 지표는 확인됐지만 차입 의존 수요처의 자금 조달 우려가 동시에 나왔다고 정리했다. 오라클은 수요 확인 쪽과 조달 우려 쪽에 동시에 걸쳐 있는 위치다.</p></div>
+<div class="sec"><h2>리스크 분석</h2><p>가장 큰 위험은 대형 AI 고객 수요와 그 고객의 자금 조달 여력에 대한 의존이다. 여기에 오라클 자신의 대규모 차입(총부채 $169.1B)과 FCF 적자가 겹쳐, 신용 스프레드 확대가 곧 성장 경로 위험으로 이어진다. 2026-12-15 실적 발표 이벤트, 베타 1.81의 높은 변동성, 매파 연준(12/9 인상, 연방기금 4.14%)과 10년물 4.93%도 부담이다. IMF(2026-10-13)는 AI 주식 조정을 금융안정 3대 위험으로 지목했다.</p><div class="cb"><svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:320px;"><rect class="hm-ll" x="60" y="170" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mm" x="60" y="100" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mh" x="60" y="30" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mm" x="140" y="170" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mm" x="140" y="100" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mh" x="140" y="30" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mh" x="220" y="170" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mh" x="220" y="100" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-hh" x="220" y="30" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><circle cx="180" cy="120" r="5" fill="var(--buy)"/><text x="189" y="124" fill="var(--text)" font-size="10">대형 AI 고객 의존·상대방 위험</text><circle cx="180" cy="138" r="5" fill="var(--buy)"/><text x="189" y="142" fill="var(--text)" font-size="10">차입 의존 설비투자·신용시장</text><circle cx="180" cy="156" r="5" fill="var(--buy)"/><text x="189" y="160" fill="var(--text)" font-size="10">실적 이벤트(2026-12-15)</text><circle cx="180" cy="174" r="5" fill="var(--buy)"/><text x="189" y="178" fill="var(--text)" font-size="10">매크로 위험 회피</text><circle cx="180" cy="192" r="5" fill="var(--buy)"/><text x="189" y="196" fill="var(--text)" font-size="10">AI 거시 조정 위험</text><text x="100" y="258" fill="var(--sub)" font-size="11" text-anchor="middle">저</text><text x="50" y="205" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">저</text><text x="180" y="258" fill="var(--sub)" font-size="11" text-anchor="middle">중</text><text x="50" y="135" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">중</text><text x="260" y="258" fill="var(--sub)" font-size="11" text-anchor="middle">고</text><text x="50" y="65" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">고</text><text x="180.0" y="272" fill="var(--sub)" font-size="12" text-anchor="middle">발생가능성 →</text></svg></div><div class="ri rl"><strong>대형 AI 고객 의존·상대방 위험</strong> (발생: 높음, 영향: FY28 EPS 추정 25% 이상 하향 가능)<br><span style="color:var(--sub);font-size:13px">OCI 성장의 상당 부분이 소수 대형 AI 고객 계약에 묶여 있다. 보도 제목 기준(2026-12-12) 고객 수요 둔화 우려가 제기됐고, 산업 KB(2026-12-07)는 OpenAI 매출 정체를 지적했다. 제목만으로 사실을 판단하지 않지만 약세 시나리오 폭에 반영했다.</span></div><div class="ri rl"><strong>차입 의존 설비투자·신용시장</strong> (발생: 높음, 영향: 조달 비용 상승, 설비투자 축소, 성장 경로 훼손)<br><span style="color:var(--sub);font-size:13px">FCF -$45.9B, 총부채 $169.1B, D/E 252%. 하이일드 스프레드가 1주 3.48%에서 3.76%로 확대되며 차입 의존 AI 수요처 자금 조달 우려가 매크로 레짐에 명시됐다.</span></div><div class="ri rl"><strong>실적 이벤트(2026-12-15)</strong> (발생: 중간, 영향: ATR 6.75% 수준의 갭 변동)<br><span style="color:var(--sub);font-size:13px">이틀 뒤 실적과 가이던스가 단기 방향을 정한다. 최근 4개 분기 연속 서프라이즈였지만, 지금 시장은 이익보다 현금흐름·조달 계획에 반응할 가능성이 크다.</span></div><div class="ri rl"><strong>매크로 위험 회피</strong> (발생: 중간, 영향: 배수 추가 압축)<br><span style="color:var(--sub);font-size:13px">CNN 공포탐욕 24.5(극공포), VIX 26.23, 12/9 FOMC 인상으로 연방기금 4.14%. 베타 1.81 종목에 불리한 환경이다.</span></div><div class="ri rl"><strong>AI 거시 조정 위험</strong> (발생: 중간, 영향: AI 베타 전반 밸류에이션 상단 제한)<br><span style="color:var(--sub);font-size:13px">IMF GFSR(2026-10-13)이 AI 주식 급락을 금융안정 3대 위험으로 지목하고 AI 생태계 레버리지 상승을 경고했다. KB는 이 맥락에서 네오클라우드(ORCL 포함)를 언급했다.</span></div></div>
+<div class="sec"><h2>매매 전략</h2><p>2026-12-15 실적 발표(EPS 예상 평균 $1.89, 매출 예상 $21.3B) 전 신규 진입은 권하지 않는다. 보유자는 손절가 $84.06을 유지하고, 실적에서 설비투자 조달 계획(추가 차입·지분 발행 여부)과 대형 AI 고객 계약·잔여 이행 의무 변화를 확인한 뒤 비중을 정한다. 신규 매수는 실적 후 50일선($121) 회복, 또는 하이일드 스프레드 안정과 함께 52주 저점 $92 부근 지지 확인 중 하나가 나올 때 분할로 접근한다.</p></div>
+<div class="sec"><h2>§ 신뢰 구간</h2>약세(확률 30%, 약 $65): 대형 AI 고객의 수요 둔화나 조달 난항이 실적·가이던스에서 확인되고 FY28 EPS 추정이 약 25% 깎인다. 신용 스프레드가 더 벌어져 시장이 8배 수준의 낮은 배수를 준다. / 기본(확률 50%, 약 $115): 12/15 실적이 대체로 추정 범위 안이고 매출 +30%대 성장을 유지한다. FCF 적자와 부채 부담은 계속되지만 조달 차질은 없으며 12개월 선행 EPS 약 $9.9에 11.5배 안팎이 적용된다. / 강세(확률 20%, 약 $165): 실적과 잔여 이행 의무가 FY28 매출 +45% 경로를 재확인하고 FCF 개선 시점이 앞당겨지며, 위험 회피가 완화돼 배수가 15배까지 회복한다.</div>
+<div class="sec"><h2>§ 약한 가정 3개 (가장 취약한 가정)</h2>1. FY28 매출 +45.3%·EPS $11.04 추정이 유지된다 — 대형 AI 고객 수요 축소가 확인되면 추정이 크게 깎이고 기본 시나리오 가치가 $80대로 내려간다. / 2. 신용시장이 오라클의 추가 차입을 무리 없이 받아준다 — 하이일드 스프레드 확대가 투자등급 회사채로 번지면 조달 비용 상승과 설비투자 축소로 성장 경로가 흔들린다. / 3. 데이터베이스·애플리케이션 현금흐름이 OCI 투자 부담을 버틸 만큼 안정적이다 — 핵심 사업 둔화나 배당 정책 변화가 나오면 해자와 밸류에이션 지지가 함께 약해진다.</div>
+<div class="sec"><h2>§ 최근 변화</h2>- 다음 실적 발표는 2026-12-15(가격 시점 이틀 뒤)다. 당분기 EPS 예상 평균 $1.89(범위 $1.81~$2.04), 매출 예상 $21.3B(+32.7%, 30명). 최근 4개 분기는 조정 EPS가 예상을 +38.0%, +5.7%, +7.5%, +10.4% 웃돌았다.
+- EPS 추정치 방향은 정체다. 30일 변화율은 당분기 0.0%, FY28 -0.2%이고, 30일 상·하향 건수는 당분기 1대 4, FY27 6대 7, FY28 8대 7로 하향이 근소하게 많다.
+- 2026-12-07~12-11 사이 증권사 제시가 하향이 8건 몰렸다(예: Mizuho 320→250, Citigroup 330→270, Jefferies 290→225, TD Cowen 240→180, RBC 165→100). 증권사 의견은 대부분 매수 유지였고, Guggenheim이 400 재확인, Truist가 매수·150으로 신규 개시했다. 90일 범위로는 11-02 Stephens 상향(185→213) 1건이 있다.
+- 보도 제목 기준으로 2026-12-12 'OpenAI의 대형 고객이 GPT-6.2 Astra 사용을 줄이고 있으며 이것이 오라클 주가에 문제'라는 취지의 기사, 2026-12-13(가격 시점 이후) OpenAI를 'AI의 WeWork'에 빗댄 기사가 있다. 제목뿐이라 사실 판단에는 쓰지 않고 약세 시나리오 폭과 약한 가정 1번에 불확실성으로만 반영했다.
+- 2026-12-07 갱신 산업 KB는 네오클라우드 주가가 6~10월 고점 대비 30~65% 하락했고 원인으로 capex-매출 갭·순환금융·신용 우려와 OpenAI 매출 정체(연환산 약 $50B)를 꼽았다. 2026-12-13 매크로 레짐에서는 하이일드 스프레드가 1주 3.48%→3.76%, VIX 18.46→26.23으로 올랐고 차입 의존 수요처의 자금 조달 우려가 명시됐다.</div>
+<div class="disc disclaimer"><h4 style="display:none">⚠️ 주의사항</h4>이 리포트는 AI가 자동 생성한 참고 자료이며, 투자 권유가 아닙니다.<br>투자 결정은 본인의 판단과 책임 하에 이루어져야 합니다.<br>생성일: 2026-12-13 | 종목분석 에이전트 v3.5 (생성: report-generator)</div>
+
+<div class="cmd-guide footer">
+<h2>명령어 가이드</h2>
+<div class="cmd-grid">
+<div class="cmd-item"><code>/종목분석</code><span>종목 심층 분석</span></div>
+<div class="cmd-item"><code>/빠른분석</code><span>핵심 지표 + ATR</span></div>
+<div class="cmd-item"><code>/비교분석</code><span>두 종목 비교</span></div>
+<div class="cmd-item"><code>/손절계산</code><span>ATR 손절/목표가</span></div>
+<div class="cmd-item"><code>/리포트</code><span>HTML 재생성</span></div>
+<div class="cmd-item"><code>/모닝브리핑</code><span>오전 시장 브리핑</span></div>
+<div class="cmd-item"><code>/이브닝브리핑</code><span>저녁 시장 브리핑</span></div>
+<div class="cmd-item"><code>/주간리포트</code><span>주간 종합 분석</span></div>
+<div class="cmd-item"><code>/크립토브리핑</code><span>크립토 시장</span></div>
+<div class="cmd-item"><code>/글로벌인텔리전스</code><span>매크로 4축 분석</span></div>
+<div class="cmd-item"><code>/모델포트폴리오</code><span>4종 모델 비교</span></div>
+<div class="cmd-item"><code>/내포트폴리오</code><span>내 자산 분석</span></div>
+<div class="cmd-item"><code>/리밸런싱</code><span>포트폴리오 조정</span></div>
+<div class="cmd-item"><code>/성과리뷰</code><span>과거 제안 적중률</span></div>
+<div class="cmd-item"><code>/풀브리핑</code><span>A+B+C+E 4편</span></div>
+<div class="cmd-item"><code>/KB업데이트</code><span>섹터 KB 갱신</span></div>
+<div class="cmd-item"><code>/KB점검</code><span>KB 건강 점검</span></div>
+<div class="cmd-item"><code>/애널리스트PDF</code><span>IB PDF 드롭존 처리</span></div>
+<div class="cmd-item"><code>/애널리스트스크랩</code><span>웹 자동 수집 (IB·미디어·한국·YT)</span></div>
+<div class="cmd-item"><code>/리서치업데이트</code><span>Research KB 갱신 (학술·씽크탱크)</span></div>
+<div class="cmd-item"><code>/재분석실행</code><span>대상 자동 검출 + 일괄 재분석</span></div>
+<div class="cmd-item"><code>/재분석점검</code><span>재분석 후보 미리보기</span></div>
+</div>
+</div>
+
+<script>function toggleTheme(){var b=document.body,t=b.getAttribute("data-theme")==="light"?"dark":"light";if(t==="light"){b.setAttribute("data-theme","light");document.getElementById("theme-label").textContent="다크";}else{b.removeAttribute("data-theme");document.getElementById("theme-label").textContent="라이트";}localStorage.setItem("theme",t);}function downloadReport(){var a=document.createElement("a");a.href="data:text/html;charset=utf-8,"+encodeURIComponent(document.documentElement.outerHTML);a.download="ORCL_Oracle_20261213.html";a.click();}(function(){var t=localStorage.getItem("theme");if(t==="light"){document.body.setAttribute("data-theme","light");var l=document.getElementById("theme-label");if(l)l.textContent="다크";}})();</script>
+</body>
+</html>
