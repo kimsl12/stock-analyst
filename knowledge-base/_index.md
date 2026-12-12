@@ -366,6 +366,9 @@ SUPPLY_CHAIN_PLACEHOLDER
 > **[2026-11-25 정정 안내]** 아래 KB 업데이트 이력 표의 과거 날짜 행은 이력 보존 원문이다. 이 가운데 '셧다운 블랙아웃·9·10월 BLS 미발표' 서술은 `macro/us_economy.md` 상단 2026-11-25 정정 블록으로 대체됨.
 
 | 날짜 | 파일 | 변경 | 레코드 |
+| 2026-12-12 | `macro/us_economy.md` | **12/9 FOMC 25bp 인상(4.00~4.25%·만장일치)·SEP 2027 4.6% — 11월 CPI 휘발유발 -0.1% MoM에도 매파 경로 유지** -- 근원 CPI +0.2%/2.9%, GDPNow 4Q 1.6%(3.1서 급락)·HY 3.76% 확대·T10Y2Y +0.14, 청구 193K·미시간 55.7, 10Y 4.88%·S&P 주간 -3.16%, 1월 인상 ~70%(Kalshi)·FedWatch [미검증] | +15 |
+| 2026-12-12 | `macro/korea_economy.md` | **12/11 코스피 -5.36%(5,064)·한미 금리차 ~1.00%p 재확대 — 12월 1~10일 수출 +83.4%로 실물은 강세** -- 외국인 12/9 -9,234억(4일 누적 ~3.5조), 원달러 1,325.91, 3Q GDP 잠정 +1.1%·10월 경상 +$503.6억, 11월 가계대출 +5.8조 둔화, 금통위 소수의견 황건일·이수형, 2027 예산 825조, 12/11 원인·11월 고용 [미검증] | +10 |
+| 2026-12-12 | `macro/supply_chain.md` | **유가 2주 연속 하락(WTI $76.95·Brent 2월물 $84.49) — 폴리실리콘232 집행 확인·TTF €75 하회에도 EU 저장률 60.9%** -- 이란 결의·네타냐후 퇴진 프리미엄 축소 vs IEA 2027 공급 -130만b/d 경고, BZ=F 3월물 롤오버 기준 명시, SEMI WFE 2027 +32%, WCI $4,358·SCFI +3.0%·BDI 3,247 반락, 中 Ga/Ge/Sb·흑연 유예 1/27 유지, D램 계약가·OPEC 월보 [미검증] | +11 |
 | 2026-12-12 | `industry/quantum.md` | D-Wave의 Davidson 인수 합의(매출 $100M+)·Atom Computing $355M(기업가치 $5.9B)·영국 ProQure £140M 11개사·美 BIS 양자 신규 수출통제(12-11)·Chrome P-256 불신 2027-03·Cloudflare PQ 2027 후속, 양자주 주간 하락(IONQ -6.5%·QBTS -9.1%) | +11 |
 | 2026-12-12 | `industry/space.md` | Amazon-Blue Origin New Glenn 120회 계약(Gen2·D2D 5,000기+)·Tesla-SpaceX 합병 종료 후 SPCX 주간 +9.7% vs ASTS -14.4%·New Glenn RTF 2027.1 연기 및 F16 Starbase 발사(12/16~22) 정정·Golden Dome SBI 궤도시험 2027·KASA 2027 예산 1조6,251억 확정 | +11 (science_tech_2026.jsonl subtag=space) |
 | 2026-12-12 | `industry/smr.md` | NuScale 루마니아 Doicesti 이탈(12/9)로 SMR -23%·Centrus Investor Day 희석 우려 -15%로 美 원자력 전면 약세, 반면 佛 EPR2 8기 추가·美-사우디 123 발효·텍사스 $345M·X-energy 英 파이프라인 편입으로 정책 파이프라인은 확대(우라늄 스팟 $90 보합) | +16 (smr_2026.jsonl) |
