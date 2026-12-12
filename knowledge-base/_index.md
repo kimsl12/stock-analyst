@@ -366,6 +366,12 @@ SUPPLY_CHAIN_PLACEHOLDER
 > **[2026-11-25 정정 안내]** 아래 KB 업데이트 이력 표의 과거 날짜 행은 이력 보존 원문이다. 이 가운데 '셧다운 블랙아웃·9·10월 BLS 미발표' 서술은 `macro/us_economy.md` 상단 2026-11-25 정정 블록으로 대체됨.
 
 | 날짜 | 파일 | 변경 | 레코드 |
+| 2026-12-12 | `industry/quantum.md` | D-Wave의 Davidson 인수 합의(매출 $100M+)·Atom Computing $355M(기업가치 $5.9B)·영국 ProQure £140M 11개사·美 BIS 양자 신규 수출통제(12-11)·Chrome P-256 불신 2027-03·Cloudflare PQ 2027 후속, 양자주 주간 하락(IONQ -6.5%·QBTS -9.1%) | +11 |
+| 2026-12-12 | `industry/space.md` | Amazon-Blue Origin New Glenn 120회 계약(Gen2·D2D 5,000기+)·Tesla-SpaceX 합병 종료 후 SPCX 주간 +9.7% vs ASTS -14.4%·New Glenn RTF 2027.1 연기 및 F16 Starbase 발사(12/16~22) 정정·Golden Dome SBI 궤도시험 2027·KASA 2027 예산 1조6,251억 확정 | +11 (science_tech_2026.jsonl subtag=space) |
+| 2026-12-12 | `industry/smr.md` | NuScale 루마니아 Doicesti 이탈(12/9)로 SMR -23%·Centrus Investor Day 희석 우려 -15%로 美 원자력 전면 약세, 반면 佛 EPR2 8기 추가·美-사우디 123 발효·텍사스 $345M·X-energy 英 파이프라인 편입으로 정책 파이프라인은 확대(우라늄 스팟 $90 보합) | +16 (smr_2026.jsonl) |
+| 2026-12-12 | `industry/telecom_next.md` | SPCX 최종 락업 무난 통과(+5.4%)·Tesla-SpaceX 합병 종료·Equatys 설립(Viasat $2.6B), Ciena EPS 미스 -11.6%·Broadcom AI $22.3B, Ericsson AI-RAN 6만+ 사이트, 6G RAN#114 결과 미공개·한국 종합대책 미발표 | +5 (telecom_next_2026.jsonl) |
+| 2026-12-12 | `industry/advanced_materials.md` | 펜타곤 DFARS 1/1 긴급 waiver 방침으로 美 희토주 급락(MP -11.2%), 알버말 Kemerton 영구포기($2.3-2.6B 상각), 탄산리튬 ¥85,600 연저점 하회권, CREIA 265.9, 中 유예(희토 1/10·Ga/Ge/Sb 1/27) 유지 | +10 (advanced_materials_2026.jsonl) |
+| 2026-12-12 | `industry/capex.md` | FOMC 25bp 인상 주간에 SOX가 11/24 저점을 종가 기준 하회했다가 재회복했고, Broadcom AI 반도체 +245%(ASIC 강세)와 Nvidia 10-Q 공시통제 비효과적, 네오클라우드·DC 전력장비 급락, HY OAS 3.76% 재확대로 갈렸으며 다음 분기점은 Oracle 12/14 실적 | +5 (capex_2026.jsonl) |
 | 2026-12-11 | `industry/consumer_retail.md` | 주간 증분: 미 11월 CPI 3.73%(MoM -0.08%)·미시간 12월 55.7 반등·COST 11월 조정 comp +8.0%·DG/DLTR comp +3.1/+4.6% vs LULU 미주 -16%·XLY YTD -4.2% 전환·한국 11월 CPI 2.7% | +16 |
 | 2026-12-11 | `industry/luxury.md` | 주간 증분: 12-10 AI 매도로 TPR -5.1%·EL -4.6%, Hermès 주간 -4.2%(€1,247), Richemont YTD -0.9% 전환, Kering 주얼리 €1.2B→€2.4B(2030), Signet 동일점 -2.2%, 한국 10월 백화점 +1.0% | +15 |
 | 2026-12-11 | `industry/food_agriculture.md` | 주간 증분: 12월 WASDE 옥수수 재고 1,858mn(+100, 예상 상회)·대두 300mn 동결, FAO 11월 132.0(-1.3%), 미국 가정내 식품 CPI 11월 YoY +3.1%(전월비 +0.65%), 순농가소득 $143.6B(-11.8%), CPB 조정 EPS -42%, AGCO 주간 -10% | +10 |

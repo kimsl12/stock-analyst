@@ -1,6 +1,6 @@
 ---
-updated: 2026-12-05
-valid_until: 2027-01-04
+updated: 2026-12-12
+valid_until: 2027-01-11
 sector: capex
 confidence: high
 tags:
@@ -265,15 +265,31 @@ sources:
     aiweekly,
     bgov,
     thenextweb,
+    unusualwhales,
+    stockanalysis.com,
+    news.mtn.co.kr,
+    accountingtoday,
+    unite.ai,
   ]
-last_synced_from_db: 2026-12-05
+last_synced_from_db: 2026-12-12
 ---
 
 # 글로벌 설비투자(CapEx) 트래커
 
-> 갱신일: 2026-12-05 | 신뢰도: high | 유효: ~2027-01-04
+> 갱신일: 2026-12-12 | 신뢰도: high | 유효: ~2027-01-11
 
 ---
+
+## ★ 주간 델타 (12/12) — 직전 갱신(12/05) 이후 변화 (윈도우 12/05~12/11)
+
+> 배경: 12/9 FOMC **25bp 인상(4.00~4.25%)**·점도표 2027 추가 인상 2회 시사로 2026 매파 레짐이 정책금리로 확정(DFF 3.89→4.14%). 반도체는 일별 ±4% 진폭의 톱니 장세 — SOX가 12/10 종가 8,794.95로 **11/24 저점(8,832.5)을 하회**한 뒤 12/11 +4.24% 재회복, 주간 -2.08%. 당주 핵심은 **분화**: Broadcom 실적(AI 반도체 +245%·FQ1 가이드 $26.0B)으로 커스텀 ASIC은 강세, 반면 Nvidia(10-Q 공시통제 비효과적)·네오클라우드(CRWV·NBIS -15~-17%)·DC 전력장비(GEV -12.75%)는 약세. 광의 신용(HY OAS 3.76%)도 재확대. 다음 분기점 = **Oracle FQ2 FY27(12/14 장마감 후)**.
+
+- **[핵심] FOMC 인상 + SOX 11/24 저점 종가 하회 후 재회복 — 12/9 25bp 인상(만장일치 보도)·DGS10 4.93%·DGS2 4.78%·VIX 26.23(12/10 FRED)·SOX 12/7 -3.96%→12/9 +3.29%→12/10 -4.69%(8,794.95)→12/11 +4.24%(9,167.84)·S&P500 주간 -3.16%(7,066.17)·NDX -2.17%**: 12/7은 Nvidia 10-Q 지연·번스타인 MU 하향·테슬라-스페이스X 합병 결렬이 겹친 하락, 12/9은 FOMC 소화·MU +11.11% 반등, **12/10 급락(S&P -2.91%·AMAT -8.92%·LRCX -7.22%·GEV -6.71%)은 촉매 웹검색 미확인 → N/A**. 12/10 종가가 11/24 저점을 하회해 '바닥 재시험'은 일단 종가 기준 실패, 단 12/11 즉시 재회복으로 확정 신저점 판정은 보류. 주: 미 개별주 12/11은 yfinance 1시간봉 마지막 바 근사(일봉 미집계) [FRED(DFF·DGS10·DGS2·VIXCLS 12/10), yfinance(^SOX·^GSPC·^NDX), unusualwhales·investinglive·kiplinger(FOMC), news.mtn.co.kr(12/7 마감)(2026.12.07~12.11)]
+- **[핵심] Broadcom FQ4 FY26 — 매출 $35.44B(+97%)·AI 반도체 $22.3B(+245%, 가이드 $21.7B 상회)·FQ1 FY27 가이드 매출 $38.7B(+100%)·AI $26.0B·조정 영업이익률 ~66%·AVGO 주간 +10.62%(12/11 +8.74%) vs NVDA -8.19%**: 12/9 장마감 후 발표, EPS $3.91(컨센 $3.81). 커스텀 ASIC 수요 가속이 확인되며 하이퍼스케일러 capex의 **GPU→ASIC 배분 이동** 신호. 단 Google TPU 8i 2027 출하 ~100만개(~20%) 축소 보도(TF 궈밍치, 11/20)는 회사 미확인 carry — 가이드에는 아직 미반영. 12/11 급등의 직접 원인은 N/A [stockanalysis.com(2026.12.09), fourweekmba, 247wallst, letsdatascience(11/20 carry), yfinance]
+- **하이퍼스케일 capex — 공식 가이던스 변경 없음(carry)·Oracle FQ2 FY27 12/14 장마감 후 확정(가이드 매출 +30~34%·EPS $1.85~1.93)·FY27 capex $90~95B·$40B 조달 carry·주가 분화 META +9.88% vs GOOGL -5.82%·MSFT -2.27%·AMZN -0.90%·ORCL -0.33%**: Morgan Stanley 2027 ~$1.6T·5사 2027 ~$1.125T carry. Oracle 12/14가 **OpenAI 매출 정체(12/4 WSJ) 이후 OpenAI 연계 capex 체인의 첫 실적 검증** — capex 상향 여부·RPO($638B, FQ4 FY26)·FCF·조달 계획이 관전 포인트 [investor.oracle.com(2026.12.07 공지), webull, fool.com(2026.06 carry), yfinance]
+- **메모리/WFE — 12/7 번스타인 MU 하향(-6.73%)→12/9 +11.11%·MU 주간 +4.04%(756.48)·WFE 12/10 급락(AMAT -8.92%·LRCX -7.22%·ASML -4.75%) 후 주간 AMAT -3.59%·LRCX -7.37%·KLAC -2.36%·ASML -0.77%·TSM -7.70%·SK하이닉스 -7.02%(1,165,000)·삼성전자 -6.83%(175,900)**: 메모리는 변동성 확대에도 주간 플러스 유지(TrendForce 4Q26 DRAM +10~15%·HBM 포함 +15~20% carry). 한국 반도체는 12/11 미 반도체 반등 전 장 마감으로 SK하이닉스 -8.12%·삼성 -5.89% 일방 반영. WFE CY2027 $200B+ vs BofA $183B carry [news.mtn.co.kr(번스타인 하향), yfinance(MU·AMAT·LRCX·KLAC·ASML·TSM·000660.KS·005930.KS)]
+- **데이터센터 전력 — 미 전력장비 주간 급락(GEV -12.75% 685.06·VRT -10.07%·ETN -6.56%)·12/11 반도체 반등에도 미반등 → 직전 주 '전력 테마 상대강세' 반전·GE Vernova CEO 2027 백로그 $250B+(9월말 $197B)·가스 계약 150GW+ 발언 보도(단일 소스·일자 미확인)·한국 3사 HD현대일렉트릭 -3.22%·효성중공업 -4.01%·LS일렉트릭 -8.22%**: 금리 인상·AI 엔드수요 의문이 장주기 인프라주 디레이팅으로 전이(해석). 펀더멘털(백로그·리드타임 128주+·한국 3사 수주잔고 38조)은 carry로 훼손 신호 없음. 12/3 한국 3사 급등 촉매·HD현대 빅테크 배전 계약 공시 여전히 N/A [yfinance(GEV·VRT·ETN, 267260.KS·298040.KS·010120.KS), fourweekmba·finimize(GEV CEO, Reuters/MarketScreener 인용), sateconomy(carry)]
+- **[핵심] AI 인프라 신용 — HY OAS 3.48%→3.76%(12/10 FRED, +28bp) 재확대·HYG/JNK 소폭 하락·네오클라우드 CRWV 주간 -15.02%(40.74)·NBIS -17.11%(84.26)·CoreWeave 12/7 주식·채권 발행 계획 공개(-5.65%, 규모 N/A)·Nvidia 10-Q 12/9 유예기간 내 제출·공시통제 비효과적·SEC/DOJ/상무부 조사**: 직전 주 '광의 신용 relief 동행'이 FOMC 인상 주간에 되돌림(11/26 3.77% 수준 복귀), 단 HY ETF는 패닉 없음. CoreWeave 신규 발행 계획은 11월 '무담보채 추가발행 중단' 표명과의 관계 확인 요(조건 미수집). Nvidia는 이사회 독립조사(11/8 개시, Huang-Megaspeed 관계·수출통제) 관련 경영진 이해상충 미보고가 중대 취약점, 기 발표 재무제표 오류는 없다고 명시 — 2006년 9월 이후 첫 분기보고서 지연. CoreWeave CDS 1,314bp·AI 부채 HY 비중 2.3% carry. BTC 12/12 ~$47.2K [FRED(BAMLH0A0HYM2), yfinance(HYG·JNK·CRWV·NBIS·BTC-USD), news.mtn.co.kr, stockanalysis.com·accountingtoday·unite.ai(Nvidia 10-Q)(2026.12.04~12.12)]
 
 ## ★ 주간 델타 (12/05) — 직전 갱신(11/28) 이후 변화 (윈도우 11/28~12/04)
 
