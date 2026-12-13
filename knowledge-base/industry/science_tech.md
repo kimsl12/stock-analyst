@@ -1,6 +1,6 @@
 ---
-updated: 2026-12-06
-valid_until: 2027-01-05
+updated: 2026-12-13
+valid_until: 2027-01-12
 sector: science_tech
 sources:
   [
@@ -275,7 +275,7 @@ sources:
     SafeLogic,
   ]
 confidence: high
-last_synced_from_db: 2026-12-06
+last_synced_from_db: 2026-12-13
 db_records: 1298
 ---
 
@@ -754,7 +754,19 @@ db_records: 1298
 
 ---
 
-### 16-C. 주간 과학기술 동향 (2026-12-06 갱신)
+### 16-C. 주간 과학기술 동향 (2026-12-13 갱신)
+
+> **2026-12-06~12-13 주간 통합 수집(web_search 17회·fetch 5회, global-data 일요런).** 프론티어 전문(우주/양자/SMR·핵융합/첨단소재)은 12/12 토요 weekly-frontier 기반영(양자 = Atom Computing 시리즈D $355M·美 BIS 양자 수출통제 12/11 / SMR = NuScale 루마니아 이탈 12/9·佛 EPR2 8기 추가 12/8·Realta WHAM 2keV / 소재 = 펜타곤 DFARS 긴급 waiver·Albemarle Kemerton 포기 12/7 / 우주 = Starship F16 NET 12/16·Amazon-Blue Origin 120회·KASA 2027 예산 +45% → 본 블록 중복 배제). 대형 바이오 M&A(Sanofi-Insmed $41B 11/24)는 bio_pharma 소관. 본 표 = 범용 바이오·기초과학 크로스커팅. **금주 특징 = 12월 PDUFA 1차 해소(SL1009 조기승인·베주클라스티닙 REMS 지연) + ASH 2026 후기 초록 공개 + 연말 결산 시즌 개막(Nature's 10)**.
+
+| 분야 | 이번 주 핵심 전개 | 기준 | 출처 |
+| --- | --- | --- | --- |
+| **[바이오·FDA 승인/지연]** | ★ **Saol 디클로로아세트산나트륨(SL1009·Kindosys) 12/11 승인** — 원발성 피루브산탈수소효소복합체 결핍증(PDCD) **첫 승인 치료제**, PDUFA 12/30 대비 19일 조기(2025-08 1차 CRL 후 재제출). **FDA 2026 신약 승인 누적 59건**(12/11 기준·#58 티라브루티닙 12/3). ★ **Cogent 베주클라스티닙 비진행성 전신비만세포증(NonAdvSM)** — FDA가 간독성 위험으로 **안전성 보장 요소 포함 REMS 요구** → PDUFA 12/30 미준수 예상(거절 아닌 지연·회사는 중증 간손상 미관찰 주장). 동일 성분 GIST(Ekitna) 11/24 승인·진행성 SM은 2027-06-29. **[소급]** FDA 공식 목록 대조로 11월 신약 10건 확정 — KB 미인덱스 = 피미코티닙(Pimjetmi·건활막거대세포종 11/13)·게푸룰리맙(Klygefa·전신 중증근무력증 11/13); Welgemda 승인일 = **11/23**(RTTNews '11/5' 표기는 오류로 판단) | 2026.12 | FDA Novel Drug Approvals 2026(12/11) / OncLive·Targeted Oncology 12/8 / HCPLive 12/10 / drugs.com |
+| **[바이오·12월 잔여 캘린더]** | **Vanda 임시돌리맙(GPP·Quimilza 예정) 목표일 12/12 경과 — 결과 웹 미인덱스(N/A)**. **Novo CagriSema(4분기 결정 예상) 미보도**. 잔여 = Hansa imlifidase 12/19·lorundrostat 12/22·anito-cel 12/23·relutrigine 12/27·베주클라스티닙 NonAdvSM 12/30(지연 예상). 다음 run = 임시돌리맙·CagriSema outcome 확인 | 2026.12 | Prime Therapeutics / Dermatology Times / RTTNews 11/30 |
+| **[바이오·ASH 2026 후기 초록]** | ASH 2026(뉴올리언스 12/12~15) LBA 6건 공개(12/7·발표 12/15): ★ **엘라나타맙 MagnetisMM-32**(항CD38 노출 재발 다발골수종 523명) **PFS HR 0.41**·12개월 PFS 74.1% vs 48.3%·CR+ 42.6% vs 7.7%(CRS 69.8%·3등급 0.8%). **모수네투주맙+레날리도마이드 CELESTIMO**(재발 여포림프종) PFS HR 0.70·CR 88.2% vs 64.0%(OS 무의미·감염 증가). **에타보피바트 HIBISCUS**(겸상적혈구) 위기 연간율비 0.73·Hb 반응 48.7% vs 7.2%. **비토퍼틴 APOLLO**(EPP/XLP) 무통 햇빛노출 +12.2시간/월. 소아 중증 재생불량빈혈 비혈연 이식 vs 면역억제 무실패생존 87.4% vs 39.1%(조기종료). 신규 유전질환 RABGGTA 결핍 보고 | 2026.12 | Targeted Oncology 12/7 / ASH |
+| **[기초과학·연말 결산]** | ★ **Nature's 10 2026 발표(12/8)** — Tristan Buckmaster(NYU·**OpenAI와 나비에-스토크스 경쟁** = 10/27 AI 수학 발견 주장의 검증 쟁점)·Brian Wolpin(Dana-Farber·**다락소닙 췌장암 생존 ~2배**, 8/26 FDA 승인)·**황옌핑(중국과학원 고에너지물리연구소·글루볼 검출)**·Sholto David(연구용 항체 문제로 논문 수백 편 신뢰성 의문)·Bélizaire(WHO 콩고 에볼라)·Chand(히말라야 홍수)·Osterholm(해체된 美 백신자문위 역할 대행)·Burgess(Copernicus)·Khallaf(벌거숭이두더지쥐)·Kelsey Young(NASA 아르테미스 II 달 관측). **Science·Physics World 2026 올해의 돌파 = 12/13 현재 미발표**(통상 12월 중하순) | 2026.12 | Nature Asia 보도자료 12/8 / The Standard(HK) |
+| **[기초과학·물리 window]** | 신규 discrete **희소**(억지 패딩 배제): 중성미자 레이저 제안의 근본 장벽 2개(ScienceDaily 12/8)·Columbia대 금속 내 전자파 최초 포획(근 100년 양자 예측 확인 주장)·고체 질소 결정구조 난제 해소 단서 — **헤드라인 단일소스·본문 미검증(confidence low)**. 3사용자 127km QKD·Griffith 양자통신은 quantum_2026·직전 run 기록분(중복 배제) | 2026.12 | ScienceDaily / phys.org |
+
+#### (이전 주간) 2026-12-06 기록
 
 > **2026-11-29~12-05 주간 통합 수집(web_search·fetch 16회, global-data 일요런).** 프론티어 전문(우주/양자/SMR·핵융합/첨단소재)은 12/05 토요 weekly-frontier 기반영(science_tech space subtag 11건·quantum/smr/advanced_materials 전용 jsonl — Anthropic 구조격자 양자알고리즘 논문 11/30·NSA/CISA/ONCD 12/2 PQC 공동성명·EU 핵융합 전략 12/3·NRC GLE 레이저농축 라이선스 11/30·BAAJA 하원 통과 12/1·中 Ga/Ge/Sb 유예 →2027-01-27 → 본 블록 중복 배제). 본 표 = 범용 바이오·기초과학 크로스커팅. **금주 특징 = 11월 PDUFA 클러스터 최종 정리기**(미결 3건 해소: 데라미오셀 2차 CRL·몰그라모스팀 목표일 미준수·포베타시셉트 2027-02-28 연장) + **직전 run 지레데스트란트 '미결' 오류 정정(11/16·11/23 기승인)** + 광학 시간반사 Science 첫 관측.
 
