@@ -1,12 +1,12 @@
 ---
-updated: 2026-12-06
+updated: 2026-12-13
 version: v3.22
 maintainer: wiki-linter (자동) + briefing-lead (수동)
-lint_last_run: 2026-12-06
-lint_last_post_fix: 2026-12-06
+lint_last_run: 2026-12-13
+lint_last_post_fix: 2026-12-13
 lint_mode: full
-lint_p0_count: 6
-lint_p1_count: 5
+lint_p0_count: 4
+lint_p1_count: 6
 lint_p2_count: 5
 ---
 
@@ -23,62 +23,61 @@ lint_p2_count: 5
 ## P0 — 즉시 조치 필요 (FAILED / 만료)
 
 > wiki-linter가 탐지한 긴급 항목. 브리핑 실행 전 반드시 확인.
-> **최종 갱신: 2026-12-06 (wiki-linter full 점검 — 일요일 정기·스케줄·메인 독립 완주·스크립트 전수 frontmatter 스캔[53개 KB·research/ 제외]·09-20~11-29 선례대로 메인 직접 처리). P0 6건 유지(구성 동일·경과일 +7일), 단 ★industry 만료 18종→6종으로 대폭 축소: weekly-industry-wed(12-02: bio_pharma·healthcare_service·banking_capital·insurance·crypto_bitcoin·real_estate)+weekly-industry-fri(12-04: consumer_retail·luxury·food_agriculture·logistics·infrastructure·education) 첫 정상 가동으로 12종 신선화(vu 2027-01-01~03). 잔존 6종(semiconductor·ai·robotics·battery·auto·defense_industry)은 weekly-industry-mon 담당 — 12/1(월) 회차 산출물 없음(커밋·frontmatter 갱신 0건) → 12/7(월) 13:00 회차에서 자동 해소 예정, 미해소 시 스케줄 실행 이력 확인 필요. 당주 매크로/프론티어/시장 전면 신선화: weekly-macro 3종(12-05)+weekly-global 6종(12-06)+프론티어 6종(12-05)+market snapshot 3종(daily_snapshot 12-06·correlation_matrix 12-05·surprise_index 신선) → 11-29 P1이던 snapshot stale 해소. ★12-06 지배 서사: 12/4(금) 3중 충격(NVDA 10-Q 지연·OpenAI 매출 정체·11월 NFP −6천)으로 SOX −6.4%·VIX 21.67 재상승·BTC $43K대(주말 이틀째 하락) vs 신용 정상화(HY 3.77→3.48%). Fed: 12/8~9 FOMC 25bp 인상(→4.00~4.25%) base case·약한 고용 = 인하 피벗 아님(근원 PCE 3.26%)·Warsh 매파. ★금리·달러 강세 = 매파, 비둘기 피벗 오독 금지.**
+> **최종 갱신: 2026-12-13 (wiki-linter full 점검 — 일요일 정기·스케줄·메인 직접 처리[09-20~12-06 선례]·스크립트 전수 frontmatter 스캔[51개 KB·research/ 제외]). P0 6→4건 축소. ★해소 2건: ①industry 6종(semiconductor·ai·robotics·battery·auto·defense_industry) — weekly-industry-mon 12/7 회차 정상 가동(vu 2027-01-06) → industry 28종 전부 신선(P0 industry 0건, 6/8 이후 첫 완전 해소). ②macro/us_monetary_policy.md — 본 회차 kb-updater 전면 재수집(159일 구버전 → updated 12-13·vu 2027-01-12): 12/9 FOMC 25bp 인상(4.00~4.25%·12-0)·SEP 2027 중간값 4.6%·중립 3.4%·6/17~10/28 경로·IORB 4.15%·대차대조표(FRED) 반영, Fed 1차 출처 대조, 06-07 본문은 '이력' 절로 축약 보존. 당주 매크로/산업/시장 전면 신선: weekly-macro 3종(12-12)·weekly-global 6종(12-13)·프론티어 6종(12-12)·industry wed(12-09)/fri(12-11)·daily_snapshot(12-13)·correlation_matrix(12-12). ★12-13 지배 서사: 12/9 FOMC 인상 실행+2027 추가 2~3회 예고(1월 인상 ~70~80%) + 같은 날 NVDA 지연 10-Q 내부통제 중대한 결함 확정(SEC·법무부 조사) → 12/10 S&P −2.91%·SOX −4.69%·VIX 26.23, 주간 S&P −3.16%·CNN F&G 24.5 극공포·HY 3.48→3.76% 재확대·10Y-2Y +0.14 평탄화. ★금리·달러 강세 = 매파, 11월 CPI −0.1% MoM(휘발유)을 비둘기 피벗으로 오독 금지(근원 2.9%·2026 인하 배제).**
 
-⚠️ **P0 6건** (구성 동일·경과일 +7일) — `industry/*.md` **6종** (vu 2026-06-08, 181일 — 11-29의 18종에서 12종 해소) + portfolio/model_portfolios.md (06-08, 181일) + macro/science_tech.md (06-24, 165일) + macro/us_monetary_policy.md (07-07, 152일·9/16 인상+10/28 동결+12/9 인상 base 미반영·최우선) + market/prediction_markets.md (vu 11-11 만료 25일·confidence 공란·Polymarket 451 구조적·updated 11-10) + market/guru_positions.md (09-05, 92일·PARTIAL·Q3 13F 마감 11/14 경과). industry 신선 22종(wed 6·fri 6·프론티어 8·telecom_next·energy)은 P0 아님. 루트 레거시 redirect stub 4종(geopolitics·global_risk_factors·us_monetary_policy·korea_economy)은 confidence:redirect 정상.
+⚠️ **P0 4건** — portfolio/model_portfolios.md (vu 06-08, 188일) + macro/science_tech.md (vu 06-24, 172일) + market/prediction_markets.md (vu 11-11 만료 32일·confidence 공란·Polymarket 451 구조적·updated 11-10) + market/guru_positions.md (vu 09-05, 99일·PARTIAL·Q3 13F 마감 11/14 경과 4주). industry 28종 전부 신선. 루트 레거시 redirect stub 4종(geopolitics·global_risk_factors·us_monetary_policy·korea_economy)은 confidence:redirect 정상.
 
 | 파일                            | 만료일     | 경과일 | 권장 조치 |
 | ------------------------------- | ---------- | ------ | --------- |
-| `industry/*.md` 6종             | 2026-06-08 | 181일  | **weekly-industry-mon(월 13:00) 담당 6종**: semiconductor·ai·robotics·battery·auto·defense_industry. 12/1 첫 회차 산출물 없음 → 12/7(월) 회차 자동 해소 대기(강제 재수집 불필요). 12/7 이후에도 만료면 스케줄 실행 이력 점검. 나머지 12종은 wed(12-02)·fri(12-04) 회차로 해소 |
-| `portfolio/model_portfolios.md` | 2026-06-08 | 181일  | /리밸런싱 또는 /주간리포트 시 갱신 (stale 25주+ 지속) |
-| `macro/science_tech.md`         | 2026-06-24 | 165일  | kb-updater 재수집 위임 (industry/science_tech는 주간 갱신·macro/science_tech 별도파일 누락 28주째 이월). 주간 스케줄 미배정 파일 — 배정 또는 redirect stub 전환 결정 필요 |
-| `macro/us_monetary_policy.md`   | 2026-07-07 | 152일  | kb-updater 재수집 **최우선** — **9/16 FOMC 25bp 인상(3.75~4.00%)+10/28 동결 완전 미반영**(본문 06-07 "3.50~3.75% 동결" 구버전). 12/9 FOMC 직후가 적기. 주간 스케줄 미배정 파일. 그 전까지 Fed 인용은 macro/us_economy.md(12-05·DFF 3.89)·macro/global_risk_factors.md(12-06) 사용 |
-| `market/prediction_markets.md`  | 2026-11-11 | 25일   | confidence 필드 공란(P0 조건3)+PARTIAL_SUCCESS. **Polymarket HTTP 451 지역차단 구조적**(경기침체/지정학/미국정치/크립토 섹션 08-03 stale 125일+). kb-updater로 Kalshi만이라도 재수집 권장 (12/9 FOMC 확률 교차검증용) |
-| `market/guru_positions.md`      | 2026-09-05 | 92일   | collection_status PARTIAL(updated 08-22). Q3 13F 마감(11/14) 3주 경과 — kb-updater 13F 전량 재수집 시급 |
+| `portfolio/model_portfolios.md` | 2026-06-08 | 188일  | /리밸런싱 또는 /주간리포트 시 갱신 (stale 27주 지속). 주간 스케줄 미배정 |
+| `macro/science_tech.md`         | 2026-06-24 | 172일  | industry/science_tech.md(12-13 주간 갱신)와 중복 — 주간 스케줄 미배정 파일. **redirect stub 전환(→ industry/science_tech.md) 또는 스케줄 배정 결정 필요** (29주째 이월) |
+| `market/prediction_markets.md`  | 2026-11-11 | 32일   | confidence 필드 공란(P0 조건3)+PARTIAL_SUCCESS. **Polymarket HTTP 451 지역차단 구조적**(경기침체/지정학/미국정치/크립토 섹션 08-03 stale 132일+). kb-updater로 Kalshi만이라도 재수집 권장(1/27 FOMC 확률 교차검증용) |
+| `market/guru_positions.md`      | 2026-09-05 | 99일   | collection_status PARTIAL(updated 08-22). Q3 13F 마감(11/14) 4주 경과 — kb-updater 13F 전량 재수집 시급 |
 
-> **브리핑 진행 가능 여부:** 가능. 산업 섹션 중 반도체·AI·로봇·배터리·자동차·방산 인용 시 "6/8 기준" 주석 필수(12/7 mon 회차 전까지) — 반도체 진앙 브리핑이 많으므로 주의. **us_monetary_policy 152일 구버전** — Fed 금리 언급 시 macro/us_economy.md(12-05·DFF 3.89%[FRED 12/3])·macro/global_risk_factors.md(12-06) 우선 인용. 시장 수치는 market/daily_snapshot.md(12-06·12/4 종가) 신선. 12/9 FOMC 인상 확률 ~92%(CNBC 인용·고용 발표 전)는 [미검증] 유지. [2026-11-25 정정] '셧다운 블랙아웃' 서술 폐기 유지. ★금리·달러 강세 = 매파, 비둘기 피벗 오독 금지(2026 인하 배제).
+> **브리핑 진행 가능 여부:** 가능. industry 28종·macro 전 파일(science_tech 제외) 신선. **Fed 인용은 이제 macro/us_monetary_policy.md(12-13) 사용 가능**(us_economy·global_risk_factors와 정합). 1월 FOMC 인상 확률은 Kalshi ~70%(12/9)~PNC/선물 ~80% 범위 — CME FedWatch 정밀치 [미검증]. 모델 포트폴리오·거물 포지션·예측시장 인용 시 stale 주석 필수. [2026-11-25 정정] '셧다운 블랙아웃' 서술 폐기 유지.
 
-> [교차검증 2026-12-06] **전 항목 정합** (market snapshot 신선화로 11-29의 VIX 시점갭·Gold 레벨갭 해소): VIX 21.67(daily_snapshot·global_risk_factors 12/4) / Fed DFF 3.89%(us_economy·global_risk_factors, FRED 12/3=3.75~4.00%) ⚠️ 단 macro/us_monetary_policy 구버전 불일치 지속(152일) / HY 3.48%(daily_snapshot·us_economy·global_risk_factors, FRED 12/3) / DXY 104.90(협의, 12/4)·DTWEXBGS 123.99(광의, FRED 11/27) 정의 상이·모순 아님 / Gold $3,783.3(daily_snapshot·global_risk_factors GC=F 12/4 — global_risk_factors가 비권위 '~$4,065' carry 폐기) / WTI $83.15·Brent $91.63(daily_snapshot·energy·global_risk_factors 12/4) / USD/KRW 1,316.4(daily_snapshot·global_risk_factors 12/4)·korea_economy 1,316.39 정합.
+> [교차검증 2026-12-13] **Fed 금리 불일치 해소(22주 만)** — 전 항목 정합 또는 정의·시점 차: Fed 4.00~4.25%·DFF 4.14%(us_monetary_policy·us_economy·global_risk_factors·economic_calendar, FRED 12/10) / VIX 23.25(daily_snapshot·global_risk_factors 12/11) / HY 3.76%(FRED 12/10) / DXY 105.51 협의·DTWEXBGS 124.59 광의(정의 상이) / USD/KRW 1,325.9(12/11·daily_snapshot·korea_economy 1,325.91) / Gold $3,743.7(daily_snapshot·global_risk_factors) / WTI $77.20 정합·Brent 일봉 $84.77(energy·global_risk_factors) vs 시간봉 $83.04(daily_snapshot) = 정산 아티팩트(모순 아님). ⚠️ 단 GDPNow Q4: global_risk_factors **3.1%(12/1 carry)** vs us_economy·us_monetary_policy·economic_calendar **1.6%(12/8)** 불일치 — P1.
 
 ---
 
-## P1 — 이번 주 조치 (탐지: 2026-12-06 full)
+## P1 — 이번 주 조치 (탐지: 2026-12-13 full)
 
 > wiki-linter P1 탐지 결과. 브리핑 실행 가능하나 이번 주 내 처리 권장. 상세 분석은 아래 참조 노트만(본문 자기보고 금지, v3.11 룰).
 
 | 파일 | 문제 | 심각도 | 권장 조치 |
 | ---- | ---- | ------ | --------- |
-| `market/economic_calendar.md` (vu 12-06 D-0·updated 11-15 → ✅12-06 재수집) | valid_until 오늘 만료 + CURRENT 윈도우(11/16~12/09) 종료 임박 — 12/8~9 FOMC·12/10 CPI 직전. v3.22 auto-trigger 조건 충족·DEFER 명분 없음(11-25 폐기) | 중간 | 🚨 [auto-trigger] /KB업데이트 economic_calendar — ****본 회차 처리 완료**: kb-updater 재수집(12-06) — updated 12-06·vu 12-13·CURRENT 2026-12-07~2027-01-09 재구성(12/9 FOMC·12/10 CPI·12/17~18 ECB/BOE/BOJ·12/23 PCE·1/8 NFP·1/14 BOK)·확정 결과 11/16~12/05 절 신설(NFP −6천·BOK 3.25% 인상)·공식 일정(BLS·BEA·Census·Fed·ECB·BOE·BOJ) 대조·오염 가드 통과·블랙아웃 게이트 OK. 잔여 [미검증] 다수(12/9 확률 정밀치·ECB/BOE 정책금리·BOJ 10월 결과 등). ⚠️ jsonl은 전용 `knowledge-db/market/economic_calendar.jsonl`(+8)에만 append — 11-15분은 `macro_2026.jsonl`(sector=economic_calendar)에 있음, append 대상 일원화 필요** |
-| `macro/us_monetary_policy.md` ↔ `global_risk_factors.md`·`us_economy.md` Fed 금리 교차 불일치 | 3.50~3.75%(06-07 구버전) vs DFF 3.89%(3.75~4.00%) — P0 152일 | 중간 | us_monetary_policy kb-updater 재수집(12/9 FOMC 결과 반영 시점 권장) |
-| `market/weekend_watch_20260704.md`·`_20260705.md` (orphan 2종) | valid_until 07-06 만료 153일, 신규 주말 파일 22주+ 미생성(20260705는 _index 미등재) | 낮음 | 아카이브/삭제 권고 (사용자 확인 후 — lint 삭제 권한 없음) |
-| knowledge-db 네이밍 분기 잔여 (6개 섹터) | ★개선: weekly-industry wed/fri가 원본 파일(`infrastructure`·`insurance`·`logistics`·`luxury`·`healthcare_service_2026.jsonl`)에 정상 append(12-02~04) — 분기 중단 확인. 잔여 `industry_{topic}_2026.jsonl` 6개(총 50건·06-01 이후 정지) 미병합. `defense_2026.jsonl`은 05-05 정지(12/7 mon 회차서 재가동 예상) | 낮음 | `industry_*` 6개 잔여 50건 원본 병합 후 삭제(kb-updater·사용자 확인) |
-| `market/house_view.md` | frontmatter에 updated/valid_until 필드 없음(file/category 구조) — 만료 자동 탐지 불가 | 낮음 | 다음 /주간리포트 재심사 시 updated·valid_until 필드 추가 권장 |
+| `market/economic_calendar.md` (vu 12-13 D-0 → ✅12-13 재수집) | valid_until 오늘 만료 — 12/9 FOMC·12/10 CPI 결과 미반영, v3.22 auto-trigger 조건 충족 | 중간 | 🚨 [auto-trigger] /KB업데이트 economic_calendar — **본 회차 처리 완료**: kb-updater 재수집(updated 12-13·vu 12-20)·확정 결과 12/07~12/12 절(FOMC 4.00~4.25%·SEP 2027 4.6·11월 CPI −0.1%/3.7%·근원 2.9%)·CURRENT 2026-12-14~2027-01-16 재구성(12/17 ECB[2.50→2.75% 컨센]·BOE·12/18 BOJ[1.25→1.50% 유력]·12/23 PCE·연말 휴장·1/8 NFP·1/13 CPI·1/14 BOK·1/26~27 FOMC)·Fed 2027 일정·NYSE 휴장 공식 대조·2025 기사 오염 배제·블랙아웃 게이트 OK·jsonl `market/economic_calendar.jsonl` +12. [미검증] 잔여: 12/30 의사록·KRX 12/31·ISM·1월 FOMC 정밀 확률 등 |
+| `macro/global_risk_factors.md` ↔ `us_economy.md` GDPNow 불일치 (NEW) | Q4 GDPNow 3.1%(12/1 carry, 222·294행) vs 1.6%(12/8, us_economy·us_monetary_policy·economic_calendar) | 중간 | 다음 weekly-global(12/20) 회차에서 1.6%(또는 최신치)로 교정 — 본문 수정은 kb-updater 위임 |
+| briefing ⚡ 인사이트 append 3주째 0건 (NEW 격상) | `_index.md` ⚡ 표 마지막 append 11-24 → 12-13 회전으로 표 비어 있음. 원인 추정: 스케줄 브리핑은 `.claude/commands/{모닝,이브닝}브리핑.md`를 직접 따르고, Step 8.6(인사이트 append)은 `.claude/agents/briefing-lead.md`에만 정의됨 — 커맨드 파일에 해당 단계 없음 | 중간 | 모닝·이브닝·주간 커맨드에 "_index.md ⚡ 표 1~3줄 append" 단계 추가 + watchdog 점검 항목화 (사용자 결정) |
+| `market/weekend_watch_20260704.md`·`_20260705.md` (orphan 2종) | valid_until 07-06 만료 160일, 신규 주말 파일 23주+ 미생성(20260705는 _index 미등재) | 낮음 | 아카이브/삭제 권고 (사용자 확인 후 — lint 삭제 권한 없음) |
+| knowledge-db 네이밍 분기 잔여 | 방산은 12/7 mon 회차가 `industry_defense_industry_2026.jsonl`(정본, 35건)에 append — 구 `defense_2026.jsonl`(25건·04-21 마지막)은 레거시. 그 외 `industry_{healthcare_service,infrastructure,insurance,logistics,luxury}_2026.jsonl` 5개(총 40건·06-01 정지)는 원본 파일로 append 이전 완료 후 미병합 | 낮음 | 레거시 6개(총 65건) 정본 병합 후 삭제(kb-updater·사용자 확인) |
+| `market/house_view.md` | frontmatter에 updated/valid_until 필드 없음(file/category/version 구조) — 만료 자동 탐지 불가 | 낮음 | 다음 /주간리포트 재심사 시 updated·valid_until 필드 추가 권장 |
 
-> [2026-12-06] 해결/승계: **①market snapshot 3종 stale P1 해소** — daily_snapshot(12-06)·correlation_matrix(12-05)·surprise_index 재산출(11/30 재개장 후 자동 회복 예상대로). **②performance_history.md 고아 해소** — 본 회차 _index §성과 추적 표에 등재(자동 수정). **③industry 12종 신선화**로 P0 범위 축소(18→6). economic_calendar는 본 회차 auto-trigger 처리(상기). weekend_watch orphan은 사용자 확인 대기(153일·22주+).
+> [2026-12-13] 해결/승계: **①industry 6종 P0 해소**(weekly-industry-mon 12/7 정상 가동). **②us_monetary_policy P0 + Fed 교차 불일치 P1 동시 해소**(본 회차 kb-updater 재수집·jsonl `macro_2026.jsonl` +8[sector=us_monetary_policy]). **③economic_calendar auto-trigger 처리**(상기). 신규: GDPNow 불일치·briefing 인사이트 append 누락 원인 특정.
 > [⚠️ 정정 플래그 이월] 8/9 모닝브리핑 "8/12 US CPI 컨센 +2.8%y" 오류(한국 7월 CPI와 혼동) → **실제 8/12 US 7월 CPI 헤드라인 +3.4%y·코어 +2.5%y 확정**(장기 이월 유지, 재발 방지용 기록).
 
 ---
 
-## P2 — 모니터링 (탐지: 2026-12-06 full)
+## P2 — 모니터링 (탐지: 2026-12-13 full)
 
 > 30일+ 미갱신 또는 구조 점검 항목. 즉시 조치 불필요, 추세 관찰만.
 
 | 파일 | 문제 | 권장 조치 |
 | ---- | ---- | --------- |
-| `portfolio/rebalancing_history.md` | updated 2026-04-14 **236일 미갱신** (valid_until 2026-12-31 — 25일 후 만료 → 다음 회차부터 P1 진입 예정). 이벤트성 파일이나 장기 정체 | 다음 리밸런싱 실행 시 자동 갱신, 또는 연말 전 valid_until 재설정 |
-| `knowledge-db/market/2026_daily_prices.md` 정체 | mtime 8/14 09:16 이후 **114일 무갱신**(918줄·8/15~12/4 정규장 종가 append 없음). 브리핑 시세 SSOT가 market_snapshot.py로 이관(2026-12-01)되어 사실상 레거시 | 폐기(archive 표기) 또는 market_snapshot 산출물 append 연결 여부 사용자 결정 |
-| analysis/ 90일+ 파일 중 scorecard 70점+ 미피드백 | `ANTHROPIC_scorecard.md`(80.4/100)·`KO_CocaCola_scorecard.md`(77.0/100) 2종 — 원본 mtime 05-05(215일). 스펙상 "wiki/analysis/ 영구 보관" 대상이나 **`wiki/` 디렉토리 미존재**(구조적 갭) | wiki/analysis/ 아카이브 경로 구현 여부 사용자 결정 필요 — lint는 analysis/ 쓰기 권한 없음 |
-| market KB confidence/collection_status 필드 비대화 | `correlation_matrix.md`(confidence "medium-high (2026-09…" 문단형)·`prediction_markets.md`(공란) — 자동 파싱(grep 기반 P0 탐지) 저해 | kb-updater 다음 갱신 시 값은 단순 enum(high/medium/low/none), 상세 근거는 본문 |
-| `market/prediction_markets.md` Polymarket 451 | 지역 차단(HTTP 451) 구조적 실패 — 경기침체/지정학/미국정치/크립토 섹션 08-03 stale(125일+, P0 근본원인) | 차단 해소 시 복구·현재 Kalshi 단독 운용 인용 |
+| `portfolio/rebalancing_history.md` | updated 2026-04-14 **243일 미갱신** (valid_until 2026-12-31 — 18일 후 만료 → 12-27 회차부터 P1 진입). 이벤트성 파일이나 장기 정체 | 다음 리밸런싱 실행 시 자동 갱신, 또는 연말 전 valid_until 재설정 |
+| `knowledge-db/market/2026_daily_prices.md` 정체 | mtime 8/14 이후 **121일 무갱신**(918줄). 브리핑 시세 SSOT가 market_snapshot.py로 이관(2026-12-01)되어 사실상 레거시 | 폐기(archive 표기) 또는 market_snapshot 산출물 append 연결 여부 사용자 결정 |
+| analysis/ 90일+ 파일 중 scorecard 70점+ 미피드백 | `ANTHROPIC_scorecard.md`(80.4/100)·`KO_CocaCola_scorecard.md`(77.0/100) 2종 — 원본 mtime 05-05(222일). 스펙상 "wiki/analysis/ 영구 보관" 대상이나 **`wiki/` 디렉토리 미존재**(구조적 갭) | wiki/analysis/ 아카이브 경로 구현 여부 사용자 결정 필요 — lint는 analysis/ 쓰기 권한 없음 |
+| market KB confidence 필드 비대화 | `correlation_matrix.md`(confidence "medium-high (2026-09…" 문단형)·`prediction_markets.md`(공란) — 자동 파싱(grep 기반 P0 탐지) 저해. (economic_calendar는 본 회차 high 단순 enum 정리) | kb-updater 다음 갱신 시 값은 단순 enum(high/medium/low/none), 상세 근거는 본문 |
+| `market/prediction_markets.md` Polymarket 451 | 지역 차단(HTTP 451) 구조적 실패 — 경기침체/지정학/미국정치/크립토 섹션 08-03 stale(132일+, P0 근본원인) | 차단 해소 시 복구·현재 Kalshi 단독 운용 인용 |
 
-> **[자동 수정 2026-12-06]** §시계열 원본 DB 레코드 수 표 전면 실측 갱신(18주 이월 P2 해소 — 예: `macro_2026.jsonl` 733→3,287·`science_tech_2026.jsonl` 758→1,298·`capex_2026.jsonl` 80→336).
-> **[인사이트 테이블 관리]** 2026-12-06 — ⚡ 표 2행(11-18·11-24) 중 11-18 1행이 2주 윈도우(11-22~12-06) 초과 → `knowledge-db/_index_insights_archive.md`로 회전(직전 11-13 행 뒤 chronological append). 잔존 1행(11-24). briefing-lead의 ⚡ 표 append는 11-24 이후 없음(11-25~12-06 모닝·이브닝 정상 발행에도 미append — 2주째) → briefing-lead Step 8.6 인사이트 append 누락 의심, 다음 브리핑에서 확인 권장.
+> **[자동 수정 2026-12-13]** §시계열 원본 DB 레코드 수 표 실측 갱신(예: `macro_2026.jsonl` 3,287→3,364·`semiconductor_2026.jsonl` 136→163·`robotics_2026.jsonl` 32→58) + `industry_defense_industry_2026.jsonl`(정본) 행 신설.
+> **[인사이트·이력 테이블 관리]** 2026-12-13 — ⚡ 표 11-24 1행 → `knowledge-db/_index_insights_archive.md`(340→341행). KB 업데이트 이력 3주 윈도우(11-22~12-13) 초과 11-21 9행 → `knowledge-db/_index_kb_history_archive.md`(296→305행).
 
 ---
 
 ## ⚡ 최근 핵심 인사이트 (지난 7일 — briefing-lead append)
 
-> **[2026-12-06 회전]** 11-18 1행은 2주 윈도우(11-22~12-06) 초과로 `knowledge-db/_index_insights_archive.md`로 회전(유실 방지 후 삭제). 잔존 1행(11-24) 유지. 이 표는 최근 2주분만 유지 — 초과분은 매주 /KB점검서 자동 회전.
+> **[2026-12-13 회전]** 11-24 1행은 2주 윈도우(11-29~12-13) 초과로 `knowledge-db/_index_insights_archive.md`로 회전(유실 방지 후 삭제) → 표 비어 있음. ⚠️ briefing-lead ⚡ append가 11-24 이후 3주째 0건(모닝·이브닝·주간 정상 발행 중) — Step 8.6 누락(P1 등재). 이 표는 최근 2주분만 유지 — 초과분은 매주 /KB점검서 자동 회전.
 
 <!-- blackout-check: ignore -->
 
@@ -86,7 +85,6 @@ lint_p2_count: 5
 
 | 날짜       | 출처    | 인사이트                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 관련 KB                                                        | 제안 상태           |
 | ---------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------- |
-| 2026-11-24 | 모닝(A) | **어제 이브닝이 '진짜 심판'으로 지목한 미 cash 개장(+3% 선물 유지 여부)이 유지를 넘어 확대로 답했다 — 월 11/23 미국 대형 안도 랠리: S&P +4.73%·NASDAQ +6.51%·SOX +14.03%·NVDA +31.5%·VIX 35.9→26.6. 금요일 세미 캐피툴레이션(SOX −10.7%·NVDA −14%)이 단 한 세션에 V자로 되감김 = HV3 '밸류 리셋' 가설 실측 지지(수요 무손상+가격만 폭락→폭등 복귀·버블 붕괴면 불가).** ★그러나 바닥 3박자 1.5/3 — 신용 미서명(HY 3.76% 금·전주 3.23%서 확대 지속·월요일치 FRED 미반영)+크립토 미참여(BTC $61K flat·F&G 11 극공포 상방 비동조=HV6)+레짐 리스크오프 8일째(1일 반등 미전환). HV2 강력 재확증(랠리에도 10Y 4.92% 고착·금요일 패닉 비드 되돌림=유동성 장세·피벗 아님). HV5 역상관 약화 재확인(risk-on인데 금 +3.2% 동반). 오늘 아시아 갭업 추격 금물·보유 유지·공격형 재가담 HV 안정 확인 전 조기. 분기점=오늘 밤 cash 2일째+HY 월요일치·11/26 BOK·OPEC+ 11/29·12/9 FOMC ~87~92%. | `market/house_view.md`(HV2/HV3/HV5/HV6)·`market/regime.json`   | 관망(신규 제안 0건) |
 
 <!-- blackout-check: end -->
 
@@ -249,36 +247,37 @@ SUPPLY_CHAIN_PLACEHOLDER
 
 | 파일                                 | 레코드 수                                                                                                          | 갱신 주체                      |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------ |
-| `semiconductor_2026.jsonl`           | 136건 (실측 @2026-12-06)                                                                                            | kb-updater                     |
-| `ai_2026.jsonl`                      | 124건 (실측 @2026-12-06)                                                                                            | kb-updater                     |
-| `auto_2026.jsonl`                    | 81건 (실측 @2026-12-06)                                                                                             | kb-updater                     |
-| `energy_2026.jsonl`                  | 591건 (실측 @2026-12-06)                                                                                            | kb-updater                     |
-| `geopolitics_2026.jsonl`             | 396건 (실측 @2026-12-06)                                                                                            | kb-updater                     |
-| `science_tech_2026.jsonl`            | 1,298건 (실측 @2026-12-06)         | kb-updater                     |
-| `bio_pharma_2026.jsonl`              | 99건 (실측 @2026-12-06)                                                                                             | kb-updater                     |
-| `macro_2026.jsonl`                   | 3,287건 (실측 @2026-12-06)                                                                                            | kb-updater                     |
-| `banking_capital_2026.jsonl`         | 133건 (실측 @2026-12-06)                                                                          | kb-updater                     |
-| `advanced_materials_2026.jsonl`      | 590건 (실측 @2026-12-06)                                                                                  | kb-updater                     |
-| `battery_2026.jsonl`                 | 125건 (실측 @2026-12-06)                                                                                            | kb-updater                     |
-| `infrastructure_2026.jsonl`          | 100건 (실측 @2026-12-06)                                                                                             | kb-updater                     |
-| `capex_2026.jsonl`                   | 336건 (실측 @2026-12-06)                                                                                   | kb-updater                     |
-| `smr_2026.jsonl`                     | 353건 (실측 @2026-12-06)                                                                                  | kb-updater                     |
-| `telecom_next_2026.jsonl`            | 453건 (실측 @2026-12-06)                                                                                  | kb-updater                     |
-| `robotics_2026.jsonl`                | 32건 (실측 @2026-12-06)                                                                                        | kb-updater                     |
-| `crypto_bitcoin_2026.jsonl`          | 75건 (실측 @2026-12-06)                                                                                        | kb-updater                     |
-| `defense_2026.jsonl`                 | 25건 (실측 @2026-12-06) (05-05 이후 정지·12/7 mon 회차 재가동 예상)                                                                                        | kb-updater                     |
-| `luxury_2026.jsonl`                  | 83건 (실측 @2026-12-06)                                                                                   | kb-updater                     |
-| `consumer_retail_2026.jsonl`         | 66건 (실측 @2026-12-06)                                                                                        | kb-updater                     |
-| `logistics_2026.jsonl`               | 52건 (실측 @2026-12-06)                                                                                        | kb-updater                     |
-| `food_agriculture_2026.jsonl`        | 95건 (실측 @2026-12-06)                                                                                        | kb-updater                     |
-| `insurance_2026.jsonl`               | 108건 (실측 @2026-12-06)                                                                                        | kb-updater                     |
-| `education_2026.jsonl`               | 82건 (실측 @2026-12-06)                                                                                        | kb-updater                     |
-| `changelog_2026.jsonl`               | 571건 (실측 @2026-12-06)                                                                                              | kb-updater                     |
-| `quantum_2026.jsonl`                 | 298건 (실측 @2026-12-06) | kb-updater                     |
-| `real_estate_2026.jsonl`             | 52건 (실측 @2026-12-06)                                                          | kb-updater                     |
-| `healthcare_service_2026.jsonl`      | 80건 (실측 @2026-12-06)                                                   | kb-updater                     |
-| `_lint_history.jsonl` ⚠️ 시스템 메타 | 33행 @2026-12-06 (영구 누적, 매주 +1행 / **일회성 ❌, 절대 삭제 금지**) | wiki-linter (매주 자동 append) |
-| `market/2026_daily_prices.md`        | 918줄 (mtime 08-14 정지·레거시 — P2) | market-data-collector          |
+| `semiconductor_2026.jsonl`           | 163건 (실측 @2026-12-13)                                                                                            | kb-updater                     |
+| `ai_2026.jsonl`                      | 151건 (실측 @2026-12-13)                                                                                            | kb-updater                     |
+| `auto_2026.jsonl`                    | 107건 (실측 @2026-12-13)                                                                                             | kb-updater                     |
+| `energy_2026.jsonl`                  | 601건 (실측 @2026-12-13)                                                                                            | kb-updater                     |
+| `geopolitics_2026.jsonl`             | 403건 (실측 @2026-12-13)                                                                                            | kb-updater                     |
+| `science_tech_2026.jsonl`            | 1,317건 (실측 @2026-12-13)         | kb-updater                     |
+| `bio_pharma_2026.jsonl`              | 112건 (실측 @2026-12-13)                                                                                             | kb-updater                     |
+| `macro_2026.jsonl`                   | 3,364건 (실측 @2026-12-13)                                                                                            | kb-updater                     |
+| `banking_capital_2026.jsonl`         | 151건 (실측 @2026-12-13)                                                                          | kb-updater                     |
+| `advanced_materials_2026.jsonl`      | 600건 (실측 @2026-12-13)                                                                                  | kb-updater                     |
+| `battery_2026.jsonl`                 | 153건 (실측 @2026-12-13)                                                                                            | kb-updater                     |
+| `infrastructure_2026.jsonl`          | 113건 (실측 @2026-12-13)                                                                                             | kb-updater                     |
+| `capex_2026.jsonl`                   | 341건 (실측 @2026-12-13)                                                                                   | kb-updater                     |
+| `smr_2026.jsonl`                     | 369건 (실측 @2026-12-13)                                                                                  | kb-updater                     |
+| `telecom_next_2026.jsonl`            | 458건 (실측 @2026-12-13)                                                                                  | kb-updater                     |
+| `robotics_2026.jsonl`                | 58건 (실측 @2026-12-13)                                                                                        | kb-updater                     |
+| `crypto_bitcoin_2026.jsonl`          | 91건 (실측 @2026-12-13)                                                                                        | kb-updater                     |
+| `defense_2026.jsonl`                 | 25건 (실측 @2026-12-13) (레거시·04-21 마지막 — 정본은 industry_defense_industry_2026.jsonl)                                                                                        | kb-updater                     |
+| `luxury_2026.jsonl`                  | 98건 (실측 @2026-12-13)                                                                                   | kb-updater                     |
+| `consumer_retail_2026.jsonl`         | 82건 (실측 @2026-12-13)                                                                                        | kb-updater                     |
+| `logistics_2026.jsonl`               | 64건 (실측 @2026-12-13)                                                                                        | kb-updater                     |
+| `food_agriculture_2026.jsonl`        | 105건 (실측 @2026-12-13)                                                                                        | kb-updater                     |
+| `insurance_2026.jsonl`               | 124건 (실측 @2026-12-13)                                                                                        | kb-updater                     |
+| `education_2026.jsonl`               | 92건 (실측 @2026-12-13)                                                                                        | kb-updater                     |
+| `changelog_2026.jsonl`               | 604건 (실측 @2026-12-13)                                                                                              | kb-updater                     |
+| `quantum_2026.jsonl`                 | 309건 (실측 @2026-12-13) | kb-updater                     |
+| `real_estate_2026.jsonl`             | 67건 (실측 @2026-12-13)                                                          | kb-updater                     |
+| `healthcare_service_2026.jsonl`      | 99건 (실측 @2026-12-13)                                                   | kb-updater                     |
+| `industry_defense_industry_2026.jsonl` | 35건 (실측 @2026-12-13) (방산 정본·12/7 mon 회차 append) | kb-updater |
+| `_lint_history.jsonl` ⚠️ 시스템 메타 | 34행 @2026-12-13 (영구 누적, 매주 +1행 / **일회성 ❌, 절대 삭제 금지**) | wiki-linter (매주 자동 append) |
+| `market/2026_daily_prices.md`        | 918줄 (mtime 08-14 정지·레거시 — P2·121일) | market-data-collector          |
 | `market/2026_economic_indicators.md` | 35줄 (부분 수집) | market-data-collector          |
 | `market/2026_guru_changes.md`        | 108줄 | kb-updater                     |
 | `market/2026_correlation_log.md`     | 402줄 | correlation-monitor            |
@@ -301,15 +300,15 @@ SUPPLY_CHAIN_PLACEHOLDER
 
 > wiki-linter가 주간 점검 시 이 맵 기준으로 수치 일관성 검증.
 
-| 수치           | 파일 A | 파일 B | 상태 (2026-12-06) |
+| 수치           | 파일 A | 파일 B | 상태 (2026-12-13) |
 | -------------- | ------ | ------ | ----------------- |
-| 미국 Fed 금리  | `macro/us_monetary_policy.md`: **3.50~3.75%** (06-07 구버전·vu 07-07 만료 152일·P0) / 루트 `us_monetary_policy.md`: redirect | `macro/us_economy.md`(12-05)·`macro/global_risk_factors.md`(12-06): **DFF 3.89%(FRED 12/3)=3.75~4.00%** | ⚠️ 불일치 — us_monetary_policy 구버전(재수집 대기) |
-| FOMC 금리 확률 | `market/economic_calendar.md`: **12/9 FOMC 25bp 인상 base·~92%(CNBC·고용 전) [미검증]**(12-06 재수집·CURRENT 12/07~01/09) | `macro/us_economy.md`: **12/8~9 25bp 인상 base·~92%(CNBC·고용 발표 전) [미검증]**·2026 인하 배제 | 🟡 방향 정합(매파)·확률 수치 [미검증] |
-| VIX            | `macro/global_risk_factors.md`: **21.67** (12/4·12-06 갱신) | `market/daily_snapshot.md`: **21.67** (12/4·12-06 갱신) | ✅ 정합 |
-| DXY            | `macro/global_risk_factors.md`: DTWEXBGS **123.99** (광의·FRED 11/27) | `market/daily_snapshot.md`·`global_risk_factors.md`: 협의 DXY **104.90** (12/4) | ℹ️ 정의 상이(광의 vs 협의)·모순 아님 |
-| 원/달러        | `macro/korea_economy.md`: **1,316.39원** (12/4 yfinance·12-05 갱신, 연저점 경신) | `market/daily_snapshot.md`: **1,316.4원** (12/4) | ✅ 정합 |
-| WTI/Brent      | `industry/energy.md`: **WTI $83.15·Brent ~$91.6** (12/4·12-06 갱신) | `market/daily_snapshot.md`·`global_risk_factors.md`: **WTI $83.15·Brent $91.63** (12/4) | ✅ 정합 |
-| Gold           | `macro/global_risk_factors.md`: **$3,783.3** (GC=F 12/4 — 종전 '~$4,065' 비권위 carry 폐기) | `market/daily_snapshot.md`: **$3,783.3** (12/4) | ✅ 정합 (11-29 레벨갭 해소) |
+| 미국 Fed 금리  | `macro/us_monetary_policy.md`: **4.00~4.25%** (12/9 FOMC·12-13 재수집) / 루트 `us_monetary_policy.md`: redirect | `macro/us_economy.md`(12-12)·`macro/global_risk_factors.md`(12-13): **DFF 4.14%(FRED 12/10)=4.00~4.25%** | ✅ 정합 (22주 불일치 해소) |
+| FOMC 금리 확률 | `market/economic_calendar.md`·`macro/us_economy.md`: **1/26~27 FOMC 인상 ~70%(Kalshi 12/9)** [정밀치 미검증] | `macro/global_risk_factors.md`: **1월 인상 ~80%(PNC·채권선물)** | 🟡 방향 정합(매파·추가 인상)·확률 범위 70~80% |
+| VIX            | `macro/global_risk_factors.md`: **23.25** (12/11, 12/10 26.23) | `market/daily_snapshot.md`: **23.25** (12/11) | ✅ 정합 |
+| DXY            | `macro/global_risk_factors.md`: DTWEXBGS **124.59** (광의·FRED 12/4) | `market/daily_snapshot.md`·`global_risk_factors.md`: 협의 DXY **105.51** (12/11) | ℹ️ 정의 상이(광의 vs 협의)·모순 아님 |
+| 원/달러        | `macro/korea_economy.md`: **1,325.91원** (12/11 yfinance·12-12 갱신) | `market/daily_snapshot.md`: **1,325.9원** (12/11) | ✅ 정합 |
+| WTI/Brent      | `industry/energy.md`·`global_risk_factors.md`: **WTI $77.20·Brent $84.77** (12/11 일봉) | `market/daily_snapshot.md`: **WTI $77.20·Brent $83.04** (12/11 시간봉 교정) | 🟡 WTI 정합·Brent 정산 아티팩트(일봉 vs 시간봉, 모순 아님) |
+| Gold           | `macro/global_risk_factors.md`: **$3,743.7** (GC=F 12/11) | `market/daily_snapshot.md`: **$3,743.7** (12/11) | ✅ 정합 (us_economy $3,753.4는 일봉 표기 차) |
 
 ---
 
@@ -366,6 +365,8 @@ SUPPLY_CHAIN_PLACEHOLDER
 > **[2026-11-25 정정 안내]** 아래 KB 업데이트 이력 표의 과거 날짜 행은 이력 보존 원문이다. 이 가운데 '셧다운 블랙아웃·9·10월 BLS 미발표' 서술은 `macro/us_economy.md` 상단 2026-11-25 정정 블록으로 대체됨.
 
 | 날짜 | 파일 | 변경 | 레코드 |
+| 2026-12-13 | `macro/us_monetary_policy.md` | **전면 재수집(159일 구버전 해소·/KB점검 P0)** -- 12/9 FOMC 25bp 인상 4.00~4.25%(12-0)·SEP 2027 4.6%(9명 4.625·8명 4.875)·중립 3.4%·6/17~10/28 경로·IORB 4.15%·ON RRP 4.00%·대차대조표 $6.743조(FRED)·다음 FOMC 2027-01-26~27, 06-07 본문 '이력' 절 축약 | +8 |
+| 2026-12-13 | `market/economic_calendar.md` | **auto-trigger 재수집(/KB점검 P1)** -- 확정 결과 12/07~12/12(FOMC 인상·11월 CPI −0.1%/3.7%·근원 2.9%·청구 193K) + CURRENT 12/14~1/16(ECB 12/17 2.75% 컨센·BOJ 12/18 1.50% 유력·12/23 PCE·연말 휴장·1/8 NFP·1/13 CPI·1/14 BOK) | +12 |
 | 2026-12-13 | `macro/geopolitics.md` | **北 SRBM 이틀 연속(12.9~10)·Putin 자포리자 장악 공언·NDAA 대중 칩통제 하원 규칙표결 부결(197-224)** -- 7차 NCG '비핵화' 성명·김정은 첫 국빈 방중, 유럽 단계적 제재해제+EU 스냅백 프레임, 호르무즈 12.4~6 F-16 추락·탱커 공격 주장 [미검증], 대만·남중국해 window 신규 N/A | +7 |
 | 2026-12-13 | `macro/global_risk_factors.md` | **Fed 인상(4.00~4.25%)·NVDA 내부통제 결함 확정 → VIX 26.23·HY 3.76%(+28bp)·F&G 24.5 극공포** -- Top5 재편(신용 3위·엔 161/BOJ 12/18/연말 유동성 신규·크립토 5위), BTC $47.7K 반등, 10Y-2Y +0.14 | +18 |
 | 2026-12-13 | `macro/political_cycle.md` | **美 3/19 임시예산 하원 통과(344-74)·상원안 부결, 12/11 만료 이후 [미확인]** -- 트럼프 32% 고착, 佛 합동위 결렬→49.3, 韓 리얼미터 35.3% vs 갤럽 40%, 日 다카이치 JNN 55.5%, 120대 의회 표기 정정 | +8 |
@@ -449,15 +450,6 @@ SUPPLY_CHAIN_PLACEHOLDER
 | 2026-11-22 | `industry/energy.md` | **에너지 — AI 디레버리징 캐피툴레이션 주간: 유가 공급과잉發 추가 하락 + 원자력/SMR 폭락** -- WTI ~$83.6/Brent ~$89.9(각 주간 -5.2%/-6.2%)로 IEA Q4 흑자 전환·광범위 risk-off에 하락. OPEC+ 11/29 각료회의(2027 프레임워크) 대기. 원자력/SMR 캐피툴레이션 폭락(Oklo -17%·NuScale -27.9%·Centrus -21.5%·Cameco -18%·URA -15.9%). 한국 전섹터 급락. 美 가스 한파 반등(+5.6%)·EU 저장 2020년대 최저 | +6 |
 | 2026-11-22 | `macro/tech_breakthrough.md` | **tech_breakthrough — NVDA 황 CEO 사임·FY27 Q3 blowout 'sell the news'·Anthropic 사상최대 IPO·메모리 ASP 디커플링** -- 젠슨 황 11/12 사임·크레스 임시 CEO + NVDA Q3 $115.8B(+103%) 역대급 실적에도 AI 디레버리징 2막(S&P 5연속↓·VIX36·극공포) 지속 + Anthropic $81B 사상최대 IPO(밸류 ~$1.5조) + HBM4/DRAM ASP 상승 디커플링 + Tesla Optimus 양산개시. 실물수요 검증 vs 밸류/신용 디레이팅 괴리 | +7 |
 | 2026-11-22 | `industry/science_tech.md` | **science_tech 주간 — 11월 FDA PDUFA outcome 확정기(이보네스시맙 거절·adrabetadex 승인)** -- Summit ivonescimab PD-1xVEGF CRL 거절(OS 미달)·Beren adrabetadex(Lembaz) 영아 니만픽C형 생존연장 첫 승인 확정, 데라미오셀/Savara 11/22 결정일 미인덱스. 기초과학 극희소(원자핵 스핀 제어 11/15). 프런티어 종목은 frontier(11-21) 선점분 중복 배제 | +2 |
-| 2026-11-21 | `macro/us_economy.md` | **AI/반도체 디레버리징 2막 — NVDA Q3 blowout에도 전면 캐피툴레이션 (weekly-macro)** -- 주간 SOX -17.1%(금 -10.73%)·NASDAQ -10%·S&P -8.6%·VIX 35.89 패닉. NVDA Q3 FY27(11/17) 매출 $115.8B(+103%)·DC $107.6B·off밸런스 리스 $102B·공급약정 $390B BUT 'sell the news'·젠슨 황 사임. 금 10Y 5.15→4.91 채권 비드 4일만 복귀=flight-to-quality(비둘기 아님)·HY 3.20→3.52 확대(DC 진앙). 12/9 FOMC 분기점·12월 인상 base·2026 인하 배제. 셧다운 ~52일 블랙아웃·real-world 2025 누수 배제 | +17 |
-| 2026-11-21 | `macro/korea_economy.md` | **美 디레버리징 패닉 전이 — 코스피 5,000 재붕괴·주간 -7.9% (weekly-macro)** -- 코스피 11/13 5,290.53→11/20 ~4,870(-5.21% 캐피툴레이션·9개월여만 5,000 하회)·코스닥 11/19 684.81. 반도체 진앙(삼성/SK '7개월 전 수준'·외국인 연누적 ~222조 순매도 85% 삼성/SK). 원/달러 1,334.79 안정(패닉에도 원화 無붕괴). BOK 11/26 금통위 3.00% 동결 base(인상론 흔들림). 11월 1~10일 수출 +111.9%(실물 디커플). 「N주 연속」금지 준수·real-world 2025 오염 4건 배제 | +9 |
-| 2026-11-21 | `macro/supply_chain.md` | **유가 -6% 심화 + AI 디레버리징 2차효과(금융↔물리 괴리) + 희토류 지수 반등 (weekly-macro)** -- WTI $83.62/Brent $89.87(주간 -5.6%/-6.2%·아티팩트 없음·OPEC·IEA 공급과잉+호르무즈 정상화 주동인). AI 디레버리징(SOX -17.1%·대만 -12%·VIX 36)=금융 이벤트, 물리 공급망 불변(하이퍼스케일러 2026 capex ~$725B·HBM 견조). CREIA 254.7→259.6(11/18) 반등·中 유예 Jan 10 2027·韓 脫中(中 비중 47.5%). TrendForce PC DRAM 4Q26 +13~18%·TSMC CoWoS +20%. 리튬 ¥90,000/t 연저점. D-count: 흑연 D-6·폴리실리콘232 D-13·REE Phase2 D-50 | +15 |
-| 2026-11-21 | `industry/quantum.md` | **양자주 주간 캐피툴레이션 (바스켓 -24~34%·IONQ 52주저점 $26.48)** -- 반도체/AI 전면 리스크오프에 고베타 동조매도; 캐치업 IBM Nighthawk r3(520큐빗·2027 1,040큐빗연결 QDC2026)·Quantinuum+RIKEN+SoftBank 양자-AI MOU; PQC/QKD/센서 신규 없음 | +4 |
-| 2026-11-21 | `industry/space.md` | **Vulcan LV-01 발사 실패로 Amazon Leo 40기 전손·Starship F15 Ship 최초 catch·우주주 주간 -26~-32% 폭락** -- 11/15 ULA Vulcan 통산 첫 실패로 Amazon Leo(궤도 ~398기·12%) 2029 데드라인 타격+발사의존 ASTS에 리스크 전가, Starship Flight 15는 Ship 42 상단 최초 타워 catch 성공(부스터 소실·부분성공)·Flight16 케네디 LC-39A 최초 예정, AI/반도체 캐피툴레이션(SOX -10.73%)+Vulcan 실패 이중타격에 우주주 주간 급락(ASTS -28.6%·LUNR -32.5%·RKLB -26.1%·SPCX -8.0% 방어) | +5 |
-| 2026-11-21 | `industry/smr.md` | **SMR 복합 캐피툴레이션 — 전 종목 두 자릿수 급락** -- NuScale -18%/Oklo -13%/Cameco -13%(방어처 소멸)·Dow-X-energy Long Mott NRC 건설허가(11/9·美 최초 산업부지/pebble-bed HTGR) 포착·우라늄 장기 $99 유지·두산-뉴스케일 모듈계약 확정, 펀더멘털 진전 vs 주가 디커플 심화 | +6 |
-| 2026-11-21 | `industry/telecom_next.md` | **NVIDIA 황 CEO 사임+기록 비트 속 AI/반도체 캐피툴레이션(NVDA -14%·SOX -10.73%·VIX 36)** -- Marvell-Lumentum 115B달러 인수(gap-fill 소급)·LGU+ AIDC 1,317억 SKT(1,261억) 추월·통신3사 증설경쟁(SKT 15GW/KT 1GW/LGU+ 파주 200MW)·SPCX T-Mobile 딜 재거부+Dec8 락업 D-17·RAN#114(12/7-10) D-16 마이그레이션 옵션 이월 | +5 |
-| 2026-11-21 | `industry/advanced_materials.md` | **희토류 지수 반등·탄산리튬 연저점·한국 脫中** -- CREIA 254.7(11/9)→259.6(11/18) 중희토·이트륨 견인 / 中 탄산리튬 ~¥90,000/t 2026 최저·GFEX 수산화리튬 선물 11/26 / 고려아연·포스코·LS 美 희토류 진출·LS에코에너지 사마륨 양산 | +6 |
-| 2026-11-21 | `industry/capex.md` | **AI 디레버리징 2막 — NVDA Q3 전면 비트에도 세미 캐피툴레이션** -- capex 수요(NVDA DC $107.6B·off밸런스 $102B·AMAT WFE +30%·HBM +70~140%)는 검증됐으나 Huang 사임·CoreWeave/Oracle 신용 균열·SOX -10.73%·VIX 36으로 밸류/신용 디레이팅이 주가 지배. 한국 전력기기 3사 수주잔고 38조 돌파 | +6 |
 
 <!-- blackout-check: end -->
 
