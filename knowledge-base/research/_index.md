@@ -2,10 +2,10 @@
 title: Research KB — L1 주간 헤드라인 인덱스
 description: 10개 섹터(반도체·에너지·매크로·바이오·핀테크·방산·테크플랫폼·소비재·산업재·자동차) × 4개 소스군(학술·씽크탱크·컨퍼런스/백서·규제) 주간 헤드라인 통합 인덱스
 created: 2026-05-12
-last_updated: 2026-12-12
+last_updated: 2026-12-19
 update_cycle: weekly
 status: active
-total_headlines: 243
+total_headlines: 252
 ---
 
 # Research KB — L1 주간 헤드라인 인덱스
@@ -83,6 +83,7 @@ total_headlines: 243
 - 📄 [Filing] Marvell Q3 FY2027 실적 (2026-12-01 발표, 분기종료 10-31) — "매출 US$3.155B(+52% YoY, 사상 최대)·데이터센터 $2,650.4M(+75% YoY·+22% QoQ·매출의 84%)·Non-GAAP EPS $1.11·영업현금흐름 $775.5M(기록) — Q4 가이던스 $3.900B±5%, FY28 매출 전망 재상향" → Lumentum(레이저·광트랜시버·OCS) 전량 주식 인수 S-4 12/1 제출·2027년 말 종결 목표·FY31 Non-GAAP EPS '$35 초과' 목표. AI 이익 풀이 광 인터커넥트로 확장 ([source](https://investor.marvell.com/news-events/press-releases/detail/1045/marvell-technology-inc-reports-third-quarter-of-fiscal-year-2027-financial-results-and-provides-update-on-lumentum-transaction))
 - 📄 [Filing] TSMC 11월 매출 (2026-12-10, SEC 6-K) — "revenue for November 2026 was approximately NT$561.91 billion, a decrease of 4.3 percent from October 2026" → +63.5% YoY(전년 NT$343.6B), 1~11월 누적 NT$5,047.5B(+45.3% YoY) — 10월 NT$586.9B 사상 최고 뒤 소폭 조정이나 YoY 60%대 유지, 4Q 가이던스 경로 정합 ([source](https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000870/tsm-revenue20261210.htm))
 - 📄 [Filing] Broadcom Q4 FY2026 실적 (2026-12-09 발표, 분기종료 11-01) — "we expect AI semiconductor revenue of $26.0 billion" → 매출 $35.44B(+97% YoY)·AI 반도체 $22.3B(+245%, 9월 자체 가이던스 $21.7B 상회)·반도체 솔루션 $26.53B(+140%)·인프라 SW $8.91B(+28%), Non-GAAP EPS $3.91(+101%)·FCF $13.34B, Q1 FY27 가이던스 매출 ~$38.7B(+100%)·AI $26.0B, 배당 +11% $0.72·자사주 $20B — 커스텀 ASIC(XPU) 수요 가속 재확인 ([source](https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm))
+- 📄 [Filing] Micron FQ1 FY2027 실적 (2026-12-17 발표, 분기종료 12-03, SEC 8-K Ex.99.1) — "매출 $63.61B(전분기 $54.23B·전년 $13.64B)·GAAP 총마진 86.7%(Non-GAAP 87.0%)·GAAP EPS $41.19·Non-GAAP $39.93" → 7분기 연속 매출 신기록, 9월 자체 가이던스($61.5B±1.5B) 상단 상회(+366% YoY). 영업현금흐름 $48.25B·조정 FCF $36.52B(순 capex $11.73B)·현금성 $119.15B, 자사주 매입 한도 $36.0B 증액. FQ2 가이던스 매출 $68.0B±1.5B·총마진 약 87%·Non-GAAP EPS $43.50±1.00. 사업부 매출: Cloud Memory $20.9B(총마진 83%)·Core Data Center $20.9B(90%)·Mobile&Client $13.5B(90%)·Automotive&Embedded $8.3B(85%) — 공시상 HBM 별도 매출 미기재. 총마진 87%대는 메모리 가격 사이클 정점 논쟁(TrendForce 11/27 DRAM 계약가 둔화)의 핵심 관전 지표. 12/12 회차 '차주 예상' 실현 (📄 SEC 8-K [source](https://www.stocktitan.net/sec-filings/MU/8-k-micron-technology-inc-reports-material-event-e3d63875dd18.html))
 
 ### 규제
 
@@ -133,6 +134,7 @@ total_headlines: 243
 - 📄 [White Paper] EIA STEO (2026-11-10) — "Short-Term Energy Outlook 11월판" → 2027 Brent 전망 $86/bbl 상향(10월판 $84)·WTI $81($80서↑), 4Q26부터 글로벌 재고 빌드 시작하나 공급차질 리스크·장거리 운송이 근월 영향 제한, 이란 수출은 전망기간 내내 제약 지속 → 근월 유가 고착(10월판 4Q26 Brent $105) + 2027 완만한 하향 경로. 이란 수출 제약 명시가 KB 호르무즈·전쟁 프리미엄 레짐과 정합. 10/24 트래킹(EIA STEO) 실현 (📄 EIA STEO 11월판, 2차 보도 [source](https://www.morningstar.com/news/dow-jones/2026111012360/eia-sees-global-oil-stock-builds-in-fourth-quarter) / 원문 [source2](https://www.eia.gov/outlooks/steo/report/global_oil.php))
 - 📄 [Filing] Cameco SEC 6-K Q3 2026 (2026-10) — "Q3 2026 Results" → 우라늄 현물 US$89.63·장기 US$96.50/lb 강세 vs 조정순손실 C$(2)M, 생산 -20%(Key Lake), 단위원가 가이던스 C$67~70/lb 상향 ([source](https://www.sec.gov/Archives/edgar/data/0001009001/000119312526439858/d106072dex992.htm))
 - 📄 [White Paper] EIA STEO (2026-12-08) — "Short-Term Energy Outlook 12월판" → Brent 2026 $96·2027 $85(11월판 $86 대비 소폭 하향), 글로벌 재고 빌드 진행·중동 생산 회복으로 2027까지 빌드 지속 전망, 美 원유 13.9→14.3 Mb/d, 휘발유 $3.84→$3.52/gal — 12/3 확정 예측이라 12/10~11 유가 급락(이스라엘 정부 교체·하원 이란 전쟁권한 결의) 미반영 ([source](https://www.eia.gov/pressroom/releases/press595.php))
+- 📄 [White Paper] IEA Oil Market Report 12월판 (2026-12-11) — "2026 수요 -2.7 mb/d, 2027 +2.2 mb/d 반등해 104.4 mb/d(2025 수준 하회)" → 2027 공급 전망 1.3 mb/d 하향(106.9 mb/d — 안보 리스크·OPEC+ 2027 생산목표 부재), 11월 공급 -2.3 mb/d(10월 증가분 거의 반납)·걸프 수출 17.8 mb/d(전쟁 전 대비 -28%)·러시아 원유 -760 kb/d. 2027 잉여 2.5 mb/d로 11월판(약 3.8)에서 축소 — 재고 재축적·비축유 보충이 상당분 흡수, 디젤은 2027까지 타이트. Brent 12월 초 $90 하회·12/11 약 $86. EIA STEO 12월판(2027 Brent $85, 12/08)과 방향 일치하나 '잉여 축소 vs 가격 하락' 괴리 관찰. IEA 원문 403으로 [2차] 대조 (📄 Euronews [source](https://euronews.com/2026/12/11/global-oil-demand-to-stay-well-below-2025-levels-in-2027-iea-says))
 
 ### 규제
 
@@ -205,6 +207,7 @@ total_headlines: 243
 - 📄 [Policy] Fed Beige Book (2026-11-25) — "12개 지구 중 8곳 소폭~완만 성장·4곳 정체, 'Input cost growth generally outpaced increases in selling prices'" → 물가 완만·마진 압박, 임금 가속, 소비 선별화·자동차 둔화·주택 약세 — 성장 둔화 속 비용 압력 잔존 ([source](https://www.federalreserve.gov/monetarypolicy/beigebook202611-summary.htm))
 - 📄 [Policy] 한국은행 금통위 (2026-11-26) — "기준금리 3.0%→3.25% 인상(5-2, 2인 동결 소수의견), 7·8월에 이은 사이클 3번째 인상" → GDP 전망 2026 3.9%(←3.3%)·2027 4.1%(←2.9%) AI 반도체 상향, CPI 2.7%·2.4%(목표 상회), 민간소비 1.8% 하향 — Shin "preemptive move" ([source](https://www.koreatimes.co.kr/economy/20261126/bok-raises-key-rate-by-quarter-point-to-325-as-inflation-concerns-mount))
 - 📄 [Policy] FOMC 성명 (2026-12-09) — "raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent" → 12-0 만장일치 인상(10월 동결 시 반대 2인 → 전원 인상 수렴), "Inflation remains elevated"·"Economic activity is expanding at a strong pace"·고용 "changed little", IORB 4.15%(12/10 발효) — 2026 매파 레짐 SSOT 재확인, 점도표 2027 중위값 [1차 SEP 미대조, 보도상 4.6%] ([source](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm))
+- 📄 [Policy] ECB 통화정책 결정 (2026-12-17) — "3대 정책금리 25bp 인상 — 예금금리 2.75%·MRO 2.90%·한계대출 3.15%(12/23 발효)" → 2026년 세 번째 인상(6월·9월·12월), 시장 완전 반영. 직원 전망 HICP 2026 3.1%·2027 3.1%(9월 2.5%에서 상향)·2028 2.3%·2029 2.0%, 근원 2027 2.8%·2029 2.3% — 목표 복귀를 2029로 후퇴. GDP 2026 1.1%·2027~29 각 1.4%. 가이던스 '데이터 의존·회의별', Lagarde "불확실성의 구름" — 2/7 퇴임, 후임 Hernández de Cos. 연준 12/9 인상(4.00~4.25%)에 이은 주요국 동반 긴축으로 2026 글로벌 매파 레짐 재확인. ECB 원문 미대조 [2차] (📄 Euronews [source](https://www.euronews.com/2026/12/17/lagarde-defends-ecb-rate-hike-but-warns-of-cloud-of-uncertainty) / ZeroHedge [source2](https://www.zerohedge.com/markets/ecb-hikes-275-expected-now-sees-inflation-above-target-until-2029-lagarde-leaves-2027))
 
 ## 🧬 Biotech (바이오)
 
@@ -232,6 +235,7 @@ total_headlines: 243
 - 📄 [Conference] AHA 2026 LBS / NEJM (2026-11-07) — "ZEUS ziltivekimab MACE HR 0.99(0.88–1.11) / Lp(a)HORIZON pelacarsen Lp(a) -77.7%에도 HR 1.02(0.90–1.15)" → IL-6·Lp(a) 대리지표 가설 이중 실패, NVO 심혈관 다각화 약화·siRNA Lp(a)(AMGN·LLY) 클래스 불확실성 ([source](https://www.hcplive.com/view/ziltivekimab-fails-to-reduce-cardiovascular-events-in-ascvd-and-ckd-zeus))
 - 📄 [Conference] ASH 2026 정규 초록 공개 (2026-11-04, 본회의 12/12~15 New Orleans) — "MonumenTAL-6 Tecvayli+Talvey 진행·사망 89%↓ / EXCALIBER-RRMM iberdomide mPFS 42 vs 20개월 / MANGROVE zanubrutinib+R 43%↓" → JNJ·BMY 골수종 프랜차이즈 연장 근거, late-breaking 12/7 ([source](https://www.curetoday.com/view/5-blood-cancer-studies-to-watch-at-ash-2026))
 - 📄 [Conference] ASH 2026 Late-Breaking Abstracts 6건 공개 (2026-12-07, Targeted Oncology; 발표 12/15 New Orleans) — LBA-1 CELESTIMO mosunetuzumab+레날리도마이드 R/R FL mPFS NR vs 41.1개월(HR 0.70)·CR 88.2% vs 64.0% / LBA-5 MagnetisMM-32 elranatamab 항CD38 노출 RRMM mPFS NR vs 11.4개월(HR 0.41) / LBA-2 HIBISCUS etavopivat SCD VOC 비율 0.73 / LBA-3 APOLLO bitopertin EPP → ROG(Lunsumio)·PFE(Elrexfio) 이중항체 조기 라인 확장 근거 ([source](https://www.targetedonc.com/view/ash-2026-late-breaking-abstracts-phase-3-results))
+- 📄 [Conference] ASH 2026 EXCALIBER-RRMM 3상 (2026-12-12 발표, 초록 110, The Lancet 동시게재) — "이베르도마이드+다라투무맙+덱사메타손(IberDd) vs DVd, 1~2개 선치료 재발/불응 다발골수종 800명 — mPFS 42.1개월 vs 19.7개월(진행·사망 위험 51%↓)" → 반응률 88% vs 80%·CR 46% vs 27%, 중증 이상반응 95% vs 76%·이베르도마이드 중단 10%·사망률 19% vs 17%. 선행 MRD 음성 CR(41% vs 21%)로 2026-08 FDA 가속승인 받은 BMS 경구 CELMoD의 PFS 확증 — 2차 라인 3제 백본 경쟁(이중특이항체 병용) 구도 변수. 12/12 회차 '차주 예상'(EXCALIBER 본발표) 실현, MonumenTAL-6 세부는 미대조 (📄 ASH/EurekAlert [source](https://www.eurekalert.org/news-releases/1155707))
 
 ### 규제
 
@@ -290,6 +294,7 @@ total_headlines: 243
 - 📄 [Policy] OCC GENIUS 최종규칙 완화 세부 (Davis Polk 2026-11-02 분석) — "일일유동성 하한 10%→5%, 주간유동성 30%·WAM 20일·$25B↑ 예금보험 요건 삭제, 이자 '반증 가능한 추정' 삭제(우회금지 유지)" → Fed(의견 11/30 마감)·FDIC 제안과 기준 분기, 감독 차익 위험 ([source](https://www.davispolk.com/insights/client-update/occ-finalizes-regulatory-framework-implement-genius-act))
 - 📄 [Policy] US Senate CLARITY Act 후속 (2026-11-30) — "9/15 cloture 49-50 부결 후 레임덕 진전 희박, 'The new Senate majority is still four votes short of the ordinary 60-vote cloture threshold'" → 2027 민주당 양원 장악(AP 상원 56-44)에도 초당 협상 필수, 스테이블코인 이자(리워드) 쟁점 미해소 — 2027 새 의회로 이월 ([source](https://crypto.news/the-clarity-act-faces-a-new-congress-after-its-49-50-senate-defeat/))
 - 📄 [Policy] GENIUS Act 최종규칙 OIRA 심사 진입 (2026-11-20 보도) — "FDIC 최종 건전성 규칙 11/16·FinCEN AML/제재 프레임워크 11/18 백악관(OIRA) 송부, OCC 최종규칙(10/21)과 함께 2027-01-18 발효일 고정" → 발행자 이자·수익 지급 금지 유지, 비준수 스테이블코인 제공 금지는 2028-07 — 발효 5주 전 3개 축(OCC·FDIC·FinCEN) 최종화 임박 [2차 단일 출처, OIRA 기록 미대조] ([source](https://www.latintimes.com/final-missing-pieces-americas-stablecoin-rulebook-have-arrived-white-house-601624))
+- 📄 [Policy] FDIC GENIUS Act 최종규칙 이사회 승인 (2026-12-10) — "FDIC 감독 은행·허가 결제 스테이블코인 발행자(PPSI) 발행 신청 절차 + 준비자산·상환·자본·리스크관리 건전성 기준 + 스테이블코인 수탁 요건" → OCC 10월 최종규칙과 대체로 일관. 이자 지급 금지 범위를 제안안보다 축소(반증 가능 추정 삭제), 준비금 예금의 보유자 패스스루 예금보험 불인정, 법적 '예금' 정의 충족 토큰화 예금은 일반 예금과 동일 취급. GENIUS Act 1/18 발효 전 OCC·FDIC 완료, 연준은 미최종화. 12/12 회차 [2차 단일 출처] OIRA 송부분의 실현 확인 — 연방관보 게재일은 미확인 (📄 ABA Banking Journal [source](https://bankingjournal.aba.com/2026/12/fdic-finalizes-its-genius-act-implementation-framework/))
 
 ## 🛡️ Defense (방산·항공)
 
@@ -361,6 +366,7 @@ total_headlines: 243
 - 📄 [White Paper] Adobe Analytics 사이버먼데이 실측 (2026-12-01) — "U.S. Cyber Monday Hits Record $15.6 Billion Online with AI Traffic to Retail Sites Up 91% YoY" → 사이버먼데이 $15.6B(+9.5%, 예측 $15.1B 상회·첫 $15B 돌파)·사이버위크 5일 $48.6B(+9.9%)·모바일 59.0%·BNPL $1.10B(사상 최고)·AI 유입 방문자 전환율 비AI 대비 +72%(전년 +17%) — 소비 견조 + AI 커머스 채널 매출 영향 실측 ([source](https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record))
 - 📄 [Filing] CrowdStrike Q3 FY2027 실적 + Zscaler 인수 (2026-11-23 발표, 분기종료 10-31) — "매출 $1.58B(+28%)·총 ARR $6.26B(+27%)·신규 ARR $419.2M(+58%, 사상 최대)·FCF $474.4M(+60%) — FY27 신규 ARR 성장 중간값 45%로 상향" → Zscaler 약 $43.9B 전량 주식 인수(1주당 CRWD 1.135주, 규제·주주 승인 조건) — 보안 SaaS 플랫폼 통합, 'SaaS 감속' 반례이자 주식 기반 대형 M&A 연쇄 신호 ([source](https://pulse2.com/crowdstrike-reports-record-arr-and-cash-flow-as-falcon-platform-adoption-accelerates/))
 - 📄 [Filing] Adobe Q4 FY2026 실적 (2026-12-09 발표, 회계연도 11/27 종료) — "Adobe delivered record FY26 revenue, exceeding our targets for revenue and EPS" → Q4 매출 $6.87B(+11%)·Non-GAAP EPS $6.38, FY26 매출 $26.64B(+12%), 총 ARR $28.10B — FY27 가이던스 매출 $27.90~28.10B(53주 포함, 시장 기대 ~$29.05B 하회)·기말 ARR +~3%로 둔화 → AI 대체 우려 재점화·시간외 하락 ([source](https://www.sec.gov/Archives/edgar/data/0000796343/000079634326000177/adbeex991q426.htm))
+- 📄 [Filing] Oracle Q2 FY2027 실적 (2026-12-14 발표, 분기종료 11-30) — "총매출 $22.1B(+38%)·클라우드 $14.3B(+80%)·OCI $10.0B(+146%)·RPO $638B(YoY +$115B)" → SaaS $4.3B(+10%)·소프트웨어 $5.6B(-4%), GAAP EPS $1.58·Non-GAAP $2.04(+33%). 분기 중 Google·Meta 등과 OCI 신규 계약 $42B. 영업현금흐름 $6.4B vs FCF -$24.4B, FY27 capex $90~95B 가이던스 유지. Q3 가이던스 매출 +36~40%(USD)·클라우드 +75~81%, FY27 매출 $90B+·Non-GAAP EPS $8.10+. 12/12 회차 '수요는 강한데 자금조달이 병목' 구도의 대표 사례 — 분기 FCF 적자 규모와 RPO 전분기 대비 추이(차주 verify)가 관전 포인트 (📄 Oracle IR [source](https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion))
 
 ---
 
@@ -401,6 +407,7 @@ total_headlines: 243
 - 📄 [Data] Adobe Analytics 홀리데이 온라인 프리시즌 (2026-11-25 발표) — "11/1~11/22 미국 온라인 지출 $82.5B+(+9.1% YoY, 기간 중 2일 $4B+ 돌파 — 블랙프라이데이 前 최초) / BFCM 전망: Black Friday $12.9B(+9.2%)·Thanksgiving $6.9B(+8.5%)·Cyber Monday $15.1B(+6.2%)·Cyber 5 합계 $47.5B(+7.4%)·시즌 전체(11/1~12/31) $275.1B / BNPL $6.1B(+6.5%)·AI 유입 트래픽 +127%" → 홀리데이 온라인 수요 두 자릿수 근접 성장, AI 쇼핑 어시스턴트 유입 급증(추수감사절 +159% 전망)이 신규 동인. 실측 BF·CM 집계는 차주 도래 — Walmart/Target/Home Depot Q3 실적과 함께 홀리데이 소비 관전 (📄 Digital Commerce 360/Adobe [source](https://www.digitalcommerce360.com/2026/11/25/adobe-online-holiday-spending-data/))
 - 📄 [Filing] 달러스토어 Q3 FY2026 (DLTR 2026-11-24 / DG 2026-12-03) — "DLTR 동일점 +4.6%·트래픽 +3.8%·관세 재투자 $103M로 영업이익 -10.1% / DG 동일점 +3.1%·6분기 연속 트래픽·EPS $1.49(+16.4%)·FY 가이던스 상향" → 가치 채널 트래픽 흡입 지속, 관세 환급 배분 전략 분화 ([source](https://www.sec.gov/Archives/edgar/data/0000935703/000093570326000136/ex991q3-26earningspressrel.htm))
 - 📄 [Filing] Costco 11월·Q1 FY2027 매출 (2026-12-02 발표) — "reported net sales of $26.45 billion for the retail month of November" → 11월 +11.9%, Q1(12주, 11/22 종료) 순매출 $74.36B(+12.7%), 동일점 전사 +11.0%(유가·환율 제외 +7.7%)·미국 +12.2%(+8.3%), 디지털 +19.6% — 가치형 대형 리테일 견조, 블프·사이버위크 실측과 정합 ([source](https://finviz.com/news/429396/costco-wholesale-corporation-reports-november-sales-results))
+- 📄 [Data] 美 11월 소매판매 속보 (2026-12-16, Census CB26-203) — "소매·외식 매출 $748.7B, 전월비 사실상 보합(±0.4%)·전년비 +6.2%(±0.7%)" → 10월 +0.2%→+0.3% 상향, 9~11월 누적 +6.6% YoY. 명목 소비는 연 6%대 증가 유지 — Adobe 홀리데이 온라인(11/25)·Costco 11월 +11.9%와 정합, 매파 금리 레짐에도 소비 탄탄. 업종별(주유소·컨트롤 그룹) 세부는 1차 표 미대조 — 차주 verify (📄 Census [source](https://www.census.gov/retail/sales.html))
 
 ---
 
@@ -428,6 +435,7 @@ total_headlines: 243
 
 - 📄 [Policy] STB UP–NS 합병 심사 (2026-11) — "Union Pacific–Norfolk Southern $85B 합병" → 美 첫 대륙횡단 단일노선(5만+ 마일·43개 주), 의견서 마감 2026-11-18·반론 2027-02-16, 목표 완료 2027 상반기 ([source](https://pulse2.com/stb-restarts-union-pacific-norfolk-southern-merger-review-and-sets-november-18-comment-deadline/amp/))
 - 📄 [Filing] Deere & Company FY2026 Q4 실적 (2026-11-25 발표) — "순이익(귀속) US$1.05B(-1% YoY)·희석 EPS $3.89(전년 $3.93)·전사 순매출·수익 $12.12B(-2%)·순매출 $10.51B — 부문: Production & Precision Ag -15% $4.02B(출하량 감소)·Small Ag & Turf +10% $2.70B·Construction & Forestry +12% $3.79B·Financial Services 순익 -11% $1.38B, FY2027 순이익 가이던스 $4.50~5.25B(일회성 연금정산 비현금비용 $0.25~0.40B 포함)" → 대형 농기계(large ag) 사이클 저점 통과 국면, CEO May '북미 주도 개선 초기 신호'. 직전기 실적엔 2026년 관세 환급 $383M 반영. 발표일 장전 DE -3.0%. 11/21 트래킹(Deere FY4Q ~11/26) 실현 (📄 RTTNews 실적 [source](https://www.rttnews.com/3717998/deere-q4-profit-revenue-edge-lower.aspx) / FY27 가이던스 [source2](https://www.rttnews.com/3717935/deere-initiates-fy27-net-income-outlook-update.aspx))
+- 📄 [Data] Fed G.17 산업생산·가동률 11월 (2026-12-16) — "Industrial production (IP) edged down 0.1 percent in November" → 10월 -0.4%(수정 없음), 제조 -0.2%(자동차 제외 -0.1%)·광업 +2.1%·유틸리티 -2.2%. 가동률 76.7%(1972~2025 장기평균 79.4% 대비 -2.7%p)·제조 가동률 77.1%. 내구재 제조 -0.6%(컴퓨터·전자, 자동차·부품 각 -1%+), 기업설비 -1.1%(정보처리 -2.1%), 전년비 +1.8%. 10월 내구재 기계류 수주 +1.8%(11/25)와 엇갈림 — 수주는 견조하나 생산은 둔화, 매파 금리 하 제조 사이클 약화 신호 (📄 Federal Reserve [source](https://www.federalreserve.gov/releases/g17/20261216/))
 
 ## 🚗 Auto / Mobility (자동차·EV·배터리)
 
@@ -457,6 +465,7 @@ total_headlines: 243
 
 - 📄 [Policy] CRS IN12545 (2026-05) — "Section 232 Automotive Tariffs: Issues for Congress" → 자동차 기본 25%, 일본·한국·EU 15%·영국 10%, USMCA 준수분 면제·미국 생산차 3.75% 오프셋, 2026 USMCA 재검토가 분기점 ([source](https://www.everycrsreport.com/files/2026-05-07_IN12545_15cb313066f38ab6fe31bc671402b9da40e9cb35.html))
 - 📄 [Policy] CPCA·CAAM 중국 10월 자동차 통계 + BYD 11월 판매 (2026-11-11 / 2026-12-01) — "승용 소매 165만 -27%(13개월 연속↓)·수출 92.8만 +69%(판매의 35%), NEV 수출 60.6만 +140%, BYD 1~11월 해외 +84.7% vs 내수 -25.5%" → 과잉설비의 수출 분출, 2027 수출 ~10% 둔화 전망·EU HEV/PHEV 연 35만대 상한 계획 ([source](https://www.yicaiglobal.com/news/chinas-car-sales-decline-for-eighth-straight-month-in-october-nev-adoption-hits-new-high) / [source2](https://www.electrive.com/2026/11/11/chinas-electric-car-exports-surge-by-140-per-cent/) / [source3](https://cnevpost.com/2026/12/01/byd-nev-sales-nov-2026/))
+- 📄 [Data] CPCA 중국 11월 승용차 확정 통계 (2026-12-08) — "승용 소매 171.7만 -22.9% YoY(+4.2% MoM)·NEV 소매 124.6만 -5.8%·NEV 소매 침투율 72.6%(사상 첫 70% 돌파, +13.2%p YoY)" → BEV 89.9만 +8.2% vs PHEV 21.9만 -41.1%·EREV 12.8만 +6.3%. NEV 도매 188.2만 사상 최대(+10.1%, 도매 침투율 70.0%), NEV 수출 55.0만 +93.5%(승용 수출의 62.3%). 1~11월 NEV 수출 502.1만 +133.6% vs 승용 소매 누계 1,670만 -22.4%. CPCA는 12월도 큰 폭 YoY 감소 전망 — 10월 회차 '내수 위축·수출 분출' 구도 지속. 12/12 회차 미수집분 catch-up (📄 CnEVPost/CPCA [source](https://cnevpost.com/2026/12/08/china-nev-retail-penetration-tops-70-first-time/))
 
 ## 보존 룰 (12주 슬라이딩 윈도우)
 
@@ -466,25 +475,25 @@ total_headlines: 243
   - capex.md / industry KB 의 thesis 와 연결됨
   - 사용자가 명시적으로 표시 (`[KEEP]` 태그 부착)
 
-## 차주 갱신 예상 항목 (2026-12-12 트래킹)
+## 차주 갱신 예상 항목 (2026-12-19 트래킹)
 
-- **반도체**: ★Micron FQ1 FY27 실적(12월 중순 예정·일자 확인 필요) — HBM4 출하·2027 LTA 가격·DRAM 계약가 둔화(TrendForce 11/27) 교차★, TSMC 12월 매출(1/10)·4Q 실적(1월 중순), 삼성·SK하이닉스 16-Hi HBM4 고객 퀄, Broadcom XPU 후속(고객별 램프), arXiv cs.AR 메모리 preprint
-- **에너지**: ★IEA OMR 12월판(12/11~15 일정 표기 불일치 — 확인 후 등재)·OPEC MOMR 12월판(2027 수요 +2.55 mb/d 유지 여부)★, EIA Weekly, WTI 4개월 저점·지정학 프리미엄 축소(이스라엘 정부 교체·하원 이란 전쟁권한 결의) 지속 여부
-- **매크로**: FOMC 12/9 SEP(점도표) 1차 PDF 대조, ECB·BOE·BOJ 12월 회의(일정 확인 필요), 美 11월 소매판매·산업생산, 1/27 FOMC 전 연준 발언. 매크로는 FRED·1차 발표문 대조 후 2026 발행분만 등재(가드 유지)
-- **바이오**: ★ASH 2026 LBA 실발표(12/15) — CELESTIMO·MagnetisMM-32 OS/안전성 세부, 정규 초록 MonumenTAL-6·EXCALIBER 본발표★, FDA 12월 novel 승인, JPM 헬스케어 컨퍼런스(1월 둘째 주) 프리뷰
-- **핀테크**: ★FDIC 최종 건전성 규칙·FinCEN AML/제재 규칙 OIRA 통과 후 연방관보 게재(발효 2027-01-18 전)★ — 이번 회차 2차 단일 출처 등재분 1차(Federal Register·FDIC 보도자료) verify, Fed 은행 발행 스테이블코인 준비금·자본 규칙 최종화
-- **방산**: ★FY27 NDAA 최종 조정안 양원 본회의 표결(12/31 재인가 기한)·대통령 서명★, FY27 국방 세출·CR, Golden Dome 배분, CSIS·RUSI 탄약 재고 후속
-- **테크플랫폼**: ★Oracle Q2 FY27 실적(12월 중순 예정 — 이번 주 미발표 확인)★ — RPO·OCI 성장·capex 자금조달(Nscale 사건 이후 AI 인프라 신용 우려 교차), Accenture FQ1, Adobe FY27 ARR +3% 가이던스 후속 반응
-- **소비재**: Nike Q2 FY27·FedEx Q2 FY27·General Mills(일정 확인 필요), NRF 홀리데이 중간 실측, Costco 12월 매출(1월 초), K자형 분화
-- **산업재**: 美 11월 산업생산·12월 지역 연은 제조업(엠파이어·필라델피아), 12월 ISM 제조업(1/2), FedEx 물동량, Census 11월 내구재(12월 말)
-- **자동차**: ★CPCA 11월 중국 승용 통계(이번 주 미수집)·BYD 12월 판매(1/1)★, Tesla Q4 인도(1/2)·무감독 로보택시 추가 도시, 美 12월 판매(Cox 1월 초)
+- **반도체**: Micron FQ1 후속(총마진 87% 지속성·FQ2 $68.0B 가이던스 대비 메모리 계약가 흐름), ★삼성전자 4Q 잠정실적(1월 초)·TSMC 12월 매출(1/10)·4Q 실적(1월 중순)★, TrendForce 1Q27 DRAM/HBM 계약가 전망, 삼성·SK하이닉스 HBM4 고객 퀄, arXiv cs.AR 메모리 preprint
+- **에너지**: OPEC MOMR 12월판(이번 회차 미확인 — 발표 여부·2027 수요 전망 대조), IEA OMR 1월판·EIA STEO 1월판(1월 중순), EIA Weekly, IEA '잉여 2.5 mb/d 축소 vs Brent $86대 하락' 괴리 해소 여부, 걸프 수출·러시아 감산 추이
+- **매크로**: ★BOJ 12/17~18 회의 결과 1차(boj.or.jp) 대조 — 이번 회차 결과 미확인(사전 예상 1.25→1.5% 인상)★, BOE 12월 회의(일정 확인 필요), FOMC 12/9 의사록(12월 말~1월 초)·SEP 점도표 1차 PDF, 美 11월 PCE·3Q GDP 확정치(일정 확인 필요), ECB 1차 보도자료 대조. 매크로는 FRED·1차 발표문 대조 후 2026 발행분만 등재(가드 유지)
+- **바이오**: ASH 2026 MonumenTAL-6·MagnetisMM-5 1차 초록 대조, ★JPM 헬스케어 컨퍼런스(1월 둘째 주) 가이던스·M&A★, FDA 12월 novel 승인 집계, 1월 PDUFA 캘린더
+- **핀테크**: ★GENIUS Act 1/18 발효 — 연준 최종규칙·FDIC 규칙 연방관보 게재·FinCEN AML/제재 규칙★, OCC·FDIC 신청 접수 개시 여부, 스테이블코인 시총 추이
+- **방산**: ★FY27 NDAA 상원 본회의 표결·대통령 서명(이번 회차 출처 상충으로 미등재 — Congress.gov 1차 확인 필요)★, FY27 국방 세출·CR 연장, Golden Dome 배분, CSIS·RUSI 탄약 재고 후속
+- **테크플랫폼**: Oracle RPO 전분기 대비 추이(2차 보도 $664B→$638B 감소 — 10-Q 1차 대조)·FCF 적자 자금조달, Accenture FQ1 FY27(이번 회차 미확인), CES 2027(1월 초) AI PC·에이전트 발표, 빅테크 4Q capex 가이던스 사전 신호
+- **소비재**: ★Nike Q2 FY27(12월 중순 발표 예정이었으나 이번 회차 결과 미확인)·General Mills Q2★, 美 11월 소매판매 업종별 세부(주유소·컨트롤 그룹) 1차 대조, NRF 홀리데이 최종 실측(1월), Costco 12월 매출(1월 초)
+- **산업재**: FedEx Q2 FY27(이번 회차 결과 미확인 — 1차 IR 대조), Census 11월 내구재(12월 말), 12월 ISM 제조업(1월 초), 지역 연은 12월 제조업 지수
+- **자동차**: ★BYD 12월·연간 판매(1/1)·Tesla Q4 인도(1월 초)★, CPCA 12월 속보·2026 연간 통계, 美 12월·연간 판매(Cox 1월 초), EU 하이브리드 수입 상한 후속
 
-## 폴백/미수집 (2026-12-12 회차)
+## 폴백/미수집 (2026-12-19 회차)
 
-- WebSearch 정상 바인딩 — **메인 중앙 수집** 방식(스케줄 슬롯 서브에이전트 WebSearch 미바인딩·maxTurns 리스크 회피, 11/14·11/21·11/28 회차와 동일). web-fetch 에이전트 4기로 1차 공시/IR/정부 발표문 WebFetch 교차 인증. 윈도우 12/06~12/12 (+12/5 월간 회차 이후 미등재 12/2~12/3 발표분 2건 소급: ISM 서비스·Costco).
-- **수집 헤드라인(10건)**: ① TSMC 11월 매출(12/10, SEC 6-K WebFetch) — 반도체, ② Broadcom Q4 FY26(12/09, SEC 8-K Ex.99.1 WebFetch) — 반도체, ③ EIA STEO 12월판(12/08, EIA 보도자료 WebFetch) — 에너지, ④ ISM 서비스 PMI 11월(12/03, Logistics Management WebFetch — ISM 원문 SSO 로그인 리다이렉트로 1차 미대조) — 매크로, ⑤ FOMC 성명(12/09, federalreserve.gov WebFetch) — 매크로, ⑥ ASH 2026 LBA 6건(12/07, Targeted Oncology WebFetch) — 바이오, ⑦ GENIUS 최종규칙 OIRA 송부(11/20 보도, Latin Times WebFetch — 2차 단일 출처) — 핀테크, ⑧ FY27 NDAA 최종 조정안(12/09, The Defense Post WebFetch) — 방산, ⑨ Adobe Q4 FY26(12/09, SEC 8-K Ex.99.1 WebFetch) — 테크플랫폼, ⑩ Costco 11월·Q1 FY27 매출(12/02, Finviz 재게재 GlobeNewswire WebFetch) — 소비재.
-- **금주 핵심**: ① AI 인프라 칩 수요는 여전히 가속 — Broadcom AI $22.3B(+245%)·Q1 가이던스 $26.0B, TSMC 11월 +63.5% YoY. 반면 같은 주 Nscale 공사 축소·KOSPI −5.36%(12/11)로 '수요는 강한데 자금조달이 병목' 구도가 부각. ② Fed 12/9 만장일치 25bp 인상(4.00~4.25%) — 2026 매파 레짐 재확인, 10월 반대 2인(인상 선호)이 전원 합류. ③ 소프트웨어 분화 — Adobe FY27 매출·ARR 가이던스 하회(AI 대체 우려) vs 칩 공급망 호조. ④ 유가 — EIA 12월판 2027 Brent $85(재고 빌드), 12/3 확정이라 이번 주 WTI 급락 미반영. ⑤ 방산 — NDAA $1.141T 최종안, 조선 $60B·탄약 다년계약, 이란 전쟁 제한 조항 제외로 하원 통과 변수.
-- **매크로 가드**: '시뮬 2026 vs real-world 2025 오염' 프레임은 2026-11-25 폐기 — FRED·1차 발표문 대조 + 발행연도 확인 원칙 적용. FOMC 검색 결과에 2025-12 인하 기사 다수 혼입 → 2026-12-09 federalreserve.gov 원문만 인용, 2025 자료 배제. 점도표(2027 중위 4.6%)는 보도치로 SEP 1차 미대조 — 차주 verify.
-- **미수집/이월**: **산업재**(이번 주 신규 1차 지표 없음 — ISM 제조·M3는 12/5 월간 회차 등재), **자동차**(CPCA 11월 중국 통계·Tesla 이번 주 확정 이벤트 미확인, 검색 결과 날짜 불명확분 배제). **Oracle Q2 FY27**(12월 중순 예정, 이번 주 미발표 — FY26 Q2 2025 기사만 검색됨, 배제), **IEA OMR 12월**·**OPEC MOMR 12월**(본문 미확인 — 차주), **Costco Q1 FY27 손익**(매출만 확인, EPS 미발표·미확인).
-- **교차검증 현황**: TSMC·Broadcom·Adobe는 SEC EDGAR 원문 수치 대조(Constellation '칩 매출 +254%' 2차 표기 오류 → 1차 반도체 솔루션 +140%·AI +245%로 교정). FOMC·EIA는 정부 원문. ISM·NDAA·ASH·Costco는 2차 매체 원문(각 1차 출처 인용 구조). 핀테크 OIRA 송부는 단일 2차 출처 — 1차 대조 전 [2차 단일 출처] 마커 유지. Costco 동일점은 Finviz 표 깨짐으로 열 순서 매핑(12주 열 사용) — 차주 IR 원문 대조 권장.
-- 12주 슬라이딩(84일=2026-09-19 이전): thesis 앵커·활성 인용가치 유지 — KB '무리하게 정리하지 말 것' 원칙 준수. 정기 정리는 월간 L2 승격·분기 verify(Mode E, 1월 첫째 주 토 분기 회차)로 이관, 이번 회차 삭제 0건.
+- WebSearch 정상 바인딩 — **메인 중앙 수집** 방식(스케줄 슬롯 서브에이전트 WebSearch 미바인딩·maxTurns 리스크 회피, 11/14·11/21·11/28·12/12 회차와 동일). web-fetch 에이전트 4기로 1차 공시/IR/정부 발표문 WebFetch 교차 인증. 윈도우 12/13~12/19 (+직전 회차 미수집 catch-up 12/8~12/12 발표분 4건: CPCA·IEA·FDIC·ASH 본발표).
+- **수집 헤드라인(9건)**: ① Micron FQ1 FY27(12/17, SEC 8-K Ex.99.1 WebFetch) — 반도체, ② IEA OMR 12월판(12/11, Euronews WebFetch — IEA 원문 403) — 에너지, ③ ECB 12/17 인상(Euronews·ZeroHedge WebFetch — ECB 원문 미대조) — 매크로, ④ ASH 2026 EXCALIBER-RRMM(12/12, ASH/EurekAlert 보도자료 WebFetch) — 바이오, ⑤ FDIC GENIUS 최종규칙(12/10, ABA Banking Journal WebFetch) — 핀테크, ⑥ Oracle Q2 FY27(12/14, Oracle IR WebFetch) — 테크플랫폼, ⑦ 美 11월 소매판매(12/16, census.gov WebFetch) — 소비재, ⑧ Fed G.17 11월(12/16, federalreserve.gov WebFetch) — 산업재, ⑨ CPCA 11월(12/08, CnEVPost WebFetch) — 자동차.
+- **금주 핵심**: ① AI 메모리 초호황 지속 — Micron 매출 $63.6B·총마진 87%·FQ2 $68.0B 가이던스. ② AI 인프라 자금조달 부담 가시화 — Oracle OCI +146%·RPO $638B에도 분기 FCF -$24.4B, capex $90~95B 유지. ③ 글로벌 긴축 동조 — 연준(12/9)에 이어 ECB 12/17 예금금리 2.75%(연 3회 인상), 유로존 물가 목표 복귀 2029로 후퇴. ④ 美 실물 분화 — 소매판매 전년비 +6.2%(명목 견조) vs 산업생산 -0.1%·가동률 76.7%(제조 약화). ⑤ 원유 — IEA 2027 공급 1.3 mb/d 하향·잉여 2.5 mb/d로 축소에도 Brent $86대. ⑥ 중국 자동차 — NEV 소매 침투율 72.6% 첫 70% 돌파, 내수 -22.9% vs NEV 수출 +93.5%.
+- **매크로 가드**: '시뮬 2026 vs real-world 2025 오염' 프레임은 2026-11-25 폐기 — 1차 발표문 대조 + 발행연도 확인 원칙 적용. ECB·BOJ 검색 결과에 2025-12 회의 기사 다수 혼입 → 2026-12-17 보도만 인용, 2025 자료 배제. BOJ 12/18 결과는 2026년 보도 미확인으로 미등재(차주 1차 대조).
+- **미수집/이월**: **방산**(FY27 NDAA 상원 표결 — 검색 결과가 '상원 통과'(FY26 기사 혼입)·'클로처 실패/미통과'(비공식 트래커)로 상충, 1차 미확인으로 배제), **BOJ 12월 결정**(결과 보도 미확인), **Nike Q2 FY27·FedEx Q2 FY27·Accenture FQ1**(이번 회차 검색에서 FY26 결과만 확인되거나 회계기간 표기 불일치 — 배제), **OPEC MOMR 12월**(미검색). Oracle RPO 전분기 $664B 비교는 2차 보도만(1차 미기재) — 본문 미반영, 차주 verify.
+- **교차검증 현황**: Micron·Oracle은 SEC 8-K/IR 원문 수치 대조(Micron 사업부별 매출·가이던스 포함, Oracle 본문 일부는 페이지 절단으로 capex 분기치 미확인 → 미반영). 소매판매·산업생산은 정부 원문. IEA·ECB는 2차 매체(각 1차 출처 인용 구조)로 [2차] 표기. ASH는 학회 보도자료, FDIC는 ABA 업계지(연방관보 게재일 미확인). CPCA는 CnEVPost 확정치(12/3 속보치 대비 상향 확정분 사용).
+- 12주 슬라이딩(84일=2026-09-26 이전): thesis 앵커·활성 인용가치 유지 — KB '무리하게 정리하지 말 것' 원칙 준수. 정기 정리는 분기 verify(Mode E, 2027-01 첫째 주 토 분기 회차)로 이관, 이번 회차 삭제 0건.
