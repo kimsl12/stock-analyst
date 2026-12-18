@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>노바티스(NVS) — 재분석 v26 (이전 비교 미포함) (NVS) 종합 분석</title>
+<style>
+/* ===== JW Research 통합 디자인 시스템 v1 (2026-06-11) =====
+   reference/briefing_css.html 과 동일 토큰 — 두 파일이 같은 팔레트·타이포를 공유한다.
+   변수명·클래스명은 검증 게이트(검증 4)·명세 호환을 위해 보존. */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+:root{--bg:#0A1118;--card:#121B26;--card2:#0E151E;--text:#E9EDF3;--sub:#93A1B3;--border:#22303F;
+--up:#2FBF71;--down:#F4576A;--warning:#E5A43B;--highlight:#5B9DFF;--neutral:#8B97A5;
+--debate:#9D7BFF;--contrarian:#F08C4A;
+--buy:var(--up);--sell:var(--down);--warn:var(--warning);--blue:var(--highlight)}
+[data-theme="light"]{--bg:#F3F5F9;--card:#FFFFFF;--card2:#F7F9FC;--text:#19222E;--sub:#5C6878;--border:#D9E1EA;
+--up:#15803D;--down:#CE2F40;--warning:#A16207;--highlight:#1D6FE0;--neutral:#5C6878;
+--debate:#6644CC;--contrarian:#C2571F}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif;padding:20px 18px 28px;max-width:920px;margin:0 auto;font-size:15.5px;line-height:1.66;transition:background .3s,color .3s;-webkit-font-smoothing:antialiased}
+/* 마스트헤드 — 리서치 노트 스타일 (좌측 정렬 + 액센트 룰) */
+.header{text-align:left;padding:26px 0 18px;border-bottom:1px solid var(--border);margin-bottom:22px;position:relative}
+.header::after{content:"";position:absolute;left:0;bottom:-1px;width:64px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--highlight),transparent)}
+.header h1{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-bottom:6px}
+.meta{color:var(--sub);font-size:13.5px;letter-spacing:.01em}
+.badge{display:inline-block;padding:4px 12px;border-radius:7px;font-size:12.5px;font-weight:700;margin:6px 6px 0 0;letter-spacing:.02em;border:1px solid transparent}
+.b-buy{background:color-mix(in srgb,var(--buy) 13%,transparent);color:var(--buy);border-color:color-mix(in srgb,var(--buy) 35%,transparent)}
+.b-sell{background:color-mix(in srgb,var(--sell) 13%,transparent);color:var(--sell);border-color:color-mix(in srgb,var(--sell) 35%,transparent)}
+.b-hold{background:color-mix(in srgb,var(--warn) 13%,transparent);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.b-score{background:color-mix(in srgb,var(--blue) 11%,transparent);color:var(--blue);border-color:color-mix(in srgb,var(--blue) 30%,transparent)}
+/* 섹션 카드 */
+.sec{background:var(--card);border-radius:12px;padding:22px 24px;margin-bottom:16px;border:1px solid var(--border)}
+.sec h2{font-size:16.5px;font-weight:750;letter-spacing:-.01em;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px}
+.sec h2::before{content:"";width:3.5px;height:15px;border-radius:2px;background:var(--highlight);flex:none}
+.sec h3{font-size:14.5px;font-weight:700;color:var(--highlight);margin:16px 0 8px}
+/* KPI 그리드 */
+.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.ki{background:var(--card2);padding:12px 14px;border-radius:9px;text-align:left;border:1px solid var(--border)}
+.ki .kl{font-size:11.5px;color:var(--sub);margin-bottom:3px;letter-spacing:.04em}
+.ki .kv{font-size:19px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.up{color:var(--buy)}.dn{color:var(--sell)}.nt{color:var(--warn)}
+/* 표 — 금융 데이터 표준 (소형 대문자 헤더 + tabular 숫자) */
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{background:transparent;padding:8px 10px;text-align:left;font-weight:650;font-size:12px;color:var(--sub);letter-spacing:.05em;border-bottom:1.5px solid var(--border)}
+td{padding:8px 10px;border-bottom:1px solid color-mix(in srgb,var(--border) 55%,transparent)}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--text) 2.5%,transparent)}
+tr:hover{background:color-mix(in srgb,var(--highlight) 7%,transparent)}
+.tbl-fold summary{cursor:pointer;color:var(--sub);font-size:13px;padding:4px 0}
+.tbl-fold summary:hover{color:var(--highlight)}
+/* 손절/목표 카드 */
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.sb,.tb{padding:16px;border-radius:10px;text-align:center}
+.sb{background:color-mix(in srgb,var(--sell) 7%,transparent);border:1px solid color-mix(in srgb,var(--sell) 40%,transparent)}
+.tb{background:color-mix(in srgb,var(--buy) 7%,transparent);border:1px solid color-mix(in srgb,var(--buy) 40%,transparent)}
+.sb .sp{font-size:22px;font-weight:800;color:var(--sell);font-variant-numeric:tabular-nums}
+.tb .tp{font-size:22px;font-weight:800;color:var(--buy);font-variant-numeric:tabular-nums}
+.sl{font-size:11.5px;color:var(--sub);letter-spacing:.04em}
+.cb{margin:14px 0;text-align:center}
+.mw{display:inline-block;padding:4px 10px;border-radius:7px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--buy) 14%,transparent);color:var(--buy)}
+.mn{display:inline-block;padding:4px 10px;border-radius:7px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+/* 리스크 아이템 */
+.ri{padding:10px 14px;margin:7px 0;border-radius:0 8px 8px 0;border-left:3px solid var(--warn);background:var(--card2)}
+.rh{border-left-color:var(--sell);background:color-mix(in srgb,var(--sell) 5%,transparent)}
+.rm{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 5%,transparent)}
+.rl{border-left-color:var(--buy);background:color-mix(in srgb,var(--buy) 5%,transparent)}
+.disc{font-size:12px;color:var(--sub);text-align:center;padding:20px;margin-top:20px;border-top:1px solid var(--border)}
+/* 푸터·카드류 — 통합 토큰 기반 (테마는 color-mix 가 자동 처리) */
+.footer{margin-top:24px;padding:18px 20px;background:var(--card);border-radius:12px;border:1px solid var(--border)}
+.footer h3{color:var(--highlight);margin-bottom:10px;font-size:15px;font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.footer table{font-size:13px}
+.footer code{background:color-mix(in srgb,var(--text) 7%,transparent);padding:2px 8px;border-radius:4px;color:var(--warning)}
+.disclaimer{margin-top:20px;padding:14px 16px;border-top:1px solid var(--border);color:var(--sub);font-size:12px;line-height:1.6}
+.disclaimer h4{color:var(--warning);margin-bottom:6px;font-size:13px}
+.disclaimer ul{padding-left:18px}
+.disclaimer li{margin:3px 0}
+.debate-card{background:color-mix(in srgb,var(--debate) 6%,transparent);border:1px solid color-mix(in srgb,var(--debate) 22%,transparent);border-left:4px solid var(--debate);border-radius:0 10px 10px 0;padding:15px 18px;margin:14px 0}
+.debate-card .card-title{color:var(--debate);font-weight:750;margin-bottom:8px;font-size:13px;letter-spacing:.05em}
+.contrarian-card{background:color-mix(in srgb,var(--contrarian) 6%,transparent);border:1px solid color-mix(in srgb,var(--contrarian) 22%,transparent);border-left:4px solid var(--contrarian);border-radius:0 10px 10px 0;padding:15px 18px;margin:14px 0}
+.contrarian-card .card-title{color:var(--contrarian);font-weight:750;margin-bottom:8px;font-size:13px;letter-spacing:.05em}
+.strong-buy{background:color-mix(in srgb,var(--buy) 7%,transparent);border:1px solid color-mix(in srgb,var(--buy) 45%,transparent);border-left:4px solid var(--buy);border-radius:8px;padding:15px 18px;margin:12px 0}
+.strong-buy h4{color:var(--buy);font-size:15.5px;margin-bottom:8px}
+.strong-buy h4::before{content:"🟢 "}
+.strong-sell{background:color-mix(in srgb,var(--sell) 7%,transparent);border:1px solid color-mix(in srgb,var(--sell) 45%,transparent);border-left:4px solid var(--sell);border-radius:8px;padding:15px 18px;margin:12px 0}
+.strong-sell h4{color:var(--sell);font-size:15.5px;margin-bottom:8px}
+.strong-sell h4::before{content:"🔴 "}
+.dl-bar{position:sticky;top:0;z-index:99;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;justify-content:flex-end;gap:8px;margin:-20px -18px 18px}
+.dl-btn{background:var(--blue);color:#fff;border:none;padding:6px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.dl-btn:hover{opacity:0.85}
+.dl-btn svg{width:14px;height:14px;fill:currentColor}
+.theme-toggle{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text);border:1px solid var(--border);padding:6px 14px;border-radius:8px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.theme-toggle:hover{border-color:var(--highlight)}
+.cmd-guide{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:20px}
+.cmd-guide h2{font-size:15px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);color:var(--blue)}
+.cmd-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.cmd-item{background:var(--card2);padding:8px 10px;border-radius:6px;font-size:12px;border:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+.cmd-item code{color:var(--blue);font-weight:600;font-size:12px}
+.cmd-item span{color:var(--sub);display:block;margin-top:2px}
+/* 리스크 히트맵 셀 — 다크 */
+.hm-ll{fill:rgba(63,185,80,0.13)}.hm-mm{fill:rgba(210,153,34,0.16)}.hm-mh{fill:rgba(248,81,73,0.16)}.hm-hh{fill:rgba(248,81,73,0.28)}
+/* 리스크 히트맵 셀 — 라이트 (opacity 강화) */
+[data-theme="light"] .hm-ll{fill:rgba(0,160,80,0.22)}
+[data-theme="light"] .hm-mm{fill:rgba(180,100,0,0.22)}
+[data-theme="light"] .hm-mh{fill:rgba(200,30,30,0.22)}
+[data-theme="light"] .hm-hh{fill:rgba(200,30,30,0.38)}
+/* 라이트 모드 SVG 범용 보정 */
+[data-theme="light"] .radar-fill{fill:rgba(13,124,102,0.18)}
+@media print{.dl-bar{display:none}.cmd-guide{display:none}}
+@media(max-width:600px){.kg{grid-template-columns:repeat(2,1fr)}.sc{grid-template-columns:1fr}.cmd-grid{grid-template-columns:1fr 1fr}body{padding:10px;font-size:15px}.header h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="dl-bar"><button class="theme-toggle" onclick="toggleTheme()" title="라이트/다크 모드"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4C13.92 3.04 13.46 3 13 3h-1z"/></svg><span id="theme-label">라이트</span></button><button class="dl-btn" onclick="downloadReport()" title="HTML 다운로드"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18v12.17l3.59-3.58L17 12l-5 5-5-5 1.41-1.41L12 14.17V2z"/></svg>다운로드</button><button class="dl-btn" style="background:var(--border)" onclick="window.print()" title="PDF 인쇄"><svg viewBox="0 0 24 24"><path d="M19 8h-1V3H6v5H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zM8 5h8v3H8V5zm8 14H8v-4h8v4zm2-4v-2H6v2H4v-4c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v4h-2z"/></svg>PDF</button></div>
+<div class="header"><h1>노바티스(NVS) — 재분석 v26 (이전 비교 미포함) (NVS)</h1><div class="meta">주식 종합 분석 리포트 | 2026-12-19</div><div style="margin-top:8px"><span class="badge b-buy">매수</span> <span class="badge b-score">65/100</span></div></div>
+<div class="sec" style="border-left:4px solid var(--highlight,#58a6ff);padding:18px 20px;margin-bottom:14px"><div style="font-size:12px;color:var(--sub);font-weight:700;letter-spacing:.5px">투자 논지</div><div style="font-size:18px;font-weight:800;line-height:1.45;margin:6px 0 10px 0">노바티스는 조정 이익 체력과 저변동 방어 성격을 갖췄으나, 특허 만료·의견 하향·고금리로 재평가 여력이 제한돼 배당 포함 연 8% 안팎의 완만한 수익이 기대되는 매수 구간 하단 종목이다.</div><div style="display:flex;gap:10px;margin:7px 0;align-items:baseline"><div style="flex:none;min-width:96px;font-size:12px;color:var(--sub);font-weight:700">반증 조건</div><div style="font-size:14px" style="color:#f5a623">2027-02-03 실적에서 2027 가이던스가 EPS $9.95 추정을 5% 이상 밑돌거나, 회계 비용이 반복성으로 확인되거나, 주가가 52주 저점 $134.82를 종가로 이탈하는 경우.</div></div></div>
+<div class="sec"><h2>핵심 지표</h2><div class="kg"><div class="ki"><div class="kl">현재가</div><div class="kv">$149.72</div></div><div class="ki"><div class="kl">시가총액</div><div class="kv">$282.8B</div></div><div class="ki"><div class="kl">PER</div><div class="kv">trailing 28.6 / fwd 15.1</div></div><div class="ki"><div class="kl">52주 범위</div><div class="kv">$134.82~$170.46</div></div><div class="ki"><div class="kl">배당수익률</div><div class="kv">3.17% (연 $4.74)</div></div><div class="ki"><div class="kl">FCF(TTM)</div><div class="kv">$11.3B · 수익률 약 4.0%</div></div><div class="ki"><div class="kl">순부채/EBITDA</div><div class="kv">약 1.6배</div></div><div class="ki"><div class="kl">영업이익률</div><div class="kv">34.0%</div></div><div class="ki"><div class="kl">베타</div><div class="kv">0.47</div></div><div class="ki"><div class="kl">다음 실적</div><div class="kv">2027-02-03</div></div></div></div>
+<div class="sec"><h2>손절/목표가 (ATR 기반)</h2><div class="sc"><div class="sb"><div class="sl">손절가 (ATR 2x)</div><div class="sp">$145.06</div><div class="dn" style="font-size:13px">-3.1%</div></div><div class="tb"><div class="sl">목표가 (R:R 1:2)</div><div class="tp">$157.00</div><div class="up" style="font-size:13px">+4.9%</div></div></div><div class="cb"><svg viewBox="0 0 380 85" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:380px;"><rect x="30" y="30" width="320" height="16" fill="var(--border)" rx="8"/><rect x="122" y="30" width="107" height="16" fill="rgba(66,165,245,0.15)" rx="8"/><line x1="122" y1="26" x2="122" y2="50" stroke="var(--sell)" stroke-width="2"/><text x="122" y="22" fill="var(--sell)" font-size="10" text-anchor="middle">$145</text><line x1="164" y1="24" x2="164" y2="52" stroke="var(--text)" stroke-width="3"/><text x="164" y="66" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">$150</text><line x1="229" y1="26" x2="229" y2="50" stroke="var(--buy)" stroke-width="2"/><text x="229" y="22" fill="var(--buy)" font-size="10" text-anchor="middle">$157</text><text x="30" y="80" fill="var(--sub)" font-size="9">52주 저: $135</text><text x="350" y="80" fill="var(--sub)" font-size="9" text-anchor="end">52주 고: $170</text></svg></div><p style="color:var(--sub);font-size:13px;text-align:center">ATR(14): $2.33 | R:R 1:2</p></div>
+<div class="sec"><h2>핵심 요약</h2><p>노바티스는 조정 기준 이익 체력이 견조하다. 최근 2개 분기 조정 EPS가 예상치를 +12.2%, +9.7% 상회했고 영업이익률 34.0%·ROE 24.3%를 유지한다. 2027 회계연도 추정 EPS $9.95 기준 PER 15.1배, 배당수익률 3.17%로 대형 제약 평균 부근에서 거래된다. 다만 주가는 50·200일선 아래이고, 최근 90일 증권사 의견 변경 2건이 모두 하향이며, 2026-09 분기 회계 이익이 원인 미확인의 대형 비용으로 급감했다. 종합 점수 65점으로 매수 구간 하단, 12개월 목표주가 $157(+4.9%, 배당 포함 기대 총수익 약 8%). 분할 접근과 2027-02-03 실적 확인을 권한다.</p></div>
+<div class="sec"><h2>스코어카드</h2><div class="cb"><svg viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:280px;"><polygon points="140.0,100.0 169.4,109.5 187.6,134.5 187.6,165.5 169.4,190.5 140.0,200.0 110.6,190.5 92.4,165.5 92.4,134.5 110.6,109.5" fill="none" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="3,3"/><polygon points="140.0,50.0 198.8,69.1 235.1,119.1 235.1,180.9 198.8,230.9 140.0,250.0 81.2,230.9 44.9,180.9 44.9,119.1 81.2,69.1" fill="none" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="3,3"/><polygon points="140.0,50.0 198.8,69.1 235.1,119.1 235.1,180.9 198.8,230.9 140.0,250.0 81.2,230.9 44.9,180.9 44.9,119.1 81.2,69.1" fill="none" stroke="var(--border)" stroke-width="1"/><polygon class="radar-fill" points="140.0,70.0 172.3,105.5 211.3,126.8 201.8,170.1 178.2,202.6 140.0,195.0 101.8,202.6 78.2,170.1 73.4,128.4 107.7,105.5" fill="rgba(38,166,154,0.22)" stroke="var(--buy)" stroke-width="2"/><line x1="140" y1="150" x2="140.0" y2="50.0" stroke="var(--border)" stroke-width="0.5"/><text x="140.0" y="25.0" fill="var(--sub)" font-size="11" text-anchor="middle" dominant-baseline="middle">경제적 해자</text><circle cx="140.0" cy="70.0" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="198.8" y2="69.1" stroke="var(--border)" stroke-width="0.5"/><text x="213.5" y="48.9" fill="var(--sub)" font-size="11" text-anchor="start" dominant-baseline="middle">성장성</text><circle cx="172.3" cy="105.5" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="235.1" y2="119.1" stroke="var(--border)" stroke-width="0.5"/><text x="258.9" y="111.4" fill="var(--sub)" font-size="11" text-anchor="start" dominant-baseline="middle">수익성</text><circle cx="211.3" cy="126.8" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="235.1" y2="180.9" stroke="var(--border)" stroke-width="0.5"/><text x="258.9" y="188.6" fill="var(--sub)" font-size="11" text-anchor="start" dominant-baseline="middle">재무 건전성</text><circle cx="201.8" cy="170.1" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="198.8" y2="230.9" stroke="var(--border)" stroke-width="0.5"/><text x="213.5" y="251.1" fill="var(--sub)" font-size="11" text-anchor="start" dominant-baseline="middle">밸류에이션</text><circle cx="178.2" cy="202.6" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="140.0" y2="250.0" stroke="var(--border)" stroke-width="0.5"/><text x="140.0" y="275.0" fill="var(--sub)" font-size="11" text-anchor="middle" dominant-baseline="middle">모멘텀·기술</text><circle cx="140.0" cy="195.0" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="81.2" y2="230.9" stroke="var(--border)" stroke-width="0.5"/><text x="66.5" y="251.1" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">리스크(하방)</text><circle cx="101.8" cy="202.6" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="44.9" y2="180.9" stroke="var(--border)" stroke-width="0.5"/><text x="21.1" y="188.6" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">산업·경쟁 지위</text><circle cx="78.2" cy="170.1" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="44.9" y2="119.1" stroke="var(--border)" stroke-width="0.5"/><text x="21.1" y="111.4" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">경영·자본배분</text><circle cx="73.4" cy="128.4" r="3" fill="var(--buy)"/><line x1="140" y1="150" x2="81.2" y2="69.1" stroke="var(--border)" stroke-width="0.5"/><text x="66.5" y="48.9" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">매크로 적합성</text><circle cx="107.7" cy="105.5" r="3" fill="var(--buy)"/></svg></div><details class="tbl-fold"><summary style="cursor:pointer;color:var(--sub);font-size:13px;padding:4px 0">상세 데이터 표 펼치기 (10행)</summary><table><thead><tr><th>항목</th><th>점수</th><th>만점</th></tr></thead><tbody><tr><td>경제적 해자</td><td>8.0</td><td>/10</td></tr><tr><td>성장성</td><td>5.5</td><td>/10</td></tr><tr><td>수익성</td><td>7.5</td><td>/10</td></tr><tr><td>재무 건전성</td><td>6.5</td><td>/10</td></tr><tr><td>밸류에이션</td><td>6.5</td><td>/10</td></tr><tr><td>모멘텀·기술</td><td>4.5</td><td>/10</td></tr><tr><td>리스크(하방)</td><td>6.5</td><td>/10</td></tr><tr><td>산업·경쟁 지위</td><td>6.5</td><td>/10</td></tr><tr><td>경영·자본배분</td><td>7.0</td><td>/10</td></tr><tr><td>매크로 적합성</td><td>5.5</td><td>/10</td></tr></tbody></table></details><p style="text-align:right;font-weight:700;margin-top:8px">종합: 65/100</p></div>
+<div class="sec"><h2>버전 추이</h2><table><thead><tr><th>버전</th><th>분석일</th><th>점수</th><th>등급</th><th>목표가</th></tr></thead><tbody><tr><td>v23</td><td>2026-11-20</td><td>69</td><td>매수</td><td>$160</td></tr><tr><td>v24</td><td>2026-11-29</td><td>72</td><td>매수</td><td>$163</td></tr><tr><td>v25</td><td>2026-12-09</td><td>67</td><td>매수</td><td>$165</td></tr></tbody></table><p style="color:var(--sub);font-size:12.5px;margin-top:6px">최근 3개 버전 <span class="dn">-5pt (직전 대비)</span> — 각 버전은 BLIND 재분석(이전 결론 미참조) 독립 산출</p></div>
+<div class="sec"><h2>기업개요 & Moat <span class="mw">넓음(Wide)</span></h2><p>스위스 바젤 본사의 글로벌 대형 제약사로, 샌도즈(제네릭) 분사 이후 혁신의약품에 집중한다(공개 일반지식). 주요 축은 면역학(코센틱스), 종양학(키스칼리·방사성리간드 치료제), 심혈관(렉비오·엔트레스토), 신경과학이다. 미국에는 ADR(NVS)로 상장돼 있으며 시가총액 $282.8B, TTM 매출 약 $57.4B.</p><h3>Moat 상세</h3><p>다각화된 특허 포트폴리오와 규모의 경제, 방사성리간드 치료제의 생산·공급망 역량이 해자의 핵심이다. 2026-10 ESMO의 NATALEE 6년 분석에서 키스칼리 보조요법이 OS HR 0.809(명목적 유의)를 보여 조기 유방암 보조치료 입지가 강화됐다(kb_context). 반면 심혈관 차세대 자산인 펠라카르센은 Lp(a)HORIZON에서 MACE HR 1.02로 무효과가 확정돼 파이프라인 일부가 약해졌고, 섹터 최대 성장 축인 GLP-1 비만 시장에는 참여하지 않는다. 특허 만료 제품의 매출 잠식은 해자 유지의 상시 부담이다.</p></div>
+<div class="sec"><h2>재무분석</h2><h3>분석</h3><p>TTM 매출 $57.4B(+4.7% YoY), 매출총이익률 75.2%, 영업이익률 34.0%, 순이익률 17.5%, ROE 24.3%. 분기 영업이익은 2025-12 $3.62B → 2026-03 $4.24B → 2026-06 $4.75B → 2026-09 $1.84B로 3분기에 급감했고, 같은 분기 순이익도 $1.20B(전년 $3.93B)에 그쳤다. 같은 분기 조정 EPS는 $2.46으로 예상치를 9.7% 상회해 회계·조정 이익 간 괴리가 크다. 원인은 입력 자료에 없다. 순부채 $39.4B, 순부채/EBITDA 약 1.6배, 부채비율 129%, 영업현금흐름 $17.3B, FCF $11.3B. 연 배당 총액은 약 $9.0B(주당 $4.74 × 18.89억 주, 역산 추정)로 FCF의 약 79%다.</p></div>
+<div class="sec"><h2>밸류에이션</h2><p>2027 회계연도 추정 EPS $9.95 기준 PER 15.1배, 2026 추정 $9.10 기준 16.5배, EV/EBITDA 약 13.4배, PBR 7.6배, 배당수익률 3.17%, FCF 수익률 약 4.0%. trailing PER 28.6배와 PEG 7.35는 회계 이익 급감으로 왜곡된 값이라 쓰지 않았다. 목표주가 $157은 세 방법의 가중 평균이다: PER 16배 × 2027E EPS $9.95 = $159.2(가중 50%), 배당 $4.74 ÷ 목표 수익률 3.0% = $158.0(25%), EV/EBITDA 13.5배 기준 주당 $151.2(25%). 컨센서스 평균 $162.1·중앙값 $169(10명)보다 보수적이다.</p></div>
+<div class="sec"><h2>모멘텀 & 컨센서스</h2><p>주가 $149.72는 50일선 $154.38(−3.0%)·200일선 $151.70(−1.3%) 아래, 52주 범위($134.82~$170.46)의 42% 지점이다. 최근 90일 증권사 의견 변경은 도이체방크 보유→매도(10/30), JP모건 비중확대→중립(12/3) 2건 모두 하향이고, kb_context 기준 HSBC는 12/10 보유→매수로 상향했다. 이익 추정은 엇갈린다 — 2027 EPS는 30일 상향 7건·하향 1건(+0.4%), 다음 분기 EPS는 90일 −5.2%. 공매도 비율 0.33%로 낮다. 섹터는 XLV가 12/8→12/15 −5.0% 하락하는 등 대형 제약 동반 약세 구간이다.</p></div>
+<div class="sec"><h2>산업 & 경쟁구도</h2><p>성장 제품(코센틱스·키스칼리·방사성리간드 등)이 특허 만료 제품의 매출 공백을 메우는 구조다(공개 일반지식). 2026 회계연도 매출 추정 성장률은 +1.5%로 둔화되나 2027년 +6.8%로 재가속이 예상된다. 보도 제목 기준 12/17 레미브루티닙(Rhapsido) 청소년 만성 두드러기 3상 결과와 코센틱스 청소년 화농성 한선염 EU 승인 소식이 있었으나, 제목만으로 영향의 크기를 판단하지 않았다. 산업 차원에서는 IRA 3차 약가 협상(2028 효력, kb_context)과 Section 232 의약품 관세(MFN 합의사 3년 면제, 노바티스 포함 여부는 입력 자료에 없음)가 정책 변수다.</p></div>
+<div class="sec"><h2>리스크 분석</h2><p>주요 하방 요인은 (1) 특허 만료 제품의 매출 잠식 속도, (2) 2026-09 분기 대형 회계 비용의 반복 가능성, (3) 펠라카르센 실패에 이은 파이프라인 신뢰도 저하, (4) IRA 약가 협상·관세 등 미국 정책, (5) 고금리(10Y 4.9%) 속 배당주 상대 매력 약화다. 베타 0.47·ATR 1.56%로 변동성은 낮아, 급락보다는 장기 횡보·완만한 하락 형태의 리스크에 가깝다.</p><div class="cb"><svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:320px;"><rect class="hm-ll" x="60" y="170" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mm" x="60" y="100" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mh" x="60" y="30" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mm" x="140" y="170" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mm" x="140" y="100" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mh" x="140" y="30" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mh" x="220" y="170" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-mh" x="220" y="100" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><rect class="hm-hh" x="220" y="30" width="80" height="70" stroke="var(--border)" stroke-width="0.5"/><circle cx="180" cy="120" r="5" fill="var(--buy)"/><text x="189" y="124" fill="var(--text)" font-size="10">특허 만료 매출 잠식</text><circle cx="180" cy="138" r="5" fill="var(--buy)"/><text x="189" y="142" fill="var(--text)" font-size="10">회계 비용 반복성</text><circle cx="180" cy="156" r="5" fill="var(--buy)"/><text x="189" y="160" fill="var(--text)" font-size="10">파이프라인 실패</text><circle cx="180" cy="174" r="5" fill="var(--buy)"/><text x="189" y="178" fill="var(--text)" font-size="10">미국 약가·관세 정책</text><circle cx="180" cy="192" r="5" fill="var(--buy)"/><text x="189" y="196" fill="var(--text)" font-size="10">고금리·섹터 순환</text><text x="100" y="258" fill="var(--sub)" font-size="11" text-anchor="middle">저</text><text x="50" y="205" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">저</text><text x="180" y="258" fill="var(--sub)" font-size="11" text-anchor="middle">중</text><text x="50" y="135" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">중</text><text x="260" y="258" fill="var(--sub)" font-size="11" text-anchor="middle">고</text><text x="50" y="65" fill="var(--sub)" font-size="11" text-anchor="end" dominant-baseline="middle">고</text><text x="180.0" y="272" fill="var(--sub)" font-size="12" text-anchor="middle">발생가능성 →</text></svg></div><div class="ri rl"><strong>특허 만료 매출 잠식</strong> (발생: 높음, 영향: 2027 EPS 5% 하향 시 목표 근거 약 $8 하락)<br><span style="color:var(--sub);font-size:13px">성장 제품이 특허 만료 제품 공백을 충분히 메우지 못하면 2027 매출 +6.8%·EPS +9.3% 추정이 무너진다. 다음 분기 EPS 추정이 이미 90일 −5.2% 하향 중이다.</span></div><div class="ri rl"><strong>회계 비용 반복성</strong> (발생: 중간, 영향: FCF·배당 여력 재평가, 점수 약 2점 하락)<br><span style="color:var(--sub);font-size:13px">2026-09 분기 영업이익이 $1.84B로 전년 $4.50B 대비 급감했고 원인은 입력 자료에 없다. 반복성 비용이면 재무 건전성·수익성 평가를 낮춰야 한다.</span></div><div class="ri rl"><strong>파이프라인 실패</strong> (발생: 중간, 영향: 심혈관 중장기 성장 옵션 축소)<br><span style="color:var(--sub);font-size:13px">펠라카르센 Lp(a)HORIZON MACE HR 1.02로 무효과 확정(2026-11 AHA, kb_context). 후속 3상 결과가 연달아 부진하면 멀티플 회복이 어려워진다.</span></div><div class="ri rl"><strong>미국 약가·관세 정책</strong> (발생: 중간, 영향: 2028년 이후 이익 침식)<br><span style="color:var(--sub);font-size:13px">IRA 3차 협상(2028-01 효력)과 Section 232 의약품 관세. 노바티스의 협상 대상 약물·관세 면제 여부는 입력 자료로 확인되지 않는다.</span></div><div class="ri rl"><strong>고금리·섹터 순환</strong> (발생: 낮음, 영향: PER 15배 고착 시 기대 수익 배당 수준으로 축소)<br><span style="color:var(--sub);font-size:13px">10년물 4.9%·연방기금 4.14% 매파 레짐에서 배당 3.17%의 상대 매력이 낮고, 대형 제약 동반 매도(XLV 12/8→12/15 −5.0%)가 이어질 수 있다.</span></div></div>
+<div class="sec"><h2>매매 전략</h2><p>매수 구간 하단의 점수이므로 일괄 진입보다 분할 접근이 맞다. 1차는 현재가 부근, 2차는 52주 저점 $134.82 위 지지 확인 후. 손절 $145.06은 현재가 대비 −3.1%로 촘촘하므로 포지션 크기를 줄여 손절 폭을 감당한다. 2027-02-03 4분기 실적에서 2027 가이던스, 회계 비용의 성격, 다음 분기 EPS 추정 하향 흐름을 확인하기 전까지 비중 확대는 보류한다.</p></div>
+<div class="sec"><h2>§ 신뢰 구간</h2>약세 $128: 2027 EPS $9.6(약 3.5% 하향)에 PER 13.3배, 52주 저점 이탈 동반 — 확률 약 25%. / 기본 $157: 2027 EPS $9.95 달성, PER 16배 회복, 배당 3% 유지 — 확률 약 50%. / 강세 $180: 2027 EPS $10.3(실적 상회 지속)에 방어주 재평가로 PER 17.5배 — 확률 약 25%. 12/17 보도 제목 기준 파이프라인 소식은 방향 판단 없이 구간 폭에만 반영했다.</div>
+<div class="sec"><h2>§ 약한 가정 3개 (가장 취약한 가정)</h2>1. 2027 EPS $9.95(+9.3%) 달성 — 반증 시 PER 방식 값이 약 $8 낮아져 목표 근거가 $150 안팎으로 내려간다. / 2. 2026-09 분기 회계 이익 급감이 일회성 비현금 비용 — 반증 시 재무 건전성·수익성 점수가 각 1점가량 내려가 중립 구간으로 이동한다. / 3. 금리 4.9% 환경에서도 PER 16배 회복 — 반증 시 15배 유지로 PER 방식 값이 $149가 되어 기대 수익이 배당 수준으로 축소된다.</div>
+<div class="sec"><h2>§ 최근 변화</h2>- 2027 회계연도 EPS 추정은 $9.95로 30일 +0.4%·90일 +1.4%, 30일간 상향 7건·하향 1건이다. 반면 다음 분기(2027-03 분기) EPS 추정은 $2.21로 30일 −2.6%·90일 −5.2% 내려갔고, 2026 회계연도 추정은 30일 −0.7%다.
+- 최근 4개 분기 조정 EPS 서프라이즈는 +1.3%, −3.7%, +12.2%, +9.7%로 최근 2개 분기 연속 큰 폭 상회했다. 같은 기간 회계 기준 2026-09 분기 영업이익은 $1.84B로 전년 동기 $4.50B 대비 급감했다.
+- 최근 90일 증권사 의견 변경 2건은 모두 하향이다 — 도이체방크 보유→매도(2026-10-30), JP모건 비중확대→중립(2026-12-03, 스위스 원주 증권사 제시가 CHF 145→135). 반대로 HSBC는 2026-12-10 보유→매수, 스위스 원주 증권사 제시가 CHF 110→155로 올렸다(kb_context 애널리스트 리포트 기준).
+- 2026-11 AHA 학회에서 펠라카르센(Lp(a)HORIZON) MACE HR 1.02로 무효과가 확정됐고, 2026-10 ESMO에서 키스칼리 NATALEE 6년 OS HR 0.809(명목적 유의)가 발표됐다(kb_context 2026-12 biotech 요약).
+- 헬스케어 대형주가 동반 약세였다 — XLV 12/8→12/15 −5.0%(bio_pharma KB 2026-12-16, 원인 미확인). 연준은 12/9 25bp 인상으로 연방기금 실효금리 4.14%.
+- 다음 실적 발표는 2027-02-03(46일 후), 4분기 EPS 추정 평균 $2.25·매출 추정 $14.76B(+6.5%).</div>
+<div class="disc disclaimer"><h4 style="display:none">⚠️ 주의사항</h4>이 리포트는 AI가 자동 생성한 참고 자료이며, 투자 권유가 아닙니다.<br>투자 결정은 본인의 판단과 책임 하에 이루어져야 합니다.<br>생성일: 2026-12-19 | 종목분석 에이전트 v3.5 (생성: report-generator)</div>
+
+<div class="cmd-guide footer">
+<h2>명령어 가이드</h2>
+<div class="cmd-grid">
+<div class="cmd-item"><code>/종목분석</code><span>종목 심층 분석</span></div>
+<div class="cmd-item"><code>/빠른분석</code><span>핵심 지표 + ATR</span></div>
+<div class="cmd-item"><code>/비교분석</code><span>두 종목 비교</span></div>
+<div class="cmd-item"><code>/손절계산</code><span>ATR 손절/목표가</span></div>
+<div class="cmd-item"><code>/리포트</code><span>HTML 재생성</span></div>
+<div class="cmd-item"><code>/모닝브리핑</code><span>오전 시장 브리핑</span></div>
+<div class="cmd-item"><code>/이브닝브리핑</code><span>저녁 시장 브리핑</span></div>
+<div class="cmd-item"><code>/주간리포트</code><span>주간 종합 분석</span></div>
+<div class="cmd-item"><code>/크립토브리핑</code><span>크립토 시장</span></div>
+<div class="cmd-item"><code>/글로벌인텔리전스</code><span>매크로 4축 분석</span></div>
+<div class="cmd-item"><code>/모델포트폴리오</code><span>4종 모델 비교</span></div>
+<div class="cmd-item"><code>/내포트폴리오</code><span>내 자산 분석</span></div>
+<div class="cmd-item"><code>/리밸런싱</code><span>포트폴리오 조정</span></div>
+<div class="cmd-item"><code>/성과리뷰</code><span>과거 제안 적중률</span></div>
+<div class="cmd-item"><code>/풀브리핑</code><span>A+B+C+E 4편</span></div>
+<div class="cmd-item"><code>/KB업데이트</code><span>섹터 KB 갱신</span></div>
+<div class="cmd-item"><code>/KB점검</code><span>KB 건강 점검</span></div>
+<div class="cmd-item"><code>/애널리스트PDF</code><span>IB PDF 드롭존 처리</span></div>
+<div class="cmd-item"><code>/애널리스트스크랩</code><span>웹 자동 수집 (IB·미디어·한국·YT)</span></div>
+<div class="cmd-item"><code>/리서치업데이트</code><span>Research KB 갱신 (학술·씽크탱크)</span></div>
+<div class="cmd-item"><code>/재분석실행</code><span>대상 자동 검출 + 일괄 재분석</span></div>
+<div class="cmd-item"><code>/재분석점검</code><span>재분석 후보 미리보기</span></div>
+</div>
+</div>
+
+<script>function toggleTheme(){var b=document.body,t=b.getAttribute("data-theme")==="light"?"dark":"light";if(t==="light"){b.setAttribute("data-theme","light");document.getElementById("theme-label").textContent="다크";}else{b.removeAttribute("data-theme");document.getElementById("theme-label").textContent="라이트";}localStorage.setItem("theme",t);}function downloadReport(){var a=document.createElement("a");a.href="data:text/html;charset=utf-8,"+encodeURIComponent(document.documentElement.outerHTML);a.download="NVS_Novartis_20261219.html";a.click();}(function(){var t=localStorage.getItem("theme");if(t==="light"){document.body.setAttribute("data-theme","light");var l=document.getElementById("theme-label");if(l)l.textContent="다크";}})();</script>
+</body>
+</html>
