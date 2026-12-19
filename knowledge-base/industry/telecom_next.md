@@ -1,6 +1,6 @@
 ---
-updated: 2026-12-12
-valid_until: 2027-01-11
+updated: 2026-12-19
+valid_until: 2027-01-18
 category: industry
 sub_category: telecom
 topic: telecom_next
@@ -251,14 +251,30 @@ sources:
   - 더팩트
   - Space42
   - Viasat
+  - StockStory
+  - TechRepublic
+  - Stocktwits
+  - Gotrade
+  - New Space Economy
+  - Advanced Television
 confidence: high
-last_synced_from_db: 2026-12-12
+last_synced_from_db: 2026-12-19
 ---
 
 # Telecom Next (6G / 5G Advanced / Open RAN / 위성통신 / NTN / AI-RAN) Knowledge Base
 
 ## CURRENT
 
+> **2026.12.19 핵심 변화 요약 (12/12 이후 델타, 커버리지 윈도우 12/12~12/18 1주 -- 뉴스 델타는 얇고 가격 델타가 굵은 주. 광통신이 Ciena 실적 급락을 1주 만에 전액 만회 후 초과(CIEN +20.8%·LITE +20.2%·MRVL +17.8%, 12/16~17 집중, 직접 촉매 미확인), ^SOX 10,194로 1만선 재탈환(+11.2%), 위성 D2C는 FAA Starship Flight 16 라이선스(V3 24기·첫 듀얼 캐치·목표 12/20)와 SPCX +6.4%·ASTS +17.6%. 6G RAN#114 결과·한국 종합대책은 12/19 기준 여전 미공개, AI-RAN 신규 상용딜 없음. 종합 confidence medium)**:
+>
+> 1. **★광통신 -- 직전 주 Ciena 실적 급락(-11.6%) 1주 만에 전액 만회 후 초과: CIEN $243.01->~$293.44(+20.8%)·LITE $574.78->~$691.17(+20.2%)·MRVL +17.8%·COHR +14.7%·GLW +9.6%·AVGO +11.6% vs AAOI +1.2% 상대 부진** -- **★델타(가격 confidence high[yfinance]·원인 confidence low~medium). 12/11 종가 -> 12/18(1시간봉 마감치, 미 개별주 12/18 일봉 미집계). 랠리 집중일 12/16~17: CIEN +13.7%/+6.6%(12/17 $297.93)·LITE +7.7%/+10.9%(12/17 $699.42)·^SOX +6.0%/+8.6%. 12/14 오전 '2주 연속 하락 후 기술주 재유입' 동반 상승은 StockStory로 확인되나 12/16~17 급등의 직접 촉매(개별 공시·실적)는 검색 미확인 -> 원인 미상. MU 12/17 $859.81->12/18 ~$806.48(-6.2%) 되돌림에도 광학은 12/18 보합권(CIEN -1.5%·COHR +2.1%). Marvell-Lumentum 교환비 4.5 기준 LITE 내재가 ~$789 vs 시가 ~$691(딜 스프레드 ~14%, 계산치·2027말 종료 목표 승계).** [yfinance; StockStory 12/14]
+> 2. **★위성직결 D2C -- FAA Starship Flight 16 라이선스 갱신(12/15 보도·Booster 23/Ship 43·Starlink V3 24기 Group 30 셸 첫 배치·기당 +1Tbps·부스터+쉽 첫 듀얼 캐치·목표 12/20, 경계구간 12/20~27로 미확정) + SPCX 주간 +6.4%(~$153.98, 12/15까지 6연속 상승) + ASTS +17.6%(~$28.13, 12/17 +12.8%·12/18 +8.4%)** -- **★델타(confidence medium~high). SPCX: $144.76(12/11)->$149.25(12/15)->$147.21(12/16)->$152.41(12/17)->~$153.98(12/18), 12/8 최종 락업 통과 후 추세 지속·IPO가 $135 대비 +14%. ASTS: 직접 촉매 공시 검색 미확인 -- BlueBird 14~16(Block 2·대역폭 10배) Falcon 9 12/30 발사 D-11 기대+위험선호 복귀 추정, 11월 저점권 $26 재회복. VSAT 보합(~$64.30, Equatys $2.6B 발주 무반응)·GSAT $87.49(12/17·+1.5%)·IRDM $48.46(12/16 단일 바, confidence low). Starlink D2C 2세대 2027 Q4 발사 계획 승계.** [yfinance; TechRepublic; Stocktwits; Advanced Television 12/14·12/1; New Space Economy 12/9; Gotrade 12/15]
+> 3. **★AI-RAN -- 신규 대형 운영사 상용계약 없음(최신=12/1 Nokia+NVIDIA+T-Mobile LA 피지컬AI 파일럿·12/11 Ericsson 상용 6만+ 사이트 승계) vs 반도체 복합체 반등: NVDA +10.7%(~$141.23, 12/15 $119.22 저점)·^SOX +11.2%(10,194.41)·Nokia ADR +11.8%(~$8.35) vs Ericsson ADR +2.7%(~$10.30)** -- **★델타 얇음(시장 confidence high·딜 무변화 medium). NVIDIA GPU-RAN 진영(Nokia, NVIDIA $1B 지분) vs 자체실리콘 진영(Ericsson)의 주가 디커플링 주간 4배 -- AI-RAN 상용 실적보다 AI 반도체 베타가 Nokia 주가를 결정. 상용화 시점 축 SoftBank 상용트래픽 트라이얼·Elisa 2027 승계.** [yfinance; Nokia newsroom 12/1; Fierce Network]
+> 4. **★6G -- 보스턴 RAN#114(12/7~10)·SA#114(12/8~11) 종료 1주 경과에도 마이그레이션 옵션 결정 결과 공개 보도 12/19 기준 미발견(3GPP TSGS_114 Tdoc 페이지만)** -- **★델타 없음(confidence medium). 쟁점(Option 1 6G 앵커+NR 집성·split bearer 추가 14사 연합 vs 6G SA+MRSS만 T-Mobile US·DT·Jio·Nokia·Ericsson) 승계. Rel-21 기능 freeze 2028.12 무변동. 다음 확인=3GPP RAN#114 highlights·RCR 후속편.** [3GPP; RCR Wireless 10/29; Ericsson blog]
+> 5. **★한국통신 -- '차세대 통신망 투자·규제개선 종합대책' 12/19 기준 여전 미발표(연내 약속 2주 잔여)·12월 5G SA 품질 시범측정 결과 미공개·반도체 랠리 속 방어주 소외: SKT +1.0%(₩72,500)·KT +1.2%(₩45,850)·LGU+ -2.2%(₩15,010, 직전 주 +4.1% 되돌림)** -- **★델타 얇음(confidence medium). 美 통신사 TMUS +4.2%(~$164.91)·T/VZ ~+1%(12/17). Fed 12/9 인상 매파 레짐 하 배당주 상대 매력 제한.** [yfinance; 디지털데일리 8/27; CEO스코어데일리; 뉴스토마토]
+>
+> **(이전 갱신 -- 12/12 핵심 요약, 참고용)**:
+>
 > **2026.12.12 핵심 변화 요약 (12/05 이후 델타, 커버리지 윈도우 12/06~12/12 1주 -- 위성 D2C의 SPCX 12/8 최종 락업 무난 통과(+5.4%)·Tesla-SpaceX 합병 협상 종료(12/7)·Equatys 법인 설립(12/9·Viasat 160기 최대 $2.6B), 광통신의 Ciena FQ4 매출 비트·EPS 미스로 -11.6% 급락(12/10)과 Broadcom AI 매출 $22.3B 비트, AI-RAN의 Ericsson '상용 6만+ 사이트' 정량 공세(6G 비전페스트 인천)가 델타. 6G 보스턴 RAN#114/SA#114(12/7~11) 종료했으나 12/12 기준 결과 공개 미검색(대진표만 확정), 한국 종합대책 여전 미발표. 종합 confidence medium~high)**:
 >
 > 1. **★위성직결 D2C -- SPCX 12/8 180일 최종 락업(~797.6M주·발행주식 ~6%) 해제일 +5.4%로 무난 통과·주간 +9.7%(~$144.86)로 IPO가 $135 재회복 + Tesla-SpaceX 합병 협상 종료(12/7 SEC 공시) + Space42·Viasat D2D 합작사 Equatys 법인 설립(12/9, 초기 160기 Viasat에 최대 $2.6B 발주·2029 서비스) vs ASTS 주간 -14.4%(~$23.92)** -- **★델타(confidence high). ★SPCX: $132.01(12/4)→$128.20(12/7·-2.9%)→$135.13(12/8·+5.4%·거래량 7,970만주)→$137.98(12/9)→$139.22(12/10)→~$144.86(12/11, 1시간봉 마감치·미 개별주 12/11 일봉 미집계). Mizuho Linzey '매도 가능≠매도, 분할 해제 선례'. 8월 언락 직전일 -14%와 대조. 머스크 지분은 2027.06까지 락업 유지 -- 남은 대형 오버행은 6월. ★Tesla-SpaceX: 12/7 양사 SEC 공시로 특별위원회 해산·가격 등 조건 불합의(밸류에이션 교착)로 합병 협상 종료. TSLA ~-12%(10월 협상 공개 후 상승분 반납)·Morningstar '향후 재개 가능'·텍사스 공동 반도체 공장으로 연결 유지. ★Equatys(아일랜드 법인): Space42·Viasat 각 $200M 초기 출자(각 $400M 약정, 제3자 투자 유치 시 Space42 +$200M로 합계 최대 $1B)·Viasat가 초기 160기 LEO(1,024km)+지상 인프라 프라임 계약(최대 $2.6B, 다년 인식)·2029 일반 스마트폰 음성·문자·데이터 목표·향후 2,800기 확장 가능 -- Starlink·AST에 이은 MSS 스펙트럼 기반 제3극. ★AST: 신규 공시 미검색, $27.94(12/4)→$24.93(12/10)→~$23.92(12/11)로 11월 저점 하회. BlueBird 14~16 Falcon 9 12/30 발사(Advanced Television 단일 보도)는 미확정 승계. IRDM ~$45.70·GSAT ~$86.3 보합.** [yahoo finance Dec8 close 135.13 vol 79.7M, invezz/talkmarkets Dec8, tipranks final lockup, journalarta Dec10 137.98, thestreet Dec4 132.01 Aug -14%, opb/aljazeera/fox/engadget/scmp Dec7 2026 Tesla SpaceX end merger talks, globenewswire/satnews/telecomtv/advanced-television Dec9 2026 Equatys, lightreading Equatys end-2029, yfinance SPCX ASTS IRDM GSAT]

@@ -1,6 +1,6 @@
 ---
-updated: 2026-12-12
-valid_until: 2027-01-11
+updated: 2026-12-19
+valid_until: 2027-01-18
 sector: capex
 confidence: high
 tags:
@@ -270,15 +270,29 @@ sources:
     news.mtn.co.kr,
     accountingtoday,
     unite.ai,
+    fool.com,
+    benzinga,
+    Reuters,
+    gevernova.com,
   ]
-last_synced_from_db: 2026-12-12
+last_synced_from_db: 2026-12-19
 ---
 
 # 글로벌 설비투자(CapEx) 트래커
 
-> 갱신일: 2026-12-12 | 신뢰도: high | 유효: ~2027-01-11
+> 갱신일: 2026-12-19 | 신뢰도: high | 유효: ~2027-01-18
 
 ---
+
+## ★ 주간 델타 (12/19) — 직전 갱신(12/12) 이후 변화 (윈도우 12/12~12/18)
+
+> 배경: 매파 레짐 유지(DFF 4.14%·DGS10 4.99%, 1월 추가 인상 기대 잔존) 속에서도 직전 주의 '분화·디레이팅'이 **전면 반등**으로 뒤집힌 주간. 분기점이던 **Oracle FQ2 FY27(12/14)이 매출 상회·capex 유지·FY2030까지 완전조달**로 OpenAI 연계 capex 체인의 첫 실적 검증을 통과했고(ORCL 주간 +23.99%), 12/16 대중 칩수출 확대 의향 보도·앤트로픽 $17B 칩 대출 협상 보도로 SOX가 이틀간 +15% 급등(주간 +11.20%, 10,194.41). 직전 주 약세 3축(네오클라우드·DC 전력장비·Nvidia)이 모두 회복. 단 Oracle FCF 적자 확대·RPO 순감, Micron FQ1 FY27 실적 미확인은 잔존 체크포인트.
+
+- **[핵심] Oracle FQ2 FY27 — 매출 $22.1B(+38%, 컨센 $21.32B)·OCI $10.04B(+146%)·EPS $2.04(컨센 $1.89)·FY27 capex $90~95B 유지·분기 capex $30.8B·FCF -$24.4B·RPO $664B→$638B·$20B 조달·FY2030까지 완전조달·ORCL 12/15 +9.86%·주간 +23.99%(120.49)**: FQ3 가이드 매출 +36~40%·EPS $2.03~2.11로 컨센 상회. capex는 Abilene 조기 인도로 FQ3분을 당겨 썼고 하반기 경감 예고(FY27 순현금 지출 ~$70B). RPO는 신규 OCI 계약 $42B에도 -$26B 순감 — 회사는 매출 인식 + '신규 규정에 따른 일부 계약 제외'를 원인으로 들고 12월 초까지 제외분을 전액 대체했다고 설명(2차 보도). 판정: 12/4 WSJ OpenAI 매출 정체 이후 **OpenAI 연계 capex 체인의 첫 실적 검증은 통과**, 단 FCF 적자 확대(예상 -$14.4B 대비 -$24.4B)·RPO 순감은 잔존 리스크. 빅4 공식 capex 가이던스 변경 없음(carry), 빅4 주간 META +3.67%·MSFT +2.92%·GOOGL +5.11%·AMZN +4.88% [stockanalysis.com(2026.12.14), fool.com(2026.12.15), benzinga, Oracle IR 트랜스크립트, yfinance]
+- **[핵심] SOX 주간 +11.20%(10,194.41)·12/16 +5.99%·12/17 +8.65% — 트럼프-시진핑 대중 칩수출 확대 의향 보도(中 외교부)·앤트로픽 ~$17B 엔비디아 칩 대출 협상(Bloomberg)·NVDA 12/15 52주 저점(119.22) 후 주간 +10.74%(141.23)·AVGO +11.56%(391.36)**: 12/14 -3.07%·12/15 -0.52%로 직전 주 저점 재시험 후 급반등. 12/17 +8.65% 단독 촉매는 N/A(물가 둔화 동반 보도 존재, 미검증). 의회의 엔비디아 수출통제 준수 조사는 carry 리스크 [Reuters(freemalaysiatoday·devdiscourse·thestandard 2026.12.16~17), yfinance(^SOX·NVDA·AVGO)]
+- **메모리/WFE — MU 12/16 +7.87%·12/17 +7.24%(859.81)·12/18 -6.20%(806.48)·주간 +6.57%·Micron FQ1 FY27 실적 발표 웹검색 확인 불가(가이드 $61.5B·EPS $38.15·GM ~86.25% carry)·WFE 주간 AMAT +5.94%·LRCX +8.25%·KLAC +7.57%·ASML +9.37%·TSM +7.22%·SK하이닉스 +5.15%(1,225,000)·삼성전자 +1.25%(178,100)**: Micron FY27 capex 상향(클린룸 확보, 상반기만 ~$25B)·2027 HBM 대부분 계약·장기공급 약정 $32B는 carry. 12/18 MU 급락 원인은 N/A — 다음 주 실적 일정·결과 재확인 필요. WFE CY2027 $200B+ vs BofA $183B carry [hwbusters·newsis·newdaily(2026.10.01 carry), yfinance]
+- **데이터센터 전력 — 미 전력장비 급반등 GEV +19.46%(818.25, 12/16 +8.63%)·VRT +11.35%(191.84)·ETN +4.70%·직전 주 급락 전액 회복·GE Vernova '2027 백로그 $250B+·가스 150GW+' 발언 회사 IR 트랜스크립트로 1차 확인(confidence 상향)·한국 3사 HD현대일렉트릭 +7.44%(549,000)·효성중공업 +5.24%(2,189,000)·LS일렉트릭 +8.40%(154,900)**: 직전 주 '전력 테마 디레이팅'은 1주 만에 되돌림 — 금리 인상 충격보다 AI 수요 재확인(Oracle·반도체)이 우세. GEV 반등 단독 촉매 N/A. 백로그 발언은 Goldman Sachs Industrials & Materials Conference 2026 발언으로 정식 가이던스 아님. 리드타임 128주+·한국 3사 수주잔고 38조 carry [gevernova.com(GS 컨퍼런스 트랜스크립트), fourweekmba·finimize(Reuters 인용), yfinance]
+- **[핵심] AI 인프라 신용·조달 — HY OAS 3.76%→3.71%(12/17 FRED, -5bp)·VIX 26.23→20.38·HYG/JNK 보합·네오클라우드 CRWV 주간 +36.22%(55.51)·NBIS +25.98%(106.19)·Oracle $20B 조달·FY2030 완전조달·앤트로픽 $17B 칩 대출 협상**: 광의 신용은 소폭 안정이나 1개월 전(3.43%) 대비 여전히 높은 수준. 네오클라우드는 직전 주 낙폭(-15~-17%)을 상회 회복, 단독 촉매 N/A. 앤트로픽 대출 협상은 벤더 파이낸싱이 AI 랩 차입으로 확장되는 신호(미확정 보도). CoreWeave 12/7 발행 계획 규모·조건은 여전히 N/A, CDS 1,314bp(11/25)·2026 capex $35~39B carry. BTC ~$46.3K(12/19) [FRED(BAMLH0A0HYM2·VIXCLS·DGS10·DFF), yfinance(HYG·JNK·CRWV·NBIS·BTC-USD), stockanalysis.com, Reuters(Bloomberg 인용), 247wallst(carry)]
 
 ## ★ 주간 델타 (12/12) — 직전 갱신(12/05) 이후 변화 (윈도우 12/05~12/11)
 
