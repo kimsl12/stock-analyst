@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>성과 리뷰 (1개월) — 2026-12-19</title>
+    <!-- ===== CSS ===== -->
+    <style>
+      /* ===== JW Research 통합 디자인 시스템 v1 (2026-06-11) =====
+     report_template.py 와 동일 토큰 — 종목·브리핑 리포트가 같은 팔레트·타이포 공유.
+     변수명·클래스명은 generator 명세 호환을 위해 보존. */
+      @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+      :root {
+        --bg: #0a1118;
+        --card: #121b26;
+        --card2: #0e151e;
+        --text: #e9edf3;
+        --sub: #93a1b3;
+        --border: #22303f;
+        --up: #2fbf71;
+        --down: #f4576a;
+        --neutral: #8b97a5;
+        --highlight: #5b9dff;
+        --warning: #e5a43b;
+        --debate: #9d7bff;
+        --contrarian: #f08c4a;
+      }
+
+      /* 라이트 모드 — 토큰만 교체 */
+      [data-theme="light"] {
+        --bg: #f3f5f9;
+        --card: #ffffff;
+        --card2: #f7f9fc;
+        --text: #19222e;
+        --sub: #5c6878;
+        --border: #d9e1ea;
+        --up: #15803d;
+        --down: #ce2f40;
+        --neutral: #5c6878;
+        --highlight: #1d6fe0;
+        --warning: #a16207;
+        --debate: #6644cc;
+        --contrarian: #c2571f;
+      }
+      [data-theme="light"] .warning-13f {
+        background: #fff8c5 !important;
+        color: #a16207;
+        border-color: #a16207;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          "Pretendard Variable",
+          Pretendard,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          "Apple SD Gothic Neo",
+          "Noto Sans KR",
+          sans-serif;
+        padding: 20px 18px 28px;
+        max-width: 920px;
+        margin: 0 auto;
+        font-size: 15.5px;
+        line-height: 1.66;
+        transition:
+          background 0.3s,
+          color 0.3s;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* 마스트헤드 */
+      .header {
+        text-align: left;
+        padding: 26px 0 18px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 22px;
+        position: relative;
+      }
+      .header::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 64px;
+        height: 3px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, var(--highlight), transparent);
+      }
+      .header h1 {
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+        margin-bottom: 6px;
+      }
+      .header .meta {
+        color: var(--sub);
+        font-size: 13.5px;
+        letter-spacing: 0.01em;
+      }
+
+      /* 색상 클래스 */
+      .up {
+        color: var(--up);
+      }
+      .down {
+        color: var(--down);
+      }
+      .neutral {
+        color: var(--neutral);
+      }
+      .highlight {
+        color: var(--highlight);
+      }
+      .warning {
+        color: var(--warning);
+      }
+
+      /* 셀 배경 */
+      .bg-up {
+        background: color-mix(in srgb, var(--up) 10%, transparent);
+      }
+      .bg-down {
+        background: color-mix(in srgb, var(--down) 10%, transparent);
+      }
+      .bg-warning {
+        background: color-mix(in srgb, var(--warning) 10%, transparent);
+      }
+      .bg-highlight {
+        background: color-mix(in srgb, var(--highlight) 10%, transparent);
+      }
+
+      /* 섹션 카드 */
+      .sec {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 22px 24px;
+        margin-bottom: 16px;
+        border: 1px solid var(--border);
+      }
+      .sec h2 {
+        font-size: 16.5px;
+        font-weight: 750;
+        letter-spacing: -0.01em;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .sec h2::before {
+        content: "";
+        width: 3.5px;
+        height: 15px;
+        border-radius: 2px;
+        background: var(--highlight);
+        flex: none;
+      }
+      .sec h3 {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--highlight);
+        margin: 16px 0 8px;
+      }
+
+      /* 표 */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 13.5px;
+        font-variant-numeric: tabular-nums;
+      }
+      th {
+        background: transparent;
+        padding: 8px 10px;
+        text-align: left;
+        font-weight: 650;
+        font-size: 12px;
+        color: var(--sub);
+        letter-spacing: 0.05em;
+        border-bottom: 1.5px solid var(--border);
+      }
+      td {
+        padding: 8px 10px;
+        border-bottom: 1px solid
+          color-mix(in srgb, var(--border) 55%, transparent);
+      }
+      tbody tr:nth-child(even) {
+        background: color-mix(in srgb, var(--text) 2.5%, transparent);
+      }
+      tr:hover {
+        background: color-mix(in srgb, var(--highlight) 7%, transparent);
+      }
+
+      /* 경고 박스 */
+      .warning-box {
+        background: color-mix(in srgb, var(--warning) 10%, transparent);
+        border: 1px solid var(--warning);
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin: 14px 0;
+        color: var(--warning);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .warning-box::before {
+        content: "⚠️ ";
+      }
+
+      /* 캘리브레이션 경고 — 빨간 강조 박스 */
+      .calibration-warning {
+        background: color-mix(in srgb, var(--down) 12%, transparent);
+        border: 1.5px solid var(--down);
+        border-left: 5px solid var(--down);
+        border-radius: 0 10px 10px 0;
+        padding: 16px 18px;
+        margin: 14px 0;
+        color: var(--down);
+        font-size: 14.5px;
+        font-weight: 700;
+        line-height: 1.6;
+      }
+
+      /* 요약 박스 */
+      .summary-box {
+        background: color-mix(in srgb, var(--highlight) 8%, transparent);
+        border-left: 4px solid var(--highlight);
+        border-radius: 0 10px 10px 0;
+        padding: 16px 18px;
+        margin: 14px 0;
+        font-size: 14.5px;
+        line-height: 1.7;
+      }
+      .summary-box .kpi-row {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .summary-box .kpi {
+        text-align: center;
+      }
+      .summary-box .kpi .val {
+        font-size: 22px;
+        font-weight: 800;
+        display: block;
+        line-height: 1.2;
+      }
+      .summary-box .kpi .lbl {
+        font-size: 12px;
+        color: var(--sub);
+        display: block;
+        margin-top: 2px;
+      }
+
+      /* 교훈 노트 표 */
+      .lesson-table td:first-child {
+        font-weight: 700;
+        color: var(--highlight);
+        white-space: nowrap;
+      }
+      .lesson-table td:nth-child(2) {
+        font-size: 12.5px;
+        color: var(--sub);
+      }
+
+      /* 퍼포먼스 바 */
+      .perf-bar-wrap {
+        margin: 6px 0;
+      }
+      .perf-bar {
+        height: 8px;
+        border-radius: 4px;
+        overflow: hidden;
+        background: color-mix(in srgb, var(--text) 7%, transparent);
+      }
+      .perf-bar .fill-up {
+        height: 100%;
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--up), #2ea043);
+      }
+      .perf-bar .fill-down {
+        height: 100%;
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--down), #da3633);
+      }
+      .perf-bar .fill-warn {
+        height: 100%;
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--warning), #b08800);
+      }
+
+      /* 태그 */
+      .tag {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-right: 4px;
+      }
+      .tag-red {
+        background: color-mix(in srgb, var(--down) 14%, transparent);
+        color: var(--down);
+      }
+      .tag-green {
+        background: color-mix(in srgb, var(--up) 14%, transparent);
+        color: var(--up);
+      }
+      .tag-yellow {
+        background: color-mix(in srgb, var(--warning) 14%, transparent);
+        color: var(--warning);
+      }
+      .tag-blue {
+        background: color-mix(in srgb, var(--highlight) 14%, transparent);
+        color: var(--highlight);
+      }
+
+      /* 신호음 박스 (자기 정당화 회피 등) */
+      .info-note {
+        background: color-mix(in srgb, var(--text) 4%, transparent);
+        border-left: 3px solid var(--neutral);
+        border-radius: 0 8px 8px 0;
+        padding: 10px 14px;
+        margin: 10px 0;
+        font-size: 13px;
+        color: var(--sub);
+        line-height: 1.6;
+      }
+
+      /* 앵커 섹션 (애널리스트 사후 평가) */
+      .analyst-pending {
+        background: color-mix(in srgb, var(--neutral) 8%, transparent);
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        padding: 20px 24px;
+        text-align: center;
+        color: var(--sub);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      /* 푸터 */
+      .footer {
+        margin-top: 32px;
+        padding: 20px;
+        background: var(--card);
+        border-radius: 10px;
+        border: 1px solid var(--border);
+      }
+      .footer h3 {
+        color: var(--highlight);
+        margin-bottom: 12px;
+        font-size: 16px;
+      }
+      .footer code {
+        background: color-mix(in srgb, var(--text) 7%, transparent);
+        padding: 2px 8px;
+        border-radius: 4px;
+        color: var(--warning);
+      }
+      .cmd-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      /* 주의사항 */
+      .disclaimer {
+        margin-top: 24px;
+        padding: 16px;
+        border-top: 1px solid var(--border);
+        color: var(--sub);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .disclaimer h4 {
+        color: var(--warning);
+        margin-bottom: 8px;
+        font-size: 13px;
+      }
+
+      /* 모바일 */
+      @media (max-width: 600px) {
+        body {
+          padding: 12px;
+          font-size: 15px;
+        }
+        .header h1 {
+          font-size: 22px;
+        }
+        .cmd-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .summary-box .kpi-row {
+          gap: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 테마 토글 (상단 고정) -->
+    <div
+      style="
+        position: sticky;
+        top: 0;
+        z-index: 99;
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        padding: 8px 16px;
+        display: flex;
+        justify-content: flex-end;
+      "
+    >
+      <button
+        onclick="toggleTheme()"
+        style="
+          background: transparent;
+          color: var(--text);
+          border: 1px solid var(--border);
+          padding: 6px 16px;
+          border-radius: 8px;
+          font-size: 13px;
+          cursor: pointer;
+          font-family: inherit;
+        "
+      >
+        <span id="theme-icon">☀️</span>
+        <span id="theme-label">라이트 모드</span>
+      </button>
+    </div>
+
+<!-- 헤더 -->
+<div class="header">
+  <h1>📈 성과 리뷰 (1개월) — 2026-12-19</h1>
+  <div class="meta">
+    메인 직접 조립 | 결정적 채점(±3% 임계) 스냅샷 · 2026-12-19 19:09 KST 생성
+  </div>
+  <div class="meta" style="margin-top: 4px">
+    평가창 2026-04~06 발행 성숙분 + 12/1~12/18 신규 콜(시간축 미도래) ·
+    직전(12-12)과 같은 스크립트(score_recommendations.py)로 산출해 직접 비교
+    가능
+  </div>
+</div>
+
+<!-- 0. 핵심 요약 -->
+<div class="sec">
+  <h2>0. 핵심 요약</h2>
+  <div class="summary-box">
+    <p style="font-weight: 700; font-size: 15px; margin-bottom: 10px">
+      종합 적중률 <span class="up">17.4%</span> (8/46) · 직전 14.6% 대비
+      <span class="up">+2.8%p</span> ·
+      <strong
+        >지난주 -3.4%p에 이어 이번 주 +2.8%p도 6개월 지난 콜의 시가 변동에서
+        나왔다. 신규 콜 30건은 전부 확신 '낮음'</strong
+      >
+    </p>
+    <div class="kpi-row">
+      <div class="kpi">
+        <span class="val up">6건</span
+        ><span class="lbl"
+          >성숙 표본 판정 변화<br />AMD flat→hit, ASML·SOXX·AMZN·EWJ miss→flat,
+          TLT flat→miss. 모두 경과 200일 이상</span
+        >
+      </div>
+      <div class="kpi">
+        <span class="val down">5건</span
+        ><span class="lbl"
+          >72시간 안 방향 번복<br />SMH·EWY×2·TLT·SPY. 3주 연속 제안(#2)에도
+          계속됨</span
+        >
+      </div>
+      <div class="kpi">
+        <span class="val down">100%</span
+        ><span class="lbl"
+          >신규 콜 중 확신 '낮음'<br />12/12~12/18 30건 전부(지난주 71%). 확신도
+          칸이 정보를 잃었다</span
+        >
+      </div>
+    </div>
+  </div>
+  <p style="font-size: 14px; margin-top: 12px; line-height: 1.8">
+    <strong
+      >+2.8%p는 콜의 질이 나아져서가 아니라 오래된 콜이 지금 시세로 다시 채점된
+      결과다.</strong
+    >
+    판정이 바뀐 6건은 모두 4~5월 콜이고 경과일은 204~244일이다. AMD 5/7 중기
+    Bull은 AMD가 한 주 사이 $420에서 $513으로 오르며 +2.89%에서 +25.55%로 뛰어
+    적중이 됐다. 같은 이유로 ASML 4/19(-10.64%→-2.38%), SOXX 4/25
+    (-11.79%→-1.76%), AMZN 5/29(-6.74%→-2.31%), EWJ 5/7(-3.61%→-1.67%)은
+    오류에서 ±3% 이내로 올라왔다. TLT 5/9 조건부 Bull만 -1.74%에서 -3.07%로 밀려
+    오류가 됐다. 지난주에는 같은 구조로 -3.4%p가 났다. 두 주 연속으로 헤드라인이
+    새 정보 없이 위아래로 움직였으니 룰 diff #1(시간축 종료일 판정 동결)의
+    근거가 양방향으로 확인됐다.<br />
+    <strong>신규 측정 대상은 72건(12/1~12/18)이다.</strong> 12/12~12/18 콜
+    30건이 새로 들어왔고, 12/19 모닝 2건(SPY Bull·EWY Bear)은 기준가가 12/21
+    종가라 다음 회차에 편입한다. 첫 성숙은 2026-12-31(12/1 단기 콜)이다.
+  </p>
+  <div class="info-note">
+    <strong>±10%p 추세 알림 비발화:</strong> +2.8%p는 임계 안이다. 추천 로그는
+    최신 추천일 2026-12-19, 정지일수 0일로 정상이라 정지 경고 절은 생략한다.
+  </div>
+</div>
+
+<!-- 1. 종합 통계 -->
+<div class="sec">
+  <h2>1. 종합 통계</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>항목</th>
+        <th>값</th>
+        <th>직전(12-12)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>전체 제안(가격 측정 대상)</td>
+        <td>130건 (성숙 58 + 신규 72)</td>
+        <td>100건</td>
+      </tr>
+      <tr>
+        <td>적중</td>
+        <td class="up">8건</td>
+        <td>7건</td>
+      </tr>
+      <tr>
+        <td>오류</td>
+        <td class="down">38건</td>
+        <td>41건</td>
+      </tr>
+      <tr>
+        <td>진행중</td>
+        <td>79건 (±3% 이내 7 + 시간축 미도래 72)</td>
+        <td>47건</td>
+      </tr>
+      <tr>
+        <td>중립(채점 제외)</td>
+        <td>5건</td>
+        <td>5건</td>
+      </tr>
+      <tr>
+        <td><strong>종합 적중률</strong></td>
+        <td><strong>17.4%</strong> (8/46)</td>
+        <td>14.6% (7/48)</td>
+      </tr>
+      <tr>
+        <td>직전 대비</td>
+        <td class="up">+2.8%p</td>
+        <td>-3.4%p</td>
+      </tr>
+      <tr>
+        <td>최신 추천일 / 정지일수</td>
+        <td class="up">2026-12-19 / 0일</td>
+        <td>2026-12-12 / 0일</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 13px; margin-top: 10px; color: var(--sub)">
+    판정 기준: 기준가 = 제안일 이후 첫 거래일 종가, ±3% 초과 시 적중·오류,
+    시간축 최소 경과(단기 30일·중기 90일·장기 180일) 미달은 진행중. 로그 전체
+    296행 중 가격 측정 대상이 아닌 166행(자산군·시나리오·이벤트, 4~6월분)은 기존
+    판정을 유지한다. 이번 주 새로 기록된 32건은 모두 종목·ETF·토큰이라 lead 판정
+    대상이 없다.
+  </p>
+</div>
+
+<!-- 2. 모듈별 -->
+<div class="sec">
+  <h2>2. 적중률 분해 — 모듈별</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>모듈</th>
+        <th>제안(성숙)</th>
+        <th>적중</th>
+        <th>오류</th>
+        <th>진행중</th>
+        <th>적중률</th>
+        <th>신규(미도래)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>evening</td>
+        <td>29</td>
+        <td>6</td>
+        <td>18</td>
+        <td>5</td>
+        <td><strong>25.0%</strong> <span class="up">(+4.2%p)</span></td>
+        <td>31</td>
+      </tr>
+      <tr>
+        <td>weekly</td>
+        <td>13</td>
+        <td>1</td>
+        <td>11</td>
+        <td>1</td>
+        <td>8.3% <span class="up">(+0.6%p)</span></td>
+        <td>4</td>
+      </tr>
+      <tr>
+        <td>morning</td>
+        <td>11</td>
+        <td>1</td>
+        <td>9</td>
+        <td>1</td>
+        <td>10.0% <span class="up">(+0.9%p)</span></td>
+        <td>32</td>
+      </tr>
+      <tr>
+        <td>global</td>
+        <td>0</td>
+        <td>—</td>
+        <td>—</td>
+        <td>—</td>
+        <td>미도래</td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <td>crypto / portfolio / rebalancing</td>
+        <td>0</td>
+        <td>—</td>
+        <td>—</td>
+        <td>—</td>
+        <td>표본 없음</td>
+        <td>0</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 14px; margin-top: 10px; line-height: 1.7">
+    evening은 AMD 5/7 적중 편입과 ASML·EWJ의 오류 이탈, TLT의 오류 편입이 겹쳐
+    6/24가 됐다. weekly는 SOXX 4/25(확신 높음), morning은 AMZN 5/29가 오류에서
+    빠지며 각각 소폭 올랐다. 신규 콜은 모닝 32·이브닝 31로 두 슬롯이 비슷하게
+    기록하고, 글로벌인텔리전스(12/13)가 CEG Bull·HYG Bear 2건을 더했다.
+  </p>
+</div>
+
+<!-- 3. 카테고리별 -->
+<div class="sec">
+  <h2>3. 적중률 분해 — 카테고리별</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>카테고리</th>
+        <th>제안(성숙)</th>
+        <th>적중 / 오류 / ±3%</th>
+        <th>적중률</th>
+        <th>신규(미도래)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>토큰</td>
+        <td>5</td>
+        <td>3 / 2 / 0</td>
+        <td class="up"><strong>60.0%</strong> (±0.0%p)</td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <td>종목</td>
+        <td>16</td>
+        <td>2 / 11 / 3</td>
+        <td>15.4% <span class="up">(+8.3%p)</span></td>
+        <td>21</td>
+      </tr>
+      <tr>
+        <td>ETF</td>
+        <td>32</td>
+        <td>3 / 25 / 4</td>
+        <td>10.7% <span class="up">(+0.4%p)</span></td>
+        <td>46</td>
+      </tr>
+      <tr>
+        <td>자산군 / 시나리오 / 이벤트</td>
+        <td>—</td>
+        <td>가격 측정 비대상</td>
+        <td>기존 판정 유지</td>
+        <td>0</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 14px; margin-top: 10px; line-height: 1.7">
+    종목 +8.3%p는 AMD 5/7 한 건이 적중으로, ASML·AMZN 두 건이 오류에서 빠진
+    결과다. 성숙 표본이 13건뿐이라 시가 변동 2~3건에 적중률이 크게 흔들린다.
+    토큰은 BTC 디커플링 Bear 3건이 적중을 유지했다(BTC $46,982, 5월 기준가 대비
+    -36~-42%).
+  </p>
+</div>
+
+<!-- 4. 시간축별 -->
+<div class="sec">
+  <h2>4. 적중률 분해 — 시간축별</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>시간축</th>
+        <th>제안(성숙)</th>
+        <th>적중 / 오류 / ±3%</th>
+        <th>적중률</th>
+        <th>신규(미도래)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>단기 (1~3개월)</td>
+        <td>23</td>
+        <td>5 / 14 / 4</td>
+        <td>26.3% <span class="up">(+1.3%p)</span></td>
+        <td>61</td>
+      </tr>
+      <tr>
+        <td>중기 (3~12개월)</td>
+        <td>30</td>
+        <td>3 / 24 / 3</td>
+        <td>11.1% <span class="up">(+4.0%p)</span></td>
+        <td>11</td>
+      </tr>
+      <tr>
+        <td>장기 (1~5년)</td>
+        <td>0</td>
+        <td>—</td>
+        <td>표본 없음</td>
+        <td>0</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 13px; margin-top: 10px; color: var(--sub)">
+    단기 = 단기 + 단기~중기, 중기 = 중기 + 중기~장기 표기 합산(직전 회차와 같은
+    규칙). 이번 주 판정이 바뀐 단기 콜 3건(EWJ·TLT·SOXX)은 모두 시간축 종료일
+    (기준일+90일)을 넉 달 넘게 지났다.
+  </p>
+</div>
+
+<!-- 5. Top 3 정확 -->
+<div class="sec">
+  <h2>5. 가장 정확했던 판단 (Top 3)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>제안</th>
+        <th>기준가 → 현재가</th>
+        <th>방향 수익률</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>
+          5/4 morning — AMD Bull(조건부, 5/5 실적 AI GPU 경쟁 확인) · 중간
+        </td>
+        <td>$341.54 → $512.84</td>
+        <td class="up"><strong>+50.2%</strong></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>
+          5/14 evening — BTC Bear(조건부, NASDAQ 디커플링 3일차·$80K 공방) ·
+          중간
+        </td>
+        <td>$81,051 → $46,982</td>
+        <td class="up"><strong>+42.0%</strong></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>5/29 evening — BTC Bear(구조적 약세, 디커플링 5주차) · 중간</td>
+        <td>$73,373 → $46,982</td>
+        <td class="up"><strong>+36.0%</strong></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 14px; margin-top: 10px; line-height: 1.7">
+    셋 다 확신 '중간'이다. AMD 5/4는 AMD 급등으로 +23.1%에서 +50.2%가 돼 1위로
+    올라섰고, 같은 논지의 5/7 콜(+25.55%)도 이번 주 적중에 들어왔다. BTC 2건은
+    나스닥과의 탈동조 판단이 7개월째 맞고 있는 경우다. 다만 AMD의 순위 변화도 한
+    주 시세 변동이 만든 것이라, 콜 시점의 판단력보다 채점 시점의 운이 크게
+    작용한다(룰 diff #1).
+  </p>
+</div>
+
+<!-- 6. Top 3 빗나감 -->
+<div class="sec">
+  <h2>6. 가장 빗나간 판단 (Top 3)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>제안</th>
+        <th>기준가 → 현재가</th>
+        <th>방향 수익률</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>
+          4/26 evening — NuScale(SMR) Bull(SMR·AI 데이터센터 전력 테마) · 중간
+        </td>
+        <td>$12.65 → $3.10</td>
+        <td class="down"><strong>-75.5%</strong></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>4/25 evening — X-Energy(XE) Bull(원자력 르네상스 IPO) · 중간</td>
+        <td>$35.98 → $9.51</td>
+        <td class="down"><strong>-73.6%</strong></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>5/15 evening — REMX Bull(정상회담 부분 합의·공급망 재편) · 중간</td>
+        <td>$96.57 → $46.03</td>
+        <td class="down"><strong>-52.3%</strong></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 14px; margin-top: 10px; line-height: 1.7">
+    3주째 같은 3건이다. 손실 폭은 조금 줄었다(SMR -78.3%→-75.5%, XE
+    -78.4%→-73.6%, REMX -54.1%→-52.3%). 순서만 바뀌었을 뿐 테마 모멘텀 추격형
+    Bull이 최대 손실을 차지하는 구조는 그대로다. 같은 주 글로벌인텔리전스가
+    원자력 전력 테마의 대형주(CEG 12/13 Bull)를 골랐다는 점은 소형 테마주
+    추격에서 한 발 물러난 선택으로 읽힌다.
+  </p>
+</div>
+
+<!-- 7. 캘리브레이션 -->
+<div class="sec">
+  <h2>7. 캘리브레이션 점검 (확신도 × 적중률)</h2>
+  <div class="calibration-warning">
+    <strong>calibration_warning:</strong> 확신 '높음' 적중률 7.1% &lt; '중간'
+    24.0% — 확신 표기 기준 강화 검토 (briefing-lead 제안 기록 룰)
+  </div>
+  <table style="margin-top: 12px">
+    <thead>
+      <tr>
+        <th>확신도</th>
+        <th>n(성숙)</th>
+        <th>적중</th>
+        <th>오류</th>
+        <th>±3% 이내</th>
+        <th>적중률</th>
+        <th>신규(미도래)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>높음</td>
+        <td>15</td>
+        <td>1</td>
+        <td>13</td>
+        <td>1</td>
+        <td class="down">7.1%</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td>중간~높음</td>
+        <td>8</td>
+        <td>1</td>
+        <td>5</td>
+        <td>2</td>
+        <td>16.7%</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td>중간</td>
+        <td>28</td>
+        <td>6</td>
+        <td>19</td>
+        <td>3</td>
+        <td class="up">24.0%</td>
+        <td>12</td>
+      </tr>
+      <tr>
+        <td>낮음</td>
+        <td>2</td>
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>표본 부족 (0/1)</td>
+        <td>60</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 14px; margin-top: 10px; line-height: 1.7">
+    모듈별 evening 25.0% · weekly 8.3% · morning 10.0% / 카테고리별 토큰 60.0% ·
+    종목 15.4% · ETF 10.7%. 성숙 표본의 확신도 역전('높음' &lt; '중간')은
+    27주째다. 신규 쪽은 지난주보다 더 한쪽으로 쏠렸다. 12/12~12/18 30건과 12/19
+    2건이 모두 '낮음'이고, 미도래 72건 중 '낮음'이 60건(83%)이다. 12/1~12/6
+    '중간' 12건을 빼면 확신도 칸이 사실상 상수가 됐다. 1월 성숙 후에도 '중간'과
+    '낮음'을 비교할 표본이 12건 대 60건이라 캘리브레이션 점검이 어렵다 (룰 diff
+    #3).
+  </p>
+  <div class="info-note">
+    <strong>미도래 콜의 잠정 흐름(판정 아님):</strong> 12/12~12/16 미국
+    지수·반도체 Bear 콜(SPY×2·QQQ·SMH·IWM·DIA·XRT)과 EWY 12/15 Bear는 S&amp;P
+    500이 사흘 연속 오른 구간(6,893 → 7,301)과 겹쳐 현재 방향 반대로 2.6~13.4%
+    벌어져 있다. 시간축(30일)이 지나지 않아 적중·오류로 분류하지 않는다. 첫
+    판정은 1월 중순이다.
+  </div>
+</div>
+
+<!-- 8. 점수 예측력 -->
+<div class="sec">
+  <h2>8. 점수 예측력 (score_ledger — 종목분석 점수·등급의 선행 초과수익)</h2>
+  <p style="font-size: 14px; line-height: 1.7">
+    원장 3,353행(147종목, 분석일 2026-04-13~12-19, 직전 대비 +120행) 중 평가
+    대상 3,077행. 가격 마지막 봉 2026-12-18. 초과수익 = 종목 수익률 − 벤치마크
+    (한국 6자리 KOSPI, 그 외 SPY) 동일 구간 수익률.
+  </p>
+  <table style="margin-top: 10px">
+    <thead>
+      <tr>
+        <th>등급</th>
+        <th>20거래일 n</th>
+        <th>평균 / 중앙 초과</th>
+        <th>60거래일 n</th>
+        <th>평균 / 중앙 초과</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>강력매수</td>
+        <td>42</td>
+        <td class="up">+2.81% / +0.21%</td>
+        <td>41</td>
+        <td class="down">-2.25% / -1.26%</td>
+      </tr>
+      <tr>
+        <td>매수</td>
+        <td>1,278</td>
+        <td>-0.53% / -0.37%</td>
+        <td>918</td>
+        <td>-1.55% / -0.88%</td>
+      </tr>
+      <tr>
+        <td>중립</td>
+        <td>1,136</td>
+        <td>-1.99% / -1.15%</td>
+        <td>699</td>
+        <td class="down">-6.57% / -4.70%</td>
+      </tr>
+      <tr>
+        <td>매도</td>
+        <td>83</td>
+        <td class="down">-5.80% / -6.90%</td>
+        <td>44</td>
+        <td class="down">-9.91% / -9.61%</td>
+      </tr>
+      <tr>
+        <td>강력매도</td>
+        <td>6</td>
+        <td>표본 부족</td>
+        <td>3</td>
+        <td>표본 부족</td>
+      </tr>
+      <tr>
+        <td>등급없음</td>
+        <td>64</td>
+        <td>-1.94% / 0.00%</td>
+        <td>64</td>
+        <td>-4.39% / -5.12%</td>
+      </tr>
+    </tbody>
+  </table>
+  <table style="margin-top: 10px">
+    <thead>
+      <tr>
+        <th>점수 구간</th>
+        <th>20거래일 n</th>
+        <th>평균 / 중앙 초과</th>
+        <th>60거래일 n</th>
+        <th>평균 / 중앙 초과</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>80+</td>
+        <td>60</td>
+        <td>+0.67% / +0.81%</td>
+        <td>55</td>
+        <td>-2.19% / +0.52%</td>
+      </tr>
+      <tr>
+        <td>75-80</td>
+        <td>237</td>
+        <td>-1.59% / -0.78%</td>
+        <td>186</td>
+        <td>-0.46% / +0.02%</td>
+      </tr>
+      <tr>
+        <td>70-75</td>
+        <td>578</td>
+        <td>+0.24% / -0.07%</td>
+        <td>413</td>
+        <td>-1.40% / -0.69%</td>
+      </tr>
+      <tr>
+        <td>65-70</td>
+        <td>519</td>
+        <td>-0.63% / -0.25%</td>
+        <td>333</td>
+        <td>-2.12% / -1.92%</td>
+      </tr>
+      <tr>
+        <td>60-65</td>
+        <td>466</td>
+        <td>-0.92% / -0.91%</td>
+        <td>280</td>
+        <td>-4.12% / -3.00%</td>
+      </tr>
+      <tr>
+        <td>50-60</td>
+        <td>395</td>
+        <td>-3.53% / -2.49%</td>
+        <td>235</td>
+        <td class="down">-11.40% / -8.15%</td>
+      </tr>
+      <tr>
+        <td>&lt;50</td>
+        <td>165</td>
+        <td>-3.60% / -5.06%</td>
+        <td>78</td>
+        <td class="down">-8.57% / -12.31%</td>
+      </tr>
+    </tbody>
+  </table>
+  <table style="margin-top: 10px">
+    <thead>
+      <tr>
+        <th>IC (Spearman)</th>
+        <th>20거래일</th>
+        <th>60거래일</th>
+        <th>직전(12-12) 60거래일</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>풀링</td>
+        <td>+0.088 (n 2,420)</td>
+        <td>+0.182 (n 1,580)</td>
+        <td>+0.194</td>
+      </tr>
+      <tr>
+        <td>분석일 코호트 평균</td>
+        <td>+0.122 (140개, t 5.09)</td>
+        <td class="up">+0.204 (89개, t 6.81)</td>
+        <td>+0.196 (t 6.61)</td>
+      </tr>
+      <tr>
+        <td>주간 코호트 평균</td>
+        <td>표본 부족 (26개)</td>
+        <td>표본 부족 (18개)</td>
+        <td>표본 부족</td>
+      </tr>
+      <tr>
+        <td>종목 간</td>
+        <td>+0.372</td>
+        <td>+0.311</td>
+        <td>+0.318</td>
+      </tr>
+      <tr>
+        <td>종목 내</td>
+        <td>-0.085</td>
+        <td class="down">-0.110</td>
+        <td>-0.090</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 14px; margin-top: 10px; line-height: 1.8">
+    <strong>60거래일 등급 서열의 맨 위가 처음으로 뒤집혔다.</strong> 강력매수
+    평균 초과 -2.25%(중앙 -1.26%, 22종목)가 매수 -1.55%(중앙 -0.88%)보다 낮다.
+    지난주에는 강력매수 -1.09% &gt; 매수 -1.76%였다. 점수 구간에서도 80점 이상
+    평균(-2.19%)이 75~80점(-0.46%)보다 낮다(중앙값은 +0.52% 대 +0.02%로 80점
+    이상이 약간 높다). 20거래일에서는 강력매수가 +2.81%로 여전히 가장 높다.
+    최상위 등급이 단기에는 앞서지만 석 달 보유하면 매수와 구분되지 않는다는
+    뜻이다(룰 diff #4). 매수 &gt; 중립 &gt; 매도의 아래쪽 서열은 그대로고, 60점
+    미만 구간은 중앙값 -8~-12%로 분명히 뒤처진다.<br />
+    분석일 코호트 IC는 +0.204로 조금 올랐다. 반면 종목 내 IC는 -0.078 → -0.090 →
+    -0.110으로 3주 연속 악화했다. 같은 종목에서 점수가 오른 회차일수록 이후 덜
+    오른다. 점수는 종목을 줄 세우는 데 쓰고, 한 종목의 점수 변화를 매매 신호로
+    쓰지 말라는 결론(#5)이 더 강해졌다.
+  </p>
+  <div class="info-note">
+    <strong>한계 (score_predictiveness.json limitations):</strong> ① 단일 국면
+    표본 — 분석일 2026-05-08 이후 약 7.4개월, 같은 기간 SPY -0.56%·KOSPI
+    -31.31%라 다른 국면에서는 부호가 달라질 수 있다. ② 종목당 재분석 간격이 보유
+    기간보다 짧아 수익률 구간이 겹친다. 독립 표본 수는 n보다 작고 코호트 IC의
+    t값은 과대평가돼 있다. ③ 벤치마크가 SPY·KOSPI 단일이라 채권·금·레버리지
+    ·인버스 ETF에는 맞지 않는다. ④ 점수 null 189행은 점수 구간·IC에서, 등급
+    null·비표준 64행은 등급 표에서 빠진다. ⑤ n &lt; 30 칸과 코호트 수 &lt; 30
+    IC는 표본 부족이다. ⑥ 원장은 최초 기록 후 수정하지 않으므로 timeline 파서
+    오류가 그대로 남을 수 있다.
+  </div>
+</div>
+
+<!-- 9. 룰 diff -->
+<div class="sec">
+  <h2>9. 교훈 노트 → 룰 diff 제안 (제안만 — 적용은 사용자 승인 후)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>대상 명세 파일</th>
+        <th>현재 룰</th>
+        <th>제안 룰</th>
+        <th>근거 (breakdown 수치)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1 (재확인, 2주차)</td>
+        <td>scripts/score_recommendations.py</td>
+        <td>
+          시간축 최소 경과 후에는 매 회차 현재가로 재채점(단기 콜도 경과
+          200일+까지 계속 흔들림)
+        </td>
+        <td>
+          시간축 종료일(단기 = 기준일+90일, 중기 = +365일) 종가로 판정을
+          확정하고 동결. 종료 전에는 현재가 잠정 판정, 종료 후에는 고정
+        </td>
+        <td>
+          판정 변화 6건 전부 경과 204~244일(AMD 5/7 +2.89→+25.55%, ASML 4/19
+          -10.64→-2.38%, SOXX 4/25 -11.79→-1.76%, AMZN 5/29 -6.74→-2.31%, EWJ
+          5/7 -3.61→-1.67%, TLT 5/9 -1.74→-3.07%). 헤드라인이 지난주 -3.4%p,
+          이번 주 +2.8%p로 새 정보 없이 양방향으로 움직임
+        </td>
+      </tr>
+      <tr>
+        <td>2 (재확인, 3주차)</td>
+        <td>briefing-lead calls 블록</td>
+        <td>모닝·이브닝 슬롯마다 독립적으로 콜 기록</td>
+        <td>
+          같은 티커 반대 방향 콜을 72시간 안에 쓰려면 직전 콜을 "철회"로
+          표기하고 사유 1줄 의무. 단기 판단 변화는 calls가 아니라 본문 관찰로
+        </td>
+        <td>
+          12/12~12/19 72시간 안 번복 5건: SMH 12/14 Bear→12/17 Bull, EWY 12/15
+          Bear→12/17 Bull→12/19 Bear(두 번), TLT 12/16 Bull→12/18 Bear, SPY
+          12/16 Bear→12/19 Bull. 72시간 밖도 000660 12/12 Bull→12/18 Bear, MU
+          12/13 Bull→12/18 Bear
+        </td>
+      </tr>
+      <tr>
+        <td>3 (재확인, 2주차)</td>
+        <td>briefing-lead.md 확신 표기</td>
+        <td>확신 3단계 자유 표기</td>
+        <td>
+          '낮음' 콜은 calls 블록에 기록하지 않고 본문 관찰로만 남긴다. calls에는
+          반증선이 있는 '중간' 이상만 기록
+        </td>
+        <td>
+          12/12~12/19 신규 32건 전부 '낮음'(지난주 71% → 100%). 미도래 72건 중
+          '낮음' 60·'중간' 12·'높음' 0. 성숙 표본 '낮음'은 2건(0/1)뿐이라
+          확신도별 비교 불가
+        </td>
+      </tr>
+      <tr>
+        <td>4 (신규)</td>
+        <td>scorecard-strategist.md · DailyPick 선정</td>
+        <td>
+          강력매수 = 유니버스 상위 5% + 변형 논지. 처방·추천에서 매수보다 우선
+        </td>
+        <td>
+          60거래일 초과수익이 매수 계열 이상으로 2회 연속 확인되기 전까지
+          강력매수를 비중·우선순위에서 매수와 같게 취급(등급 표기는 유지)
+        </td>
+        <td>
+          60거래일 강력매수 -2.25% / 중앙 -1.26%(n 41, 22종목) &lt; 매수 -1.55%
+          / -0.88%(n 918). 직전 -1.09% &gt; -1.76%에서 역전. 80+ 구간 평균
+          -2.19% &lt; 75~80 -0.46%. 20거래일은 강력매수 +2.81%로 우위
+        </td>
+      </tr>
+      <tr>
+        <td>5 (재확인)</td>
+        <td>reanalysis-tracker.md · DailyPick 선정</td>
+        <td>재분석 변화표의 Δ점수를 등급 변경·재추천 근거로 함께 해석</td>
+        <td>
+          Δ점수(같은 종목 버전 간)는 매매 신호로 쓰지 않음. 판단은 종목 간 점수
+          순위로만
+        </td>
+        <td>
+          종목 내 IC 60일 -0.078 → -0.090 → -0.110(3주 연속 악화) vs 종목 간
+          +0.311 · 분석일 코호트 +0.204(t 6.81)
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 13px; margin-top: 10px; color: var(--sub)">
+    ※ 제안만 기록한다. 명세 적용은 사용자 승인 후 별도 작업이다(자동 적용 금지).
+    #1~#3은 2~3주째 같은 근거가 쌓이고 있다. #4는 n 41(22종목)의 첫 역전이라 한
+    주 더 보고 판단해도 늦지 않다.
+  </p>
+</div>
+
+<!-- 10. 애널리스트 사후 평가 -->
+<div class="sec">
+  <h2>10. 애널리스트 사후 평가 (analyst_outcome.py + analyst-scraper)</h2>
+  <p style="font-size: 14px; line-height: 1.8">
+    <strong>가격 판정 280건</strong>(확정 전 항목 재계산 포함) — 적중 29 /
+    미적중 104 / 진행 중 147, 가격 없음·판정 불가 11건.
+    <strong>논리 판정 63건</strong>(4묶음 병렬) — 반영 37건(맞음 8 · 부분 22 ·
+    틀림 7), 근거 부족 보류 26건(30일 뒤 재추출). 매크로 항목 5건은 가격 판정도
+    함께 매겼다(전부 부분). 누적 평가 1,096건(직전 1,033건).
+  </p>
+  <table style="margin-top: 10px">
+    <thead>
+      <tr>
+        <th>구분</th>
+        <th>대상 · 방향</th>
+        <th>가격</th>
+        <th>논리</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="up">적중</td>
+        <td>Morgan Stanley — CRL 비중확대 상향 (비임상 CRO 선두)</td>
+        <td class="up">+89.6% (목표가 $220 초과)</td>
+        <td class="up">맞음 — 2분기 수주 전분기 대비 +12.6%</td>
+      </tr>
+      <tr>
+        <td class="up">적중</td>
+        <td>Bernstein — LNG 개시 (95% 장기 계약 저위험 구조)</td>
+        <td class="up">+32.8% (목표가 $283 초과)</td>
+        <td class="up">맞음</td>
+      </tr>
+      <tr>
+        <td class="up">맞음</td>
+        <td>Jefferies·JPM·Wedbush — ROKU 하향 (폭스 인수가 $160 수렴)</td>
+        <td>딜가 부근 고정</td>
+        <td class="up">맞음 — 주가가 인수가에 붙어 움직임</td>
+      </tr>
+      <tr>
+        <td class="down">미적중</td>
+        <td>UBS — JBL 목표가 $430 (AI 인프라 수요)</td>
+        <td class="down">-15.8%</td>
+        <td class="up">맞음 — 회계 1분기 매출 +51%, AI 매출 전망 상향</td>
+      </tr>
+      <tr>
+        <td class="down">틀림</td>
+        <td>Morgan Stanley — IQV 중립 하향 (AI 내재화 위협)</td>
+        <td class="up">주가 +57.6%</td>
+        <td class="down">틀림 — 하향 논거와 반대로 전개</td>
+      </tr>
+      <tr>
+        <td class="down">틀림</td>
+        <td>
+          유진·대신·LS·SK증권 —
+          현대차(로봇·SDV)·현대건설(원전)·삼성물산(지분가치) ·한화(인적분할)
+          재평가
+        </td>
+        <td class="down">-57.4% · -45.3% · -39.9% · -34.1%</td>
+        <td class="down">
+          틀림 — 현대차 2분기 영업이익 -20.8%, 현대건설 신규 수주 -58%, 한화
+          3분기 별도 영업이익 -20%
+        </td>
+      </tr>
+      <tr>
+        <td class="down">틀림</td>
+        <td>KeyBanc — RKLB 비중확대 (SpaceX IPO 매도 과잉)</td>
+        <td class="down">-45.1%</td>
+        <td class="down">틀림 — Neutron 2027년으로 연기</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 14px; margin-top: 10px; line-height: 1.7">
+    <strong>패턴:</strong> 6월 중순 발행분이 6개월 판정 시점에 들어왔다. 한국
+    '재평가' 콜 4건(현대차·현대건설·삼성물산·한화)은 테마 기대에 기댄 논거부터
+    틀렸고, 같은 기간 KOSPI는 -31%였다. 메모리·HDD·마벨·JBL처럼 AI 하드웨어 콜은
+    실적 논거는 맞았지만 주가가 크게 빠져 '부분'이 22건으로 가장 많다. 지난주
+    LRCX·AMAT와 같은 구조다. 반대로 헬스케어 CRO는 상향(CRL +89.6%)이 맞고
+    하향(IQV +57.6%)이 틀렸다. 매크로 전략가 5건(Dan Ives·BoA·Yardeni·
+    Hartnett·Tom Lee)은 AI 논거는 실적으로 확인됐지만 NVDA 조정 폭을 낮게 봐
+    모두 '부분'이다.
+  </p>
+  <table style="margin-top: 10px">
+    <thead>
+      <tr>
+        <th>분석가 누적 점수 (평가 5건+)</th>
+        <th>소속</th>
+        <th>평가</th>
+        <th>적중률</th>
+        <th>논리</th>
+        <th>종합</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ben Snider</td>
+        <td>Goldman Sachs</td>
+        <td>9</td>
+        <td>92.9%</td>
+        <td>0.89</td>
+        <td class="up">0.93</td>
+      </tr>
+      <tr>
+        <td>James Schneider</td>
+        <td>Goldman Sachs</td>
+        <td>7</td>
+        <td>100% (적중 판정 1건)</td>
+        <td>0.70</td>
+        <td class="up">0.86</td>
+      </tr>
+      <tr>
+        <td>Dubravko Lakos-Bujas</td>
+        <td>JPMorgan</td>
+        <td>5</td>
+        <td>75.0%</td>
+        <td>0.80</td>
+        <td class="up">0.83</td>
+      </tr>
+      <tr>
+        <td>한동희 (Bottom)</td>
+        <td>SK증권</td>
+        <td>6</td>
+        <td>0%</td>
+        <td>0.63</td>
+        <td class="down">0.28</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="info-note">
+    James Schneider가 이번 주 7건으로 순위 기준(5건)을 넘어 2위에 들어왔다. 다만
+    적중 판정이 1건뿐이라 적중률 100%는 소표본이다. 지난주 3위 Mike
+    Wilson(0.78)은 4위로 밀렸다. Bottom은 그대로다. meta.json·summary.html 갱신
+    + index.html 재빌드(3,044건). 보류 누계 180건(논거 없음 24건 포함).
+    분석가·소속별 성적표:
+    <a href="/analyst/scoreboard">/analyst/scoreboard</a>
+  </div>
+</div>
+
+<!-- 11. 데일리픽 논지 판정 -->
+<div class="sec">
+  <h2>11. 데일리픽 논지 판정 (재추천 묶음/분리)</h2>
+  <p style="font-size: 14px; line-height: 1.7">
+    미판정 재픽 7건 처리 — <strong>보강 7</strong>(TSM·V×3·MA·SGOV×2) · 동일 0 ·
+    전환 0. 7건 모두 핵심 성장 동력은 그대로다. 가장 크게 바뀐 경우는 TSM(v5 →
+    v24)이다. 6월에는 PER 22~27배 고점권이라 기대수익을 +12%로 낮췄지만, 지금은
+    고점 대비 -30%·선행 PER 14.6배로 할인 근거가 생겼고, 수출통제·엔비디아 대만
+    선적 재검토가 새 리스크로 더해졌다. SGOV는 인하 사이클의 '소득 점감'에서
+    12/9 인상 뒤 '분배 상향'으로 금리 근거가 뒤집혔지만, 현금 대용이라는 노출
+    논리는 같아 보강으로 판정했다. V·SGOV의 반복 재픽(같은 버전)은 같은 판정을
+    이어 붙였다. 큐 잔여 0건.
+  </p>
+</div>
+
+<!-- 푸터 -->
+<div class="sec" style="text-align: center">
+  <p style="font-size: 13px; color: var(--sub)">
+    📈 성과 리뷰 (C-9 단독) · 평가창 2026-04~06 성숙분 + 12월 신규 콜 · 결정적
+    채점 ±3% 임계<br />
+    관련 명령: /주간리포트(C-9 부속) · /성과리뷰 [1w|2w|1m|3m]
+  </p>
+  <p style="margin-top: 12px; font-size: 12px; color: var(--sub)">
+    생성: 메인 직접 조립 | 모드: performance_review | 데이터 기준:
+    score_recommendations.py 2026-12-19 19:09 KST
+  </p>
+</div>
+<div class="disclaimer">
+  <h4>주의사항</h4>
+  <ul style="padding-left: 16px">
+    <li>
+      본 리포트는 <strong>관찰·해석·시나리오 목적</strong>이며, 매수·매도 추천이
+      아닙니다.
+    </li>
+    <li>모든 투자 결정은 본인의 판단과 책임 하에 이뤄져야 합니다.</li>
+    <li>
+      적중률 수치는 결정적 자동 채점 기준이며, 임계·게이팅 기준 변경 시 직전
+      수치와 직접 비교가 부적절합니다.
+    </li>
+    <li>
+      12월 신규 콜 72건은 시간축 미도래로 아직 적중률에 반영되지 않았습니다.
+    </li>
+    <li>과거 수익률·성과가 미래 결과를 보장하지 않습니다.</li>
+    <li>본 브리핑은 공개 콘텐츠이며, 개인 맞춤 조언이 아닙니다.</li>
+    <li>세금·수수료·환율 변동 등 실제 투자 비용을 반드시 고려하세요.</li>
+  </ul>
+</div>
+
+    <!-- JavaScript -->
+    <script>
+      function applyTheme(light) {
+        if (light) {
+          document.body.setAttribute("data-theme", "light");
+          document.getElementById("theme-icon").textContent = "🌙";
+          document.getElementById("theme-label").textContent = "다크 모드";
+        } else {
+          document.body.removeAttribute("data-theme");
+          document.getElementById("theme-icon").textContent = "☀️";
+          document.getElementById("theme-label").textContent = "라이트 모드";
+        }
+        localStorage.setItem("theme", light ? "light" : "dark");
+      }
+      function toggleTheme() {
+        applyTheme(document.body.getAttribute("data-theme") !== "light");
+      }
+      (function () {
+        applyTheme(localStorage.getItem("theme") === "light");
+      })();
+    </script>
+  </body>
+</html>
