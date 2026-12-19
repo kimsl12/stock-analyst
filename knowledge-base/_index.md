@@ -365,6 +365,9 @@ SUPPLY_CHAIN_PLACEHOLDER
 > **[2026-11-25 정정 안내]** 아래 KB 업데이트 이력 표의 과거 날짜 행은 이력 보존 원문이다. 이 가운데 '셧다운 블랙아웃·9·10월 BLS 미발표' 서술은 `macro/us_economy.md` 상단 2026-11-25 정정 블록으로 대체됨.
 
 | 날짜 | 파일 | 변경 | 레코드 |
+| 2026-12-19 | `macro/us_economy.md` | **해고 반세기 최저(청구 4주평균 187K)·소매 컨트롤 +0.7% vs NFP -6K — 위원 전원 추가 인상 시사, 10Y 4.98%** -- 근원 PPI +0.4% 상회·임금 +3.0%(2021년 이후 최저)·GDPNow 4Q 1.7%, S&P 주간 +3.33%·VIX 17.39·HY 3.71%, ECB·BOJ 동시 인상, 1월 인상 ~77~80%·미시간 확정 [미검증] | +10 |
+| 2026-12-19 | `macro/korea_economy.md` | **코스피 주간 +1.70%(5,150.48)에도 외국인 8~9거래일 연속 순매도·원화 1,348.5로 약세 — 금통위 의사록 '추가 인상 신중론'** -- 12/15 -2.36%(외국인 -2.8조), 11월 취업자 +9.4만(5개월 최소)·청년 고용률 43.2%, 국고채 3Y 3.531%/10Y 3.588%, 수입물가 -4.1%, 12/17~18 수급·12월 1~20일 수출 [미수집] | +7 |
+| 2026-12-19 | `macro/supply_chain.md` | **유가 4개월 저점 후 반등(WTI $81.05 +5.0%·Brent 2월물 $90.48 +6.7%) — 중동 탱커 공격 재확산·EIA -2.1M** -- US-中 휴전 1/10 D-22 공식 연장 부재(희토류 조건부), WCI $4,609↑ vs BDI 3,172↓, EU 저장률 57.16% 급락·TTF €70.46, BZ=F 3월물 롤오버 명시, NdPr 가격 [불일치] | +12 |
 | 2026-12-19 | `industry/quantum.md` | **양자주 4일 연속 급반등 IONQ +26.6%·QNT +33.2%(SOX 동조, 고유 촉매 미확인)** -- Terra Quantum SPAC F-4 EV $3.5B·ORCA £32M·QphoX €25M·Quantinuum→Monarch $40M / D-Wave 게이트모델 QuantumCT $15M·IonQ UAE·IISc / ProQure planqc 1,000Q·MS 뉴멕시코 / Google+KTH secp256k1 21초·Zapata Q-Day 2030/2031 / PQC 신규 표준 없음·NVision 양자 MRI / Maybell+SDT 한국 유통 | +8 |
 | 2026-12-19 | `industry/space.md` | **우주주 주간 전면 반등·RKLB Viasat $591M 수주** -- ASTS +17.6%·LUNR +15.3%·PL +11.6%·RKLB +7.4%·SPCX +6.4%($153.98)·RKLB Equatys Flatellite 버스 160기(옵션 ~$1B)·Starship F16 12/20 발사 목표(양단 catch 재시도)·Amazon Leo LF-04 12/19(Vulcan 실패 후 첫 발사)·PL FQ3 매출 $107.1M(+32%)·€450.8M·한화에어로 -10.4% | +9 |
 | 2026-12-19 | `industry/smr.md` | **AI 리스크온에 원자력 고베타 전면 반등(OKLO +20.7%·XE +22.4%·CEG +21.3%)** -- Radiant·MARVEL 임계(2026 임계 6社)·G20 Kazatomprom-Kairos/Holtec-Uzatom·폴란드 BWRX-300 6기·Comanche Peak-Amazon 1.2GW PUCT 승인·우라늄 스팟 $89.78/장기 $98.50 | +11 |
