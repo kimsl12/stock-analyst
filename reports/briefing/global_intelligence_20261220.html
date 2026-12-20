@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>글로벌 인텔리전스 (MODULE G) — 2026-12-20</title>
+<style>
+  /* ===== JW Research 통합 디자인 시스템 v1 (2026-06-11) =====
+     report_template.py 와 동일 토큰 — 종목·브리핑 리포트가 같은 팔레트·타이포 공유.
+     변수명·클래스명은 generator 명세 호환을 위해 보존. */
+  @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+  :root {
+    --bg: #0a1118;
+    --card: #121b26;
+    --card2: #0e151e;
+    --text: #e9edf3;
+    --sub: #93a1b3;
+    --border: #22303f;
+    --up: #2fbf71;
+    --down: #f4576a;
+    --neutral: #8b97a5;
+    --highlight: #5b9dff;
+    --warning: #e5a43b;
+    --debate: #9d7bff;
+    --contrarian: #f08c4a;
+  }
+
+  /* 라이트 모드 — 토큰만 교체 (컴포넌트는 color-mix 가 자동 추종) */
+  [data-theme="light"] {
+    --bg: #f3f5f9;
+    --card: #ffffff;
+    --card2: #f7f9fc;
+    --text: #19222e;
+    --sub: #5c6878;
+    --border: #d9e1ea;
+    --up: #15803d;
+    --down: #ce2f40;
+    --neutral: #5c6878;
+    --highlight: #1d6fe0;
+    --warning: #a16207;
+    --debate: #6644cc;
+    --contrarian: #c2571f;
+  }
+  [data-theme="light"] .warning-13f {
+    background: #fff8c5 !important;
+    color: #a16207;
+    border-color: #a16207;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family:
+      "Pretendard Variable",
+      Pretendard,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      "Apple SD Gothic Neo",
+      "Noto Sans KR",
+      sans-serif;
+    padding: 20px 18px 28px;
+    max-width: 920px;
+    margin: 0 auto;
+    font-size: 15.5px;
+    line-height: 1.66;
+    transition:
+      background 0.3s,
+      color 0.3s;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 마스트헤드 — 리서치 노트 스타일 (좌측 정렬 + 액센트 룰) */
+  .header {
+    text-align: left;
+    padding: 26px 0 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+    position: relative;
+  }
+  .header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 64px;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--highlight), transparent);
+  }
+  .header h1 {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .header .meta {
+    color: var(--sub);
+    font-size: 13.5px;
+    letter-spacing: 0.01em;
+  }
+
+  /* 레짐 스트립 [v3.29] — 최근 30일 위험선호 레짐 (regime.json strip_html 그대로 삽입) */
+  .regime-strip {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 9px;
+  }
+  .regime-strip .rg-cell {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+    opacity: 0.85;
+  }
+  .regime-strip .rg-label {
+    font-size: 11px;
+    color: var(--sub);
+    margin-left: 7px;
+  }
+
+  /* 색상 클래스 */
+  .up {
+    color: var(--up);
+  }
+  .down {
+    color: var(--down);
+  }
+  .neutral {
+    color: var(--neutral);
+  }
+  .highlight {
+    color: var(--highlight);
+  }
+  .warning {
+    color: var(--warning);
+  }
+
+  /* 셀 배경 */
+  .bg-up {
+    background: color-mix(in srgb, var(--up) 10%, transparent);
+  }
+  .bg-down {
+    background: color-mix(in srgb, var(--down) 10%, transparent);
+  }
+  .bg-warning {
+    background: color-mix(in srgb, var(--warning) 10%, transparent);
+  }
+  .bg-highlight {
+    background: color-mix(in srgb, var(--highlight) 10%, transparent);
+  }
+
+  /* 섹션 카드 */
+  .sec {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+  }
+  .sec h2 {
+    font-size: 16.5px;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .sec h2::before {
+    content: "";
+    width: 3.5px;
+    height: 15px;
+    border-radius: 2px;
+    background: var(--highlight);
+    flex: none;
+  }
+  .sec h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--highlight);
+    margin: 16px 0 8px;
+  }
+
+  /* 표 — 금융 데이터 표준 (소형 헤더 + tabular 숫자) */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  th {
+    background: transparent;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 650;
+    font-size: 12px;
+    color: var(--sub);
+    letter-spacing: 0.05em;
+    border-bottom: 1.5px solid var(--border);
+  }
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  }
+  tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--text) 2.5%, transparent);
+  }
+  tr:hover {
+    background: color-mix(in srgb, var(--highlight) 7%, transparent);
+  }
+
+  /* debate-card (보라) — 핵심 논쟁 */
+  .debate-card {
+    background: color-mix(in srgb, var(--debate) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--debate) 22%, transparent);
+    border-left: 4px solid var(--debate);
+    border-radius: 0 10px 10px 0;
+    padding: 15px 18px;
+    margin: 14px 0;
+  }
+  .debate-card .card-title {
+    color: var(--debate);
+    font-weight: 750;
+    margin-bottom: 8px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+  .debate-card .bull {
+    color: var(--up);
+    margin-top: 6px;
+  }
+  .debate-card .bear {
+    color: var(--down);
+    margin-top: 6px;
+  }
+  .debate-card .verdict {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed color-mix(in srgb, var(--debate) 30%, transparent);
+  }
+
+  /* contrarian-card (주황) — 과소평가 포인트 */
+  .contrarian-card {
+    background: color-mix(in srgb, var(--contrarian) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--contrarian) 22%, transparent);
+    border-left: 4px solid var(--contrarian);
+    border-radius: 0 10px 10px 0;
+    padding: 15px 18px;
+    margin: 14px 0;
+  }
+  .contrarian-card .card-title {
+    color: var(--contrarian);
+    font-weight: 750;
+    margin-bottom: 8px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+  .contrarian-card .assumption {
+    color: var(--neutral);
+    font-style: italic;
+    margin-top: 6px;
+  }
+  .contrarian-card .signal {
+    margin-top: 6px;
+  }
+  .contrarian-card .probability {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed
+      color-mix(in srgb, var(--contrarian) 30%, transparent);
+  }
+
+  /* 시그널 바 */
+  .signal-bar {
+    margin: 8px 0;
+    height: 8px;
+    background: color-mix(in srgb, var(--text) 7%, transparent);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .signal-bar .fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+  .signal-bar.up .fill {
+    background: linear-gradient(90deg, var(--up), #2ea043);
+  }
+  .signal-bar.down .fill {
+    background: linear-gradient(90deg, var(--down), #da3633);
+  }
+  .signal-bar.warning .fill {
+    background: linear-gradient(90deg, var(--warning), #b08800);
+  }
+  .signal-bar.neutral .fill {
+    background: linear-gradient(90deg, var(--neutral), #6e7681);
+  }
+
+  /* 히트맵 (6셀) */
+  .heatmap {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .heatmap .cell {
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 13px;
+  }
+  .heatmap .green {
+    background: color-mix(in srgb, var(--up) 14%, transparent);
+    color: var(--up);
+  }
+  .heatmap .yellow {
+    background: color-mix(in srgb, var(--warning) 14%, transparent);
+    color: var(--warning);
+  }
+  .heatmap .red {
+    background: color-mix(in srgb, var(--down) 14%, transparent);
+    color: var(--down);
+  }
+
+  /* 시나리오 트리 (G-8) */
+  .scenario-tree {
+    margin: 14px 0;
+  }
+  .scenario-tree .root {
+    text-align: center;
+    padding: 12px;
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    border-radius: 8px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+  }
+  .scenario-tree .branches {
+    display: flex;
+    gap: 14px;
+  }
+  .scenario-tree .branch {
+    flex: 1;
+    padding: 14px;
+    border-radius: 8px;
+  }
+  .scenario-tree .branch.a {
+    background: color-mix(in srgb, var(--up) 6%, transparent);
+    border: 1px solid var(--up);
+  }
+  .scenario-tree .branch.b {
+    background: color-mix(in srgb, var(--down) 6%, transparent);
+    border: 1px solid var(--down);
+  }
+  .scenario-tree .prob-bar {
+    width: 100%;
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    height: 6px;
+    border-radius: 3px;
+    margin-top: 8px;
+  }
+  .scenario-tree .prob-bar .fill {
+    height: 6px;
+    border-radius: 3px;
+  }
+
+  /* 연쇄 효과 플로우 (G-6) */
+  .cascade {
+    margin: 14px 0;
+  }
+  .cascade .step {
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 8px 0;
+  }
+  .cascade .first {
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    border-left: 3px solid var(--neutral);
+  }
+  .cascade .second {
+    background: color-mix(in srgb, var(--highlight) 8%, transparent);
+    border-left: 3px solid var(--highlight);
+  }
+  .cascade .third {
+    background: color-mix(in srgb, var(--warning) 8%, transparent);
+    border-left: 3px solid var(--warning);
+  }
+
+  /* 4종 포트폴리오 그리드 */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .portfolio-card {
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .portfolio-card h4 {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  /* 태그 시스템 */
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .tag-red {
+    background: color-mix(in srgb, var(--down) 14%, transparent);
+    color: var(--down);
+  }
+  .tag-green {
+    background: color-mix(in srgb, var(--up) 14%, transparent);
+    color: var(--up);
+  }
+  .tag-yellow {
+    background: color-mix(in srgb, var(--warning) 14%, transparent);
+    color: var(--warning);
+  }
+  .tag-blue {
+    background: color-mix(in srgb, var(--highlight) 14%, transparent);
+    color: var(--highlight);
+  }
+  .tag-purple {
+    background: color-mix(in srgb, var(--debate) 14%, transparent);
+    color: var(--debate);
+  }
+
+  /* 이벤트 배지 */
+  .event-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 2px;
+  }
+  .badge-critical {
+    background: color-mix(in srgb, var(--down) 18%, transparent);
+    color: var(--down);
+    border: 1px solid var(--down);
+  }
+  .badge-high {
+    background: color-mix(in srgb, var(--warning) 18%, transparent);
+    color: var(--warning);
+    border: 1px solid var(--warning);
+  }
+  .badge-normal {
+    background: color-mix(in srgb, var(--highlight) 14%, transparent);
+    color: var(--highlight);
+    border: 1px solid var(--highlight);
+  }
+
+  /* 이슈 카드 */
+  .issue-card {
+    background: color-mix(in srgb, var(--text) 3%, transparent);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 10px 0;
+    border-left: 3px solid var(--border);
+  }
+  .issue-card.critical {
+    border-left-color: var(--down);
+  }
+  .issue-card.high {
+    border-left-color: var(--warning);
+  }
+  .issue-card.normal {
+    border-left-color: var(--highlight);
+  }
+  .issue-title {
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+  .issue-secondary {
+    color: var(--sub);
+    font-size: 13px;
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px dashed color-mix(in srgb, var(--text) 7%, transparent);
+  }
+
+  /* 시그널 아이템 (수평 정렬) */
+  .signal-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0;
+    font-size: 14px;
+  }
+  .signal-label {
+    width: 120px;
+    flex-shrink: 0;
+    color: var(--sub);
+  }
+  .signal-value {
+    width: 120px;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+  .signal-bar-wrap {
+    flex: 1;
+  }
+
+  /* 위험도 게이지 */
+  .risk-gauge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .risk-dots {
+    display: flex;
+    gap: 4px;
+  }
+  .risk-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--text) 7%, transparent);
+  }
+  .risk-dot.active-1,
+  .risk-dot.active-2 {
+    background: var(--up);
+  }
+  .risk-dot.active-3 {
+    background: var(--warning);
+  }
+  .risk-dot.active-4,
+  .risk-dot.active-5 {
+    background: var(--down);
+  }
+
+  /* 프리마켓 배지 */
+  .premarket-badge {
+    display: inline-block;
+    background: rgba(88, 166, 255, 0.12);
+    border: 1px solid var(--highlight);
+    color: var(--highlight);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 6px;
+  }
+
+  /* 13F 시차 경고 */
+  .warning-13f {
+    background: color-mix(in srgb, var(--warning) 10%, transparent);
+    border: 1px solid var(--warning);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    color: var(--warning);
+    font-size: 14px;
+  }
+  .warning-13f::before {
+    content: "⚠️ ";
+  }
+
+  /* 푸터 */
+  .footer {
+    margin-top: 32px;
+    padding: 20px;
+    background: var(--card);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .footer h3 {
+    color: var(--highlight);
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+  .footer table {
+    font-size: 13px;
+  }
+  .footer code {
+    background: color-mix(in srgb, var(--text) 7%, transparent);
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: var(--warning);
+  }
+  .cmd-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  /* 주의사항 (F-7, G-9) */
+  .disclaimer {
+    margin-top: 24px;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--sub);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .disclaimer h4 {
+    color: var(--warning);
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  /* 예측 시장 (Polymarket) */
+  .prediction-bar {
+    margin: 6px 0;
+    height: 24px;
+    background: color-mix(in srgb, var(--text) 7%, transparent);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .prediction-bar .fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .prediction-bar .fill.high {
+    background: linear-gradient(90deg, var(--up), #2ea043);
+  }
+  .prediction-bar .fill.mid {
+    background: linear-gradient(90deg, var(--warning), #b08800);
+  }
+  .prediction-bar .fill.low {
+    background: linear-gradient(90deg, var(--down), #da3633);
+  }
+  .prediction-bar .pct {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .pm-change-up {
+    color: var(--up);
+    font-size: 12px;
+  }
+  .pm-change-down {
+    color: var(--down);
+    font-size: 12px;
+  }
+  .pm-source {
+    color: var(--sub);
+    font-size: 11px;
+    font-style: italic;
+    margin-top: 6px;
+  }
+
+  /* 모바일 */
+  @media (max-width: 600px) {
+    body {
+      padding: 12px;
+      font-size: 15px;
+    }
+    .header h1 {
+      font-size: 22px;
+    }
+    .heatmap {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .portfolio-grid {
+      grid-template-columns: 1fr;
+    }
+    .scenario-tree .branches {
+      flex-direction: column;
+    }
+    .signal-label {
+      width: 80px;
+    }
+    .signal-value {
+      width: 90px;
+    }
+    .cmd-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<div
+  style="
+    position: sticky;
+    top: 0;
+    z-index: 99;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px;
+    display: flex;
+    justify-content: flex-end;
+  "
+>
+  <button
+    onclick="toggleTheme()"
+    style="
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    "
+  >
+    <span id="theme-icon">☀️</span> <span id="theme-label">라이트 모드</span>
+  </button>
+</div>
+<div class="header">
+  <h1>🌐 글로벌 인텔리전스 (MODULE G) — 2026-12-20 (일)</h1>
+  <div class="meta">
+    메인 스레드 직접 조립 (generator 토큰 초과 우회) ·
+    global-macro-analyst(mode=full·KB 기반·웹검색 0회) 작성 · 2026-12-20 21시대
+    KST · 일요일 예약 실행
+  </div>
+  <div class="meta" style="margin-top: 4px">
+    데이터 기준: knowledge-base/macro/ 8파일(12/13~12/20) + fred_snapshot.json
+    SSOT(관측 12/11~12/18) + house_view v25(26차 재심사 12/19) +
+    scripts/market_snapshot.py 12/20 21:09 KST 수집본(44/44) · ★일요일 전면 휴장
+    — 유일 live=크립토(21:00 KST)·지수/FX/원자재/금리=금요일(12/18) 확정 종가
+    승계 · 유가·금은 정산값 기준(WTI $81.25·Brent $90.02 — 스냅샷 시간봉값
+    미사용)
+  </div>
+  <div class="meta" style="margin-top: 4px">
+    레짐: <strong>중립 3일째</strong> — 추세 상승(S&amp;P MA20 +1.49%) · VIX
+    <strong>17.39</strong>(주간 −25.2%) · 10Y <strong>4.98%</strong>(주간
+    +9.6bp·5%까지 2bp) · 2Y 4.81% · 10Y-2Y +0.17 · DFF 4.14% · HY
+    <strong>3.71%(주중 정점 3.91%)</strong> · CNN F&amp;G
+    <strong>40.4(공포)</strong>·크립토 F&amp;G 13 · 금 $3,677.9 · WTI
+    $81.25·Brent <strong>$90.02</strong> · ICE DXY 106.29·달러 광의 125.16 ·
+    BTC(live) <strong>$46,471</strong> → 가중치 <strong>상승장</strong>
+  </div>
+  <div class="regime-strip"><span class="rg-cell" style="background:var(--down)" title="2026-11-21 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-22 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-23 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-24 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-25 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-26 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-27 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-28 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-29 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-11-30 리스크오프"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-01 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-02 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-03 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-04 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-05 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-06 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-07 중립"></span><span class="rg-cell" style="background:var(--down)" title="2026-12-08 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-12-09 리스크오프"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-10 중립"></span><span class="rg-cell" style="background:var(--down)" title="2026-12-11 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-12-12 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-12-13 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-12-14 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-12-15 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-12-16 리스크오프"></span><span class="rg-cell" style="background:var(--down)" title="2026-12-17 리스크오프"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-18 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-19 중립"></span><span class="rg-cell" style="background:var(--neutral)" title="2026-12-20 중립"></span><span class="rg-label">레짐 최근 30일</span></div>
+</div>
+
+
+<div class="sec">
+  <h2><span>🧭 이번 주기 한 줄 요약 (3초 triage)</span></h2>
+<div style="margin: 10px 0 16px">
+  <div class="signal-item">
+    <span class="signal-label">위험등급</span>
+    <span class="signal-value down"
+      >🔴 4/5 위험 (상향 압력 해소·구성 교체)</span
+    >
+    <div class="signal-bar-wrap">
+      <div class="signal-bar down">
+        <div class="fill" style="width: 80%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="signal-item">
+    <span class="signal-label">레짐</span>
+    <span class="signal-value neutral">중립 3일째 (추세 상승·MA20 +1.49%)</span>
+    <div class="signal-bar-wrap">
+      <div class="signal-bar neutral">
+        <div class="fill" style="width: 55%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="signal-item">
+    <span class="signal-label">투자심리 (F&amp;G)</span>
+    <span class="signal-value neutral"
+      >😟 40.4 공포 (24.5서 회복) · 크립토 13</span
+    >
+    <div class="signal-bar-wrap">
+      <div class="signal-bar neutral">
+        <div class="fill" style="width: 40.4%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="signal-item">
+    <span class="signal-label">변동성 (VIX)</span>
+    <span class="signal-value up">17.39 (주간 −25.2%)</span>
+    <div class="signal-bar-wrap">
+      <div class="signal-bar up">
+        <div class="fill" style="width: 35%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="signal-item">
+    <span class="signal-label">신용 (HY)</span>
+    <span class="signal-value up">3.71% (정점 3.91%서 −20bp)</span>
+    <div class="signal-bar-wrap">
+      <div class="signal-bar up">
+        <div class="fill" style="width: 60%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="signal-item">
+    <span class="signal-label">금리 (10Y)</span>
+    <span class="signal-value down">4.98% (5.00%까지 2bp·주간 +9.6bp)</span>
+    <div class="signal-bar-wrap">
+      <div class="signal-bar down">
+        <div class="fill" style="width: 88%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="signal-item">
+    <span class="signal-label">에너지 (Brent)</span>
+    <span class="signal-value down">$90.02 (호르무즈 1/1 통항 금지 예고)</span>
+    <div class="signal-bar-wrap">
+      <div class="signal-bar down">
+        <div class="fill" style="width: 72%"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <ul style="line-height:1.7;padding-left:20px">
+    <li><strong>위험등급 🔴 4/5 (위험·상향 압력 해소·구성 교체)</strong> · 레짐 중립 3일째(추세 상승·S&amp;P MA20 +1.49%) · 투자심리 CNN F&amp;G 40.4(공포·1주 전 24.5)·크립토 F&amp;G 13(극공포) · 변동성 VIX 17.39(주간 −25.2%) · 신용 HY 3.71%(주중 정점 3.91%) · 다음 갈림길 <strong>12/21(월) 한국 하이닉스 1,194,000·원화 1,340/1,350 → 12/23(수) 근원 PCE 3.3% 컨센서스·10Y 5.00%(2bp 앞) → 12/24 주간 종가 → 2027-01-01 이란 통항 금지 시행일</strong>.</li>
+    <li><strong>지배 변수 = '돈줄은 다시 열렸다, 이번엔 금리가 문제다 — 리스크 출처가 AI 자금 조달·신용에서 글로벌 동시 긴축(Fed·ECB·BOJ)·10Y 5% 재시험·유가의 정책 변수 복귀로 이동'(등급 불변).</strong> 같은 주에 Anthropic 조달 관련 보도(공식 미확인)로 NVDA +11.75%·SOX 주간 +11.20%, HY는 3.91%에서 3.71%로 돌아왔다. 지난주 리스크였던 '돈줄'은 반대 뉴스로 풀렸다. 대신 ECB 2.75%(올해 세 번째·근거 '에너지 충격 지속')·BOJ 1.50%·BOE 5대4 동결이 연준 12/9 인상과 겹쳤고, 10Y는 인상 없이 +9.6bp(4.98%), Brent는 호르무즈 확전 속 $90.02로 2주 보합을 회복했다.</li>
+    <li><strong>금리 해석 — 지난주 '인상에도 장기금리 하락'은 한 주 만에 '인상 없이 장기금리 상승'으로 뒤집혔다. 피벗 기대는 테이블 밖이다.</strong> 위원 발언은 전원 추가 인상 방향(Cook·Musalem·Williams·Waller·Kashkari), 근원 PPI +0.4%(예상 +0.2%), 근원 PCE 컨센서스 3.3%(10월 3.26%보다 높음). 직전 GI 숨은★가 지목한 '역수렴' 경로(유가가 다시 올라 장기금리가 정책금리 쪽으로 되돌아감)가 그대로 실현됐다. 성탄 주간의 얇은 유동성에서 수요일 숫자 하나가 방향을 정한다.</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <h2><span>🧭 오늘의 핵심 논지</span></h2>
+  <p>직전(12/13)의 지배 프레임은 '<strong>수요는 확인, 돈줄은 흔들림 — 리스크 출처가 AI 자금 조달·신용 재확대 + 긴축 실행으로 이동</strong>'이었다. 1주가 지나 그 프레임의 <strong>돈줄 쪽 절반이 반대로 풀렸다.</strong> 월·화는 지난주의 연장이었다 — S&amp;P는 6,893.46(12/15)까지 밀렸고 SOX는 8,886·8,840으로 하우스 뷰 HV3 경계선 9,000 아래 종가를 두 번 더 찍었으며, HY는 12/15 관측 <strong>3.91%</strong>로 강등 트리거 4.00%에 9bp까지 다가갔다. NVDA는 12/15 $119.22(2025년 5월 이후 최저 종가·10/6 고점 대비 −51.0%)였다. 수요일부터 방향이 바뀌었다. 애플-마이크론 메모리 협력 보도와 소매판매(휘발유 제외 +0.5%·컨트롤그룹 +0.7%)로 SOX +5.99%, 목요일 Anthropic 관련 자금 보도(공식 미확인)로 S&amp;P +3.19%·NVDA +11.75%, 금요일 사상 최대 분기 만기를 +1.46%로 넘겼다. <strong>신용이 처음으로 반등을 확인했다</strong> — HY 3.91%→3.71%(FRED 12/17). 오라클은 분기 FCF −$24.4B에도 'FY27~FY30 투자 사이클 자금 확보 완료'를 밝혔고 CRWV는 투자등급 대출 클로징 보도에 주간 +36.2%였다(tech_breakthrough 12/20).</p>
+  <p>★<strong>그러나 이번 주의 진짜 새 축은 금리와 에너지다.</strong> 한 달 안에 연준(12/9)·ECB(12/17·예금 2.75%·12/23 적용)·BOJ(12/18·1.50%·12/21 적용)가 모두 올렸고, BOE는 5대4로 겨우 동결했다. ECB는 인상 근거로 '3월 이후 에너지 충격 지속'을 적었다(📄 [Policy] ECB 결정 12/17·research/_index.md). 그 사이 호르무즈는 확전 국면으로 바뀌었다 — 이란은 12/11 '이스라엘 항구 기항 선박 2027-01-01부터 24개월 통항 금지'를 예고했고, 12/14~16 '봉쇄 돌파 명령'·IRGC '관리 신단계'·걸프 5개국 '공동교전국' 지목, UKMTO 경보는 12/13 이후 10건이다(geopolitics 12/20). WTI는 12/15 4개월 최저 정산 $76.08 뒤 $81.25로 돌아왔고(HV4 소거 카운트 4/5 도달 후 리셋), BEI는 2.09→2.14%로 따라 올랐다. <strong>10Y 4.98%·30Y 5.37%·곡선 +0.17%p 재스티프닝</strong> — 장기 쪽이 더 올랐다.</p>
+  <p>★<strong>한국은 반만 받았다.</strong> KOSPI +1.70%·하이닉스 +5.15% vs SOX +11.20%. 마이크론은 사상 최대 실적(매출 $63.61B·FQ2 가이던스 $68.0B·HBM 2027 물량 완판)에도 다음 날 −6.22%였다. 경영진이 '수출통제 라이선스·데이터센터 규제/자금 조달·소비자 약세가 수요 전망에 영향'이라고 말한 대목(tech_breakthrough 12/20)과, 같은 날 러트닉 상원 청문회에서 상무부가 '중국 유출 시 칩 작동불능' 소프트웨어 의무화 규정을 작업 중이라고 밝힌 사실이 겹친다. 외국인은 9거래일 연속 순매도 우위(12/16 기준), 원화는 1,325.9→1,344.0으로 약해져 달러 환산 KOSPI는 주간 +0.3%에 그쳤다.</p>
+  <p><strong>지배 프레임: "돈줄은 다시 열렸고(HY −20bp·조달 뉴스) 수요도 다시 확인됐다(마이크론·오라클 RPO). 이번 주 리스크의 출처는 글로벌 동시 긴축과 10Y 5% — 그리고 호르무즈가 유가를 다시 '중앙은행의 근거'로 되돌렸다. AI 내부 분화의 축은 '현금 vs 차입'에서 '연산칩 vs 메모리(규제 노출 포함)'로 바뀌었다."</strong> 종합 매크로 위험 <strong>4(위험) 유지 — 상향 압력은 해소, 구성 교체.</strong> 신용·변동성·심리는 개선됐다(완화 쪽). 그러나 금리 수준·동시 긴축·에너지 재점화·1월 공급망 패키지(1/1→1/10→1/27)가 같은 6주 창에 몰려 있다. 3 완화는 수요일 PCE가 열쇠다. ★<strong>5 격상 트리거 = 10Y 5.00% 종가 돌파 + '금리↑·주식↓' 전환 + HY 3.90% 재확대 + WTI $88 위.</strong></p>
+</div>
+
+<div class="sec">
+  <h2><span>🏦 Fed 방향 3중 교차검증 (메모리 의무 — 2026 레짐 = 매파, 단일 수치 단정 금지 · dovish_reflex 가드)</span></h2>
+  <ul style="line-height:1.7;padding-left:20px">
+    <li>① <strong>FRED 하드데이터:</strong> DFF <strong>4.14%</strong>(12/17·1개월 전 3.88 → 12/9 인상 반영 유지)·2Y <strong>4.81%</strong>(12/17·1주 전 4.78·1개월 전 4.80)·10Y <strong>4.99%</strong>(DGS10 12/17·12/18 종가 4.98%·1주 전 4.93)·10Y-2Y <strong>+0.17%p</strong>(12/18·1주 +0.14·1년 +0.66 → 평탄화 멈추고 재스티프닝)·BEI <strong>2.14%</strong>(12/18·1주 2.09)·CPI <strong>3.73% YoY</strong>(11월)·Core PCE <strong>3.26%</strong>(10월)·UNRATE <strong>4.0%</strong>·PAYEMS <strong>−6천</strong>(11월)·INDPRO <strong>+1.84% YoY</strong>(11월·10월 1.66)·HY <strong>3.71%</strong>(12/17·1주 3.76·1개월 3.43)·VIX <strong>20.38</strong>(12/17)·DTWEXBGS <strong>125.16</strong>(12/11·1주 전 124.59)·M2 23,532.8B(10월). = 정책금리 유지 + 장기금리·기대 인플레 재상승 + 신용 소폭 축소. [FRED: DFF·DGS2·DGS10·BAMLH0A0HYM2·VIXCLS 2026-12-17 / T10Y2Y·T10YIE 2026-12-18 / CPIAUCSL·UNRATE·PAYEMS·INDPRO 2026-11 / PCEPILFE 2026-10 / DTWEXBGS 2026-12-11 / M2SL 2026-10]</li>
+    <li>② <strong>정성:</strong> 12/9 인상 이후 위원 발언은 전원 추가 인상 방향 — Cook(12/12) '충분히 하지 않았다'·Musalem(12/14) '2027년 봄까지 수차례 추가 인상'·Williams(12/15) '추가 인상 필요할 듯'·Waller 'SEP상 2027년 2~3회'·Kashkari '여전히 너무 높다'(us_economy 12/19). SEP 2027 중앙값 4.6%(18명 중 9명 +2회·8명 +3회)·장기 3.4%. 11월 PPI 헤드라인 −0.1%는 휘발유(−15.6%) 효과, <strong>근원 PPI +0.4%(컨센서스 +0.2%의 두 배)</strong> — 파이프라인 압력 잔존. 신규 실업수당 4주 평균 187,000(1969년 이후 최저) = '저채용·저해고'. 해외: 📄 [Policy] ECB 12/17 예금 2.75%·HICP 2027 3.1%(9월 2.5%)·목표 복귀 2029(research/_index.md), BOJ 1.50%(12/18 공시), 한은 11/26 금통위 의사록(12/15) '추가 인상은 확인 후' — 매파 방향 유지·속도 조절 신호(korea_economy 12/19).</li>
+    <li>③ <strong>예측시장:</strong> 1월 FOMC 인상 — 예측시장 <strong>64~78%</strong>(Kalshi ~78%·global_risk_factors 12/20), 직전 주 Kalshi 70%~PNC ~80%와 같은 범위. CME FedWatch 1차 소스는 <strong>미확보</strong>(us_economy '미검증'). prediction_markets.md 는 11/10 수집본(stale)이라 쓰지 않는다.</li>
+    <li><strong>공통 결론:</strong> <strong>인상 사이클 진행 중·2027 추가 인상이 공식 경로·인하는 테이블 밖. 이번 주 달라진 것은 '미국만의 매파'가 '글로벌 동시 긴축'으로 넓어졌다는 점이다.</strong> 지난주엔 장기금리 하락(유가·성장 둔화발)이 정책 경로와 엇갈렸다. 이번 주엔 유가 반등·해외 인상·성장 회복(소매판매·GDPNow 1.7%)이 장기금리를 정책금리 쪽으로 끌어올렸다. 다음 판별은 12/23 근원 PCE(컨센서스 3.3%) — 3.4% 이상이면 1월 인상 확정권(global_risk_factors '3.5%+ 시 확정권' 기재)·10Y 5% 돌파 재료, 3.2% 이하여도 '인상 속도 조절'이지 피벗이 아니다.</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <h2><span>🔁 직전 GI(12/13) 사후 점검 — 1주 뒤 무엇이 맞고 틀렸나</span></h2>
+  <div style="overflow-x:auto"><table>
+    <tr><th>직전 판단·시나리오</th><th>직전 확률/판정</th><th>1주 결과(12/14~12/18·12/20 크립토)</th><th>판정</th></tr>
+    <tr><td><strong>#35</strong> 신용 2막 여부(HY 4.00%)</td><td>재축소 25 / 3.6~4.0 고원 <strong>45</strong> / 4.00%+ 30</td><td>3.85 → <strong>3.91(12/15·트리거 9bp 전)</strong> → 3.89 → <strong>3.71(12/17)</strong>. 4.00% 미도달</td><td><strong>B(고원 45%) 실현 — 적중.</strong> 주중엔 C 쪽으로 기울었다가 조달 뉴스로 되돌림</td></tr>
+    <tr><td><strong>#36</strong> 마이크론 FQ1 — 메모리 정점론 첫 실측</td><td>상회+동반 35 / 부합·혼조 <strong>40</strong> / 하회 25</td><td>숫자는 상회(매출 $63.61B·FQ2 $68.0B·HBM 2027 완판) · 주가는 다음 날 −6.22% · 하이닉스 12/18 +0.08%(장중 6% 폭) · 한국의 MU 하락 수령은 12/21</td><td><strong>숫자는 A, 주가는 B/C — 'A 조건(하이닉스 동반)' 미충족이라 B로 판정(부분 적중).</strong> 한국 레그는 #38로 승계</td></tr>
+    <tr><td><strong>#37</strong> BOJ 12/18 + 엔 + 연말 유동성</td><td>인상+완만·레포 안정 <strong>45</strong> / 매파 35 / 급반등 20</td><td>BOJ 1.50%(공시 확인·7대2는 보도)·USD/JPY 162.14(12/17) → 161.50 — 엔 반등 없음·니케이 +5.07%(60,000 회복)·연말 레포 급등 보도 미확보</td><td><strong>A 실현 — 적중.</strong> 꼬리위험은 '캐리 청산'에서 '재무성 개입'으로 이동(KB)</td></tr>
+    <tr><td><strong>#31</strong> 안전자산 — 달러 독점 50 / 금 재편 30 / 혼재 20</td><td>달러 독점 쪽</td><td>금 정산 $3,743.7→$3,677.9(−1.76%·3주 연속 하락)·DXY +0.74% · Gold↔DXY 30D +0.187(🔴) → −0.041(🟡) 음전환</td><td><strong>달러 독점 쪽 적중(가격)</strong> — 다만 상관은 정상화 진행. '헤지 기능 회복 ≠ 구조적 강세'</td></tr>
+    <tr><td><strong>#22</strong> AI 순환금융 신용(지지 36/조정 40/균열 24)</td><td>재격상</td><td>Anthropic 관련 자금 보도(공식 미확인)·오라클 '자금 확보 완료'·CRWV 투자등급 대출 클로징 보도·HY −20bp</td><td><strong>조정(40%) 쪽 — 균열 경로는 이번 주 후퇴.</strong> 단 오라클 분기 FCF −$24.4B·RPO 첫 감소($664B→$638B)는 감시 유지</td></tr>
+    <tr><td><strong>#24</strong> 미중(데탕트 52/통제 재개 36/재확전 12)</td><td>데탕트 유지·칩 입법 마찰</td><td>truce 연장 양측 확인(Trump 12/10·中 상무부 12/17 첫 공식, 기간·조건 미공표) vs 러트닉 청문회·작동불능 규정 추진·NDAA 세 번째 진전 실패</td><td><strong>데탕트 쪽 적중.</strong> 무역은 완화, 칩은 행정·의회 양쪽에서 압박 확대 — 이중 트랙 고착</td></tr>
+    <tr><td>숨은★ '유가 프리미엄 정치적 소거 × 2트랙 긴축'</td><td>(a) 정상 수렴 vs (b) 역수렴</td><td>WTI $77.20→$81.25·Brent $84.77→$90.02·BEI 2.09→2.14%·10Y +9.6bp — <strong>(b) 역수렴 실현</strong></td><td><strong>판별 방향 적중 — 숨은★는 이번 주 메가⭐로 격상(아래 G-5)</strong></td></tr>
+    <tr><td>위험등급 4 유지·상향 압력</td><td>4</td><td>화요일까지 상향 압력 진행(HY 3.91%·SOX 9,000 하회 2회·S&amp;P 6,893) → 수요일부터 반전</td><td>등급 적중·'상향 압력'은 화요일까지만 맞았다</td></tr>
+    <tr><td>calls — HYG 약세 단기(낮음)</td><td>—</td><td>HY 3.76% → 3.91%(방향 일치 구간) → 3.71%(12/17) — 주간 −5bp</td><td><strong>현재 방향 불일치(역행)</strong> · 단기라 미확정. 12/19 주간이 HYG 강세 로 반대 기록(철회 조건 충족 근거 명시)</td></tr>
+    <tr><td>calls — CEG 강세 중기(낮음)</td><td>—</td><td>$225.93 → $273.67(<strong>+21.1%</strong>·tech_breakthrough 12/20)</td><td><strong>방향 일치</strong> · 중기라 미판정</td></tr>
+  </table></div>
+  <ul style="line-height:1.7;padding-left:20px">
+    <li><strong>맞은 것:</strong> ① #35 고원 base(4.00% 미도달) ② BOJ 'A — 인상에도 엔 고착' ③ 숨은★ 판별 방향 — 정치 경로 유가 소거는 지속되지 않았고 장기금리가 정책금리 쪽으로 되돌아왔다 ④ contrarian '현금 고객 장기 계약 전력주 과잉 할인'(CEG +21.1%) ⑤ 셧다운 '단정 금지' 보류.</li>
+    <li><strong>틀린 것:</strong> ① debate '다음 2주 판별자는 HY 4.00%'에서 하방 비대칭(HYG 약세) — HY는 9bp 전까지 갔지만 '조달 재개' 뉴스 한 건에 20bp 되돌아왔다. <strong>조달 뉴스가 양방향으로 같은 크기의 재료가 된다는 점을 과소평가했다.</strong> ② 다운사이드 확대(34%) — 화요일까지는 맞는 방향이었으나 주간으로는 업사이드 경로(HY 재축소·SOX 9,700+ 재탈환)가 실현됐다. ③ 마이크론 A/B/C 를 '숫자' 기준으로 설계 — 실제 판정 변수는 '숫자 뒤 주가'였다(v25 HV3 판별 지표로 반영됨).</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <h2><span>G-1. 🗺️ 지정학 파워맵 &amp; 공급망 재편</span></h2>
+  <div style="overflow-x:auto"><table>
+    <tr><th>축</th><th>긴장도</th><th>최근 변화 (window 12/13~12/20)</th><th>투자 영향</th></tr>
+    <tr><td>미·중</td><td>🟡 무역 완화 vs 칩 압박 확대(이중 트랙)</td><td>★truce 연장 양측 확인 — Trump 12/10 '연장할 것'·G20 마이애미 12/15 Trump-Xi 만찬(올해 4번째 대면)·中 상무부 12/17 '공동합의 이행 추가 연장 노력'(첫 공식 확인, 기간·조건 미공표). USTR Greer 는 연장을 희토류 확보 조건부로 명시. ★칩: 러트닉 상원 은행위 청문회(12/17) 초당적 비판·Megaspeed 우회 '일부' 인정·'중국 유출 시 작동불능' 소프트웨어 의무화 규정 작업 중·NVDA 법무총괄 1/29 출석 요구·NDAA 세 번째 진전 실패. 베선트 'H200보다 앞선 칩 대중 판매 없음'(보도)</td><td>1/10 만료(D-21)는 형식상 유효 — 연장 공고 전 희토류 웨이버 소멸 꼬리 잔존. 수출 확대 보도의 수혜는 공급자(대만 +4.41%·니케이 +5.07%)에 가고 수요자(HSI −0.99%·상하이 −0.26%)엔 안 갔다</td></tr>
+    <tr><td>러·EU/NATO</td><td>🟡 정체</td><td>돌파 없음 — Peskov 12/7 '연내 3자 신규 라운드 공식 합의 없음'·Putin 연말 기자회견(12/10, 내용 미수집)·12/16 파리 탄도미사일방어 연합 회의 결과 미확보·12/15 러 탄도미사일 키이우 공격 최소 4명 사망</td><td>평화 프리미엄은 '2027 초'로 이연 유지. EU 1/1 러 LNG 장기계약 금지(D-12)와 EU 가스 저장 57%가 겹치는 게 에너지 경로</td></tr>
+    <tr><td>중동</td><td>🔴 확전 국면(정치 완화 → 해상 확전)</td><td>★이란 12/11 '이스라엘 기항 선박 2027-01-01부터 24개월 통항 금지' 예고 · 12/14~15 '봉쇄 돌파 명령·단계별 시간표'(SNSC 서기) · 12/14 UKMTO 4건(12월 최다) · 12/16 IRGC '호르무즈 관리 신단계'·탱커 4척 화재 주장 · 쿠웨이트·바레인·사우디·UAE·요르단 '공동교전국' 지목 · UKMTO 12/13 이후 10건(탱커 8)·최근 1개월 33건. 통항 평가 충돌: 美 국무부 '이란 외 통항 전쟁 전 수준' vs Kpler 해협 원유 흐름 11월 ~1,180만→12월 ~1,050만 b/d</td><td>지난주 '정치 경로 소거'(이스라엘 정부 교체·하원 결의)는 되돌려지지 않았는데 해상 경로가 프리미엄을 다시 쌓았다. Brent $90.02·WTI $81.25 — HV4 소거 카운트 리셋(0/5)</td></tr>
+    <tr><td>인도·동남아</td><td>🟢→🟡 상대 수혜 약화</td><td>센섹스 주간 −1.12%(83,654) — AI 랠리 주간엔 AI 노출 낮은 시장이 오히려 약세. 인도 11월 원유 수입 −16% MoM(러시아산 7개월 최저·supply_chain)</td><td>지난주 '피난처' 역할은 위험선호 주간에 반대로 작동. Brent $90은 원유 수입국 역풍</td></tr>
+    <tr><td>동북아(北)</td><td>🟠 핵 메시지 격상</td><td>★12/15 김정식(당 중앙군사위원) 담화 — 김정은 12/14 주요 핵무기 기지 방문·'핵무력 증강계획 일부 수정·비가역'·일본도 대상 명시·'추가 핵태세 강화 조치를 연말 전원회의에 제안'. 9기 3차 전원회의 12월 하순(개막 미확인)·직후 최고인민회의 소집 전망. 남중국해: 필리핀군 12/8~14 中 함정 26척 감시</td><td>신규 발사는 없음(최신 12/9~10 SRBM). 전원회의가 연말 꼬리 — KOSPI 재료로 번진 흔적은 아직 없다(외국인 매도의 1차 원인은 메모리·환율)</td></tr>
+  </table></div>
+  <h3 style="margin-top:18px">G-1-2. 글로벌 공급망 재편 추적 (supply_chain 12/19)</h3>
+  <ul style="line-height:1.7;padding-left:20px">
+    <li><strong>희토류·핵심광물 (🔴 two-world 괴리·구조 불변):</strong> D-카운트(12/20 기준 재계산) <strong>DFARS 1/1(D-12) → 희토·휴전 1/10(D-21) → Ga/Ge/Sb·흑연 1/27(D-38)</strong>. 신규 MOFCOM 공고·재연장·철회 보도 없음. NdPr oxide 中 $98.22/kg(MeltValue 12/4·VAT 제외) vs REEx $109.84/kg(12/14·VAT 포함 여부 불명) — 상승인지 기준 차이인지 미해소(확신 낮음). MP-DoD $110 하한 근방.</li>
+    <li><strong>반도체 (🏭 장비 슈퍼사이클 상향 vs 메모리 정점론 확산):</strong> SEMI 연말 전망 — 2026 장비 ~$182B(+35%)·<strong>2027 $240B·2028 ~$279B</strong>, 직전 연말 전망의 2027 $156B 대비 +54% 상향(tech_breakthrough 12/20·세부는 원문 재확인 권장). 반대편: TrendForce 11/27 전망 유지(범용 DRAM 1Q27 +3~8%·2H27 횡보·base 1Q28 전면 하락)·GF증권 2027 DRAM 계약가 +6→+3%→하반기 보합 연속 하향·中 클라우드 서버 DRAM 구매 축소. 12/15 美-中 '반도체 협력 합의' 보도의 수출통제 함의는 미검증.</li>
+    <li><strong>폴리실리콘·태양광:</strong> Section 232 12/4 발효(D+16)·MIP 불변. 후속 집행 뉴스 미수집.</li>
+    <li><strong>해운·벌크:</strong> WCI <strong>$4,609/40ft</strong>(12/17·+6%·3주 연속 상승 — 상하이-로테르담 +15%·제노바 +15% vs LA −3%)·BDI <strong>3,172</strong>(12/18·7거래일 연속 하락·12/2 이후 최저). 공급과잉(선복 +9.6% YTD vs 수요 +2.3%) 하의 계절성 GRI 반등과 벌크 연말 약세가 갈림. SCFI 12/18 미수집.</li>
+    <li><strong>LNG·식량:</strong> TTF <strong>€70.46</strong>(12/18·−5.6% WoW·12/16 저점 €67.00) vs <strong>EU 저장률 57.16%</strong>(12/15 GIE·12/7 60.9%·12/1 64.49% → 2주 −7.3%p·독일 ~46%). 가격은 온화 예보에, 물량은 인출 속도에 반응하는 괴리가 2주째 확대. 헨리허브 $3.57(−10.1%). 곡물 신규 수치 미수집.</li>
+  </ul>
+  <p style="font-size:13px;color:var(--sub);margin-top:8px">출처: [knowledge-base/macro/geopolitics.md, 2026-12-20], [knowledge-base/macro/supply_chain.md, 2026-12-19], [knowledge-base/macro/tech_breakthrough.md, 2026-12-20], [analysis/briefing/lead_weekly_20261219.md — 사실 확인용]</p>
+</div>
+
+<div class="sec">
+  <h2><span>G-2. 🏛️ 정치 사이클 &amp; 정책 변화</span></h2>
+  <h3 style="margin-top:18px">G-2-1. 주요국 정치 상황</h3>
+  <div style="overflow-x:auto"><table>
+    <tr><th>국가</th><th>현 상황</th><th>최근 변화</th><th>투자 시사점</th></tr>
+    <tr><td>미국</td><td>★셧다운 회피 확정·다음 시한 2027-03-19</td><td>상원이 하원 임시예산(12/9 344-74)을 자금 만료 약 3시간 전 <strong>82-14</strong> 가결(12/11)·트럼프 12/12 서명 → 자금 공백 없음. 10개 세출법안 3/19까지 연장·3건 본예산. 이란전 공세작전 예산 제한(Kaine 수정안)·추가 전쟁예산 모두 미포함. 트럼프 지지율 Reuters/Ipsos 32%(6연속 고착)·경제 승인 27%(12/2~7 대형조사 승계). 1/3 120대 의회 개원</td><td>연말 정치 변수 하나가 빠졌다 — 그러나 랠리(12/16~18) 전에 끝난 일이라 가격에 이미 있다. 남은 연말 변수는 금리(PCE·10Y 5%)로 좁혀졌다. 3/19 협상은 민주 장악 의회 하</td></tr>
+    <tr><td>한국</td><td>★대법원장 탄핵소추 가결(헌정 최초)</td><td>12/10 재석 180·찬성 169로 가결(국힘 불참)·헌재 심판 개시. 이재명 지지율 한국갤럽 35%(−5%p·취임 후 최저)·리얼미터 33.2%(12/11 일간 29.6%). 정당 국힘 45.0% vs 민주 31.5%(리얼미터·5주 연속 오차 밖). 11월 취업자 +9.4만(5개월 만 최소)·청년 고용률 43.2%</td><td>국내 정치 변수가 하나 늘었다. 증시 재료로 번진 흔적은 아직 없다(12/18 KOSPI −0.06%). 지지율 하락 + 고용 둔화 → 증시·내수 부양 정책 압력(관찰)</td></tr>
+    <tr><td>프랑스</td><td>2027 예산 — 마지막 49.3 발동</td><td>12/14 좌파 불신임안 4건 부결(RN 불참)·12/16 최종독회 49.3 2건 → 12/18 최종 채택 예정. <strong>12/18 최종 표결 결과는 미확보</strong> — 다만 RN 불참 구도상 정부 붕괴·예산 법령 시나리오는 사실상 소멸(KB 판단). 적자 목표 2027 GDP 5%</td><td>남유럽·프랑스 재정 꼬리 축소. OAT-Bund 스프레드 수치는 미확보</td></tr>
+    <tr><td>스페인</td><td>PP-Vox 정책합의 협상</td><td>12/23 의회 구성 전 정책합의 목표(법적 시한 아님·12/28~29까지 갈 수 있음)·인준은 1월 중순 전망·12/20 현재 합의 타결 보도 미확인</td><td>정권 교체 선반영. Vox 입각 범위가 재정·이민 변수</td></tr>
+    <tr><td>중국</td><td>중앙경제공작회의(12/9~10)</td><td>2027 기조 '내수 확대·고용 우선'·더 적극적 재정·적절히 완화적 통화. 2027은 21차 당대회 개최 해. 지준율·금리 인하 수단 활용 해석(증권시보)</td><td>글로벌 동시 긴축의 유일한 반대편 — 위안·원자재 수요 쿠션 후보. 다만 HSI·상하이는 이번 주 약세</td></tr>
+    <tr><td>일본</td><td>다카이치 약화 추세(12월 중순 신규 조사 미확인)</td><td>JNN 55.5%·마이니치 41%/불지지 45% 승계. BOJ 1.50%(12/21 적용). USD/JPY 161.50·12/17 162.14 고점·7월 저점 163.99 재시험 경고(KB)</td><td>정권 약화 + 인상에도 엔 약세 → 꼬리위험은 '캐리 청산'이 아니라 '재무성 개입'(G-7)</td></tr>
+    <tr><td>유로존</td><td>ECB 2.75%·라가르드 마지막 회의</td><td>📄 ECB 12/17 — 올해 세 번째 인상·직원 전망 HICP 2027 3.1%·근원 2027 2.8%·목표 복귀 2029·후임 Hernández de Cos(research/_index.md)</td><td>정치(의장 교체)와 통화(에너지발 인상)가 같이 바뀌는 국면 — 2월 이후 ECB 반응함수는 미확인 변수</td></tr>
+  </table></div>
+  <h3 style="margin-top:18px">G-2-2. 정책 리스크 캘린더 (향후 1~6주)</h3>
+  <div style="overflow-x:auto"><table>
+    <tr><th>일정</th><th>이벤트</th><th>돈 영향</th><th>⭐</th></tr>
+    <tr><td>12/21(월)</td><td>KST 08:00 미 선물 재개장(S&amp;P 3월물 7,372.00) → 09:00 한국(하이닉스 1,194,000·원화 1,340/1,350·달러 환산 KOSPI 3.832)·BOJ 1.50% 적용 첫날·12월 1~20일 수출(관례·미검증)</td><td>MU −6.22%·EWY −2.64% 첫 수령 — v25 HV3 판별 지표 첫 적용</td><td>⭐⭐⭐</td></tr>
+    <tr><td>12/21~23</td><td>HY 12/18 이후 관측치·주중 소비자신뢰(요일 미확인)</td><td>3.6% 아래면 신호판 개선·3.9% 위면 재경계</td><td>⭐⭐</td></tr>
+    <tr><td><strong>12/23(수)</strong></td><td>KST 22:30 <strong>11월 PCE(근원 컨센서스 3.3%·Reuters)·Q3 GDP 3차·내구재</strong> · KST 12/24 00:00 신규주택판매 · <strong>ECB 2.75% 적용</strong> · 스페인 의회 구성</td><td>10Y 5.00%(2bp 앞) 돌파 여부 — 주식↔금리 동조(+1.70σ)의 성격 판별</td><td>⭐⭐⭐</td></tr>
+    <tr><td>12/24(목)</td><td>미 조기폐장 13:00 ET(KST 12/25 03:00) — 주간 종가</td><td>v25 HV2 강등 카운트 2/2 여부(10Y·NASDAQ 동반 주간 상승)·HV6 주간 판정·HV4 복귀 조건 1주차</td><td>⭐⭐⭐</td></tr>
+    <tr><td>12/25(금)</td><td>한·미 휴장</td><td>—</td><td>—</td></tr>
+    <tr><td>12월 하순</td><td>北 9기 3차 전원회의('추가 핵태세 강화 조치' 예고)·12/28 선행지표·12/30 FOMC 의사록(관례·미검증)</td><td>한반도 메시지 · 2027 추가 인상 논의 강도</td><td>⭐⭐</td></tr>
+    <tr><td>12/31</td><td>FY27 NDAA 재인가 기한(상원 표결 1차 미확인)·연말 SRF 사용량</td><td>칩 수출 제한 묶음 법제화 여부·연말 레포</td><td>⭐⭐</td></tr>
+    <tr><td><strong>2027-01-01</strong></td><td><strong>DFARS 252.225-7052 · EU 러 LNG 장기계약 금지 · 이란 '이스라엘 기항 선박 통항 금지' 시행 예고일</strong></td><td>에너지·공급망 3중 시행일이 같은 날 — 얇은 연말 유동성 직후</td><td>⭐⭐⭐</td></tr>
+    <tr><td>1월 초</td><td>1/3 120대 의회 개원 · 삼성전자 4분기 잠정실적 · CES 2027 · BYD 연간 판매(1/1)</td><td>메모리 정점 논쟁의 한국 쪽 첫 숫자</td><td>⭐⭐⭐</td></tr>
+    <tr><td>1/8 · 1/10</td><td>12월 고용 · <strong>美-中 truce·희토류 유예 만료(연장 공고 형식)</strong>·TSMC 12월 매출</td><td>1월 FOMC 입력 · 연장 기간·조건 공표 여부</td><td>⭐⭐⭐</td></tr>
+    <tr><td>1/15 · 1/18</td><td>12월 소매판매 · GENIUS Act 발효(연준·FDIC 규칙)</td><td>소비 확인 · 스테이블코인 제도권 편입</td><td>⭐⭐</td></tr>
+    <tr><td>1/27 전후</td><td><strong>1월 FOMC(결정일 1/27 기재 다수 — KB 간 1/26~27·1/27~28 표기 상이) · Ga/Ge/Sb·흑연 유예 만료(1/27) · NVDA 법무총괄 출석 기한(1/29) · 하이퍼스케일러 4분기 capex 가이던스</strong></td><td>2027 첫 인상 여부 + 공급 쇼크 + 규제 이벤트 + HV3 두 번째 강등 트리거가 같은 주에 겹침</td><td>⭐⭐⭐</td></tr>
+  </table></div>
+  <p style="font-size:13px;color:var(--sub);margin-top:8px">출처: [knowledge-base/macro/political_cycle.md, 2026-12-20], [knowledge-base/macro/us_economy.md, 2026-12-19], [knowledge-base/macro/global_risk_factors.md, 2026-12-20], [knowledge-base/research/_index.md, 2026-12-19 — 차주 예상 항목], [analysis/briefing/lead_evening_20261220.md — 근원 PCE 컨센서스 Reuters 12/18]</p>
+</div>
+
+<div class="sec">
+  <h2><span>G-3. 🔬 첨단 기술 &amp; 과학 혁신 (★ 단계 판정 필수 — #21 규칙 ★)</span></h2>
+  <div style="overflow-x:auto"><table>
+    <tr><th>기술</th><th>현재 단계</th><th>핵심 기업</th><th>최근 진전 (window 12/13~12/20)</th><th>투자 함의</th></tr>
+    <tr><td>AI 자본 지출 / 운영 비용 슈퍼사이클</td><td>🌍 가속(조달 재개·금리 시험대)</td><td>MSFT·GOOG·AMZN·META·ORCL</td><td>📄 오라클 Q2 FY27 — OCI +146%·신규 클라우드 인프라 계약 $42B(대부분 선급금 동반)·FY27 capex $90~95B 유지·'FY27~30 자금 확보 완료'. 2027 capex 셀사이드 밴드 $1.1~1.6조(커버리지 상이)·블룸버그 인텔리전스 MSFT DC 지출 −11% 하향(날짜 일부 불명)</td><td>단계 불변(🌍). 지난주 균열 위치(조달)는 이번 주 반대 뉴스로 봉합. 다음 시험은 10Y 5% 환경의 조달 비용과 1월 capex 가이던스</td></tr>
+    <tr><td>GPU·NVDA</td><td>🏭 양산(규제 압박이 의회로 확대)</td><td>NVDA</td><td>12/15 $119.22 바닥 → 12/18 $141.22(주간 +10.7%·고점 대비 −42.0%). 러트닉 청문회·작동불능 소프트웨어 의무화 규정 추진·1/29 법무총괄 출석 요구·젠슨 황 'H200 라이선스로 $40B 매출 증발' 문자 공개. 청문회 당일 오히려 +11.75%(과매도·만기 등 기술적 요인 평가)</td><td>규제 뉴스와 주가가 반대로 움직인 날 — 할인은 해소되지 않고 '기간 미정'으로 남음. 1/29가 다음 이정표</td></tr>
+    <tr><td>맞춤형 ASIC·광학</td><td>🏭 양산·확장</td><td>AVGO·MRVL·AWS Trainium</td><td>AVGO 주간 +11.47%($391.05)·MRVL +17.7%. 신규 실적 없음(12/9 브로드컴 승계)</td><td>지난주 'ASIC 강세 vs NVDA 약세'는 이번 주 동반 반등으로 희석 — 축이 '연산칩 전체 vs 메모리'로 이동</td></tr>
+    <tr><td>HBM·메모리</td><td>🏭 양산(정점 논쟁 — 규제 노출 부상)</td><td>Micron·SK하이닉스·삼성</td><td>📄 Micron 8-K — 매출 $63.61B·총마진 87.0%·FQ2 $68.0B±1.5B·HBM 2027 물량 전량 판매(가격·물량 확정)·공급 타이트 2028까지. 경영진 '수출통제 라이선스·DC 규제/자금 조달·소비자 약세가 수요 전망에 영향'. 주가 12/17 +7.2% → 12/18 −6.22%(6/25 고점 대비 −31%)</td><td>'실적 정점 미도달 vs 주가는 2차 미분 선반영'. ★정점 논쟁에 '규제가 수요 변수' 항목이 추가됨(숨은★). 한국 수령은 12/21</td></tr>
+    <tr><td>반도체 장비</td><td>🏭 양산(사상 최대 연속 전망)</td><td>ASML·LRCX·KLAC·AMAT</td><td>SEMI 2027 $240B·2028 ~$279B·DRAM 장비 2027 +43.2%·패키징 +25%. ASML 주간 +9.2%·LRCX +8.3%</td><td>capex 물량의 장비 단 전가가 메모리·후공정 중심으로 2028까지 — 마이크론 '2028까지 타이트'와 정합</td></tr>
+    <tr><td>네오클라우드·AI 인프라 금융</td><td>⚠️ 분기점 → 일시 완화</td><td>CoreWeave·Oracle·Nscale</td><td>CRWV 주간 +36.2%($55.51·$4.3B 투자등급 대출 클로징 보도·내재수익률 ~7.4%·단일 2차 소스)·ORCL +24.0%. 반면 오라클 분기 FCF −$24.4B·RPO $664B→$638B(경영진 '용량 인도 인식 + 신규 규제에 따른 일부 계약 제거' — 규제 내용 미상)</td><td>차입 고리 디레버리징은 일시 완화. RPO 첫 감소·대규모 FCF 적자는 신용 축 감시 항목 유지(10-Q 1차 대조 전 단정 안 함)</td></tr>
+    <tr><td>프런티어 AI 모델</td><td>🏭 상용화·고도화(실시간 멀티모달)</td><td>Google·OpenAI·Meta</td><td>빅3 텍스트 플래그십 신규 없음. Gemini Helium(12/18)·Gemini Titanium(12/16·사이버보안)·GPT-Live-1.2(12/18·실시간 음성·영상)·Meta Muse Realtime Voice·오픈웨이트(Mistral 5·INTELLECT-4). 가격·벤치 미공시</td><td>경쟁 축이 '장시간 에이전트·실시간 멀티모달'로 — 상시 추론 부하 증가는 capex 수요 논리 유지 요인(사양은 단일 트래커·확신 중간)</td></tr>
+    <tr><td>AI 데이터센터 전력(가스·원전)</td><td>🏭 인프라 경쟁</td><td>CEG·VST·Williams·OKLO</td><td>CEG 주간 +21.1%($273.67) — 지난주 −8.9% 전부 회복 이상. 신규 GW급 계약 확정 미확인</td><td>현금 고객 장기 계약 전력주의 과잉 할인 해소(직전 contrarian 방향 일치). 금리 5%가 장기 프로젝트 할인율 변수로 복귀</td></tr>
+    <tr><td>칩 수출통제 기술(작동불능 내장)</td><td>🔬 규정 설계 단계</td><td>상무부·NVDA·AMD</td><td>상무부가 '중국 유출 시 칩 작동불능' 기술의 소프트웨어 내장 의무화 규정 작업 중(대상 칩·집행 방식 미정)</td><td>시행 시 수출 라이선스 조건이 기술 사양으로 바뀜 — 공급망 전체의 규제 준수 비용 변수(신규 항목)</td></tr>
+    <tr><td>양자컴퓨팅</td><td>🧪 시제품</td><td>Quantinuum·IBM·IonQ</td><td>Quantinuum Helios — 엔비디아 GPU 디코딩 보조로 물리 30큐비트에 논리 8큐비트 내결함성 연산 보고(12/2·단일 2차 소스·확신 낮음)</td><td>직접 시장 작음. GPU-양자 하이브리드 경로가 반복 등장</td></tr>
+    <tr><td>양자내성 암호(PQC) 전환</td><td>🏭 표준 확정·도입</td><td>표준기관·금융·블록체인</td><td>신규 당국 발표 없음(HV6 추적 항목)·CNSA 2.0 2027.01 의무 승계</td><td>크립토 고유 충격 재발 없음 — BTC 약세는 고유 이벤트보다 위험선호 미수령</td></tr>
+    <tr><td>로보틱스·휴머노이드</td><td>🏭 상용화 진입</td><td>Tesla·Unitree·Figure</td><td>신규 생산대수·계약가 확정 미확인. TSLA 주간 +12.65%(지난주 −14.97% 절반 회복)</td><td>프리미엄은 기술 진전보다 위험선호에 연동</td></tr>
+    <tr><td>바이오·GLP-1</td><td>🏭 상용화 진입(CagriSema 승인)</td><td>Novo·Lilly·Corcept·Vanda</td><td>★Novo CagriSema FDA 승인 12/17(Glemway·첫 아밀린 병용 비만약·FDA CDER 목록 기준) · Corcept relacorilant PDUFA 2027-03-17로 90일 연장 · Vanda imsidolimab CRL(12/11·위탁생산 결함). NVO 주간 −5.4%·LLY −4.4%</td><td>🧪→🏭 전환(승인)인데 주가는 하락 — 승인은 선반영, 경쟁 구도·가격 압력이 다음 변수</td></tr>
+  </table></div>
+  <p style="font-size:13px;color:var(--sub);margin-top:8px">⚠️ 단계 판정 요약: 🌍 1 · 🏭 9 · 🧪 1 · 🔬 1 · ⚠️ 분기점(완화) 1. 단계 변경 2건 — 바이오 GLP-1 병용 🧪→🏭(CagriSema 승인)·네오클라우드 '분기점 → 일시 완화'. 신규 항목 1건 — 칩 작동불능 내장 규정(🔬). 출처: [knowledge-base/macro/tech_breakthrough.md, 2026-12-20], [knowledge-base/macro/global_risk_factors.md, 2026-12-20], [knowledge-base/research/_index.md, 2026-12-19 — Micron 8-K·Oracle IR]</p>
+</div>
+
+<div class="sec">
+  <h2><span>G-4. ⚡ 에너지·자원·기후 + AI 데이터센터 전력</span></h2>
+  <ul style="line-height:1.7;padding-left:20px">
+    <li><strong>유가 (정치 경로 소거 → 해상 경로 재형성):</strong> WTI <strong>$81.25</strong>(12/18 정산·주간 +5.25%·12/15 4개월 최저 정산 $76.08)·Brent <strong>$90.02</strong>(KB energy 정산 기록·12/11 $84.77). ※수집 메모: 12/17 WTI 일봉 $81.51≠시간봉 $80.64·Brent 일봉 $89.66≠시간봉 $87.46 → 스냅샷은 시간봉을 써서 WTI $80.69·Brent $87.80이 나왔다. 본문은 lead_evening_20261219 가 교차검증한 정산값(WTI 12/17 $80.41·12/18 $81.25)과 KB energy 의 Brent 정산 기록을 쓴다. supply_chain 은 연속물 3월물 롤오버 문제로 동일계약 2월물(BZG27 $84.77→$90.48·+6.7%)로 주간 비교한다. 동인: ①호르무즈 확전 군집(12/14~17 탱커 공격·IRGC '관리 신단계'·이란 '24시간 내 최소 8척 타격' 보도) ②EIA 원유 재고 −2.1M bbl(예상 +0.86M 빌드 대비 서프라이즈·6주 만의 감소) ③📄 IEA 12월 월보 — 2027 잉여 2.5 mb/d로 축소(11월 ~3.8)·걸프 수출 17.8 mb/d(전쟁 전 대비 −28%). 상단 제약: 여전히 과잉·ING '풍부한 공급이 반등 제한'·Goldman 호르무즈 우회 파이프라인 2027·2028 각 +~4M bpd·휘발유 재고 증가. <strong>HV4 완전 소거 카운트 4/5 도달(12/11·12/14·12/15·12/16) 후 12/17 $80.41로 리셋 → 0/5.</strong> 재활성선(WTI $95+ 5거래일)은 +17% 거리. 12/20 이브닝이 'HV4 약화 → 유효 복귀 조건' 정의를 상신(주간 종가 WTI $80 위 2주 연속 + 해협 사건 공식 시행·확인 1건 이상).</li>
+    <li><strong>가스:</strong> TTF €70.46(−5.6%) vs EU 저장 57.16%(12/15)·독일 ~46% — 2주 −7.3%p 인출은 2016년 이후 동기 최대 속도. 집행위는 '90% 저장 의무 2027 이후 일몰'을 제안. 1/1 러 LNG 장기계약 금지·1~2월 혹한이 상방 리스크. 헨리허브 $3.57(−10.1%·지난주 한파 반등분 반납).</li>
+    <li><strong>금속:</strong> 구리 <strong>$5.45/lb</strong>(12/18·시간봉 — 12/17 일봉 5.41≠시간봉 5.49 수집 메모)·금 <strong>$3,677.9</strong>(정산·주간 −1.76%·3주 연속 하락)·은 하락(일봉 $43.14 vs 시간봉 불일치로 폭 미확정). 금은 주식이 올라도 내려도 약하다 — 실질금리·강달러. Gold↔DXY 30D는 🔴에서 🟡(−0.041)로 정상 역행을 되찾았지만 가격은 반증선 $3,400까지 −7.6% 거리. 알루미늄·철광석·리튬 12월 수치는 미수집.</li>
+    <li><strong>기후·계절:</strong> 1~2월 유럽 혹한 시나리오가 가스 저장 57%와 결합하는 것이 에너지 축의 계절 꼬리. 신규 기상 이벤트 확정 자료는 미확보.</li>
+    <li><strong>AI 데이터센터 전력 (G-3↔G-4 교차·binding constraint 유지):</strong> SEMI 2027 장비 $240B·마이크론 '공급 타이트 2028까지' — 물리 투자 계속. CEG 주간 +21.1%·전력주 반등(지난주 차입 고리와 함께 팔렸던 현금 고객 장기 계약이 분리 평가됨). 새 변수는 금리 수준이다 — 10Y 5%·30Y 5.37%는 원전·SMR 같은 장기 프로젝트의 할인율을 직접 올린다. 인사이더(insider_signals 12/20 09:12 갱신은 수집 실패 → 03:18 성공본): SCM 2인 $657K·LIS 2인 $492K·BZUN 2인 $301K·BPRE 3인 $50.3M·LOGC 2인 $3.3M·CMCL(금광) 4인 $474K·지역은행(TCBX·FISI·EQBK)·유전 서비스(XPRO) — <strong>3주 연속 AI·반도체 대형주 인사이더 매수 없음</strong>(filing 당일 유효·13F와 별개). 수집 실패를 '매수 없음'으로 읽지 않는다.</li>
+  </ul>
+  <p style="font-size:13px;color:var(--sub);margin-top:8px">출처: [knowledge-base/macro/supply_chain.md, 2026-12-19], [knowledge-base/macro/global_risk_factors.md, 2026-12-20], [knowledge-base/research/_index.md — IEA OMR 12월·EIA STEO 12월], [analysis/briefing/lead_evening_20261220.md — 정산값·인사이더 성공본]</p>
+</div>
+
+<div class="sec">
+  <h2><span>G-5. 🔀 4축 교차 메가트렌드 (★ 핵심 ★)</span></h2>
+  <div style="overflow-x:auto"><table>
+    <tr><th>테마</th><th>교차 축</th><th>인과 경로</th><th>시간축</th><th>확신</th><th>분류</th></tr>
+    <tr><td><strong>에너지발 글로벌 동시 긴축 — 유가가 다시 중앙은행의 근거가 됐다</strong></td><td>G-1+G-2+G-4+G-7</td><td>호르무즈 확전·1/1 통항 금지 예고(G-1) → Brent $90·EU 가스 저장 57%·IEA 잉여 축소(G-4) → ECB '에너지 충격 지속' 근거 인상·Fed 1월 64~78%·BOJ 1.50%(G-2) → 10Y 4.98%·30Y 5.37%·DXY 106.29·곡선 재스티프닝(G-7)</td><td>단·중기</td><td>중간</td><td><strong>메가 ⭐(4축·신규)</strong></td></tr>
+    <tr><td><strong>수출통제가 메모리 수요 변수로 — '좋은 숫자 팔기'의 숨은 원인</strong></td><td>G-1+G-2+G-3+G-7</td><td>러트닉 청문회·작동불능 규정·Megaspeed(G-1/G-2) + 마이크론 '수출통제 라이선스가 수요 전망에 영향'·中 CSP 서버 DRAM 구매 축소·오라클 '신규 규제로 일부 계약 제거'(G-3) → MU −6.22%·한국 외국인 9거래일 순매도·원화 1,344(G-7)</td><td>중기</td><td>중간→낮음</td><td><strong>숨은 테마 ★(신규)</strong></td></tr>
+    <tr><td><strong>AI 전력병목 × 정치규제 — 현금 고객 중심 재편</strong>(직전 메가⭐)</td><td>G-1+G-2+G-3+G-4</td><td>오라클 '자금 확보 완료'·CRWV 투자등급 대출·CEG +21.1%로 현금 고객 장기 계약 분리 평가 진행. 단 '차입 수요처 탈락' 경로는 조달 재개로 약화</td><td>중기</td><td>중간</td><td>강화(3축)로 조정</td></tr>
+    <tr><td><strong>AI 자금 조달 → 신용 2막</strong></td><td>G-2+G-3+G-7</td><td>HY 3.91% 정점 후 3.71%·Anthropic 관련 자금 보도·CRWV 대출 — 경로 일시 후퇴. 오라클 FCF −$24.4B·RPO 첫 감소는 잔존</td><td>단기</td><td>낮음</td><td>일반(격하)</td></tr>
+    <tr><td><strong>엔 162 × BOJ 인상에도 약세 × 재무성 개입 꼬리</strong></td><td>G-2+G-7+G-1</td><td>BOJ 1.50%·다카이치 약화(G-2/G-1) ↔ 美 성장 우위·DXY 106.29(G-7) → 163.99(7월 저점) 재시험 시 개입 → 역캐리 급변</td><td>단기</td><td>중간</td><td>강화(3축)</td></tr>
+    <tr><td><strong>원화 역설 — 수출 호황 vs 자본 이탈</strong></td><td>G-1+G-2+G-7</td><td>수출 +100% 안팎 호황 vs 한은 속도 조절 의사록·외국인 매도·원화 1,325.9→1,344.0·달러 환산 KOSPI 주간 +0.3%</td><td>중기</td><td>중간</td><td>일반(재부상)</td></tr>
+    <tr><td><strong>유가 프리미엄 정치적 소거 × 2트랙 긴축</strong>(직전 숨은★)</td><td>G-1+G-2+G-4+G-7</td><td>(b) 역수렴 실현 — 메가⭐로 흡수</td><td>—</td><td>—</td><td>숨은★ 해제(메가로 격상)</td></tr>
+  </table></div>
+  <h3 style="margin-top:18px">G-5-1. 메가·숨은 테마 해설</h3>
+  <p>★<strong>메가 테마(4축 ⭐·신규) = '에너지발 글로벌 동시 긴축'.</strong> 직전 GI의 숨은★는 '장기금리는 지정학·에너지 축에, 정책금리는 근원 물가·성장 축에 묶여 서로 다른 시계로 움직인다'고 썼고, 그 괴리가 닫히는 두 경로 중 (b) '유가가 다시 올라 장기금리가 정책금리 쪽으로 되돌아오는 역수렴'을 꼬리로 남겼다. 이번 주 (b)가 왔다. 이스라엘 정부 교체·하원 결의라는 정치 경로는 되돌려지지 않았다. 대신 <strong>해상 경로</strong>(이란의 통항 금지 예고·봉쇄 돌파 명령·UKMTO 10건)가 프리미엄을 다시 쌓았다. 그리고 그것이 이번엔 가격에서 멈추지 않고 <strong>중앙은행 문서로 들어갔다</strong> — 📄 ECB는 12/17 인상 근거로 '에너지 충격 지속'을 적었고 2027 물가 전망을 3.1%로 올렸다. 4축이 한 방향으로 정렬된 것은 이 테마가 처음이다: 지정학(해협) → 에너지(Brent $90·가스 저장 57%) → 정책(ECB·BOJ·Fed 1월) → 자본(10Y 5%·달러 강세·곡선 재스티프닝). 실패 조건: ①1/1 통항 금지 시행 연기·사건 감소로 WTI $78 하회(12/16 정산 수준) ②근원 PCE 3.2% 이하로 '물가 트랙' 반증 ③EU 혹한 부재로 가스가 €65 아래로 — 이 셋이면 에너지는 다시 '정책 변수'에서 '수급 변수'로 내려간다.</p>
+  <p>★<strong>숨은 테마 ★(신규) = '수출통제가 메모리 수요의 1차 변수로'.</strong> 시장은 마이크론 −6.22%를 두 가지로 읽는다 — '사이클 정점'(번스타인·TrendForce) 또는 '포지션 피로'(직전 이틀 +15.7%·연간 3배). 둘 다 사이클·수급 해석이다. 그런데 같은 주의 1차 자료에는 세 번째 설명이 반복해서 나온다. ①마이크론 경영진이 직접 '수출통제 라이선스'를 수요 전망 영향 요인 첫 번째로 꼽았다 ②번스타인의 정점론 근거 중 하나가 '美 수출규제 강화 후 中 클라우드 메모리 주문 축소'였다 ③오라클은 RPO 감소 이유 중 하나로 '신규 규제에 따른 일부 계약 제거'를 댔다 ④러트닉 청문회에서 '작동불능 내장' 규정·Megaspeed 우회가 공식화됐다 ⑤젠슨 황은 'H200 라이선스 조건 때문에 $40B 매출 증발'이라고 썼다. 즉 <strong>규제가 AI 반도체 수요의 '분모'를 깎고 있다는 신호가 다섯 곳에서 따로 나왔는데, 시장은 이를 개별 기업 뉴스로 흩어서 받는다.</strong> 한국 메모리는 이 경로에 가장 직접 노출돼 있다(中 CSP 비중·HBM 외 범용 D램). 한국의 외국인 9거래일 순매도·원화 약세를 '사이클 정점'만으로 설명하면 1/10(truce 연장 형식)·1/29(NVDA 출석)·작동불능 규정 시행이라는 <strong>규제 이벤트 달력</strong>을 놓친다. 역-반론: HBM 2027 물량은 이미 완판(가격·물량 확정)이고, truce 연장으로 무역 축은 완화 중이며, 12/15 美-中 '반도체 협력 합의' 보도도 있다 — 확신 중간→낮음.</p>
+  <p><strong>직전 숨은★ 해제:</strong> '유가 프리미엄 정치적 소거 × 2트랙 긴축'은 판별 경로 (b)가 실현돼 메가⭐로 흡수했다. <strong>직전 메가⭐ 'AI 전력병목 × 정치규제 — 현금 고객 중심 재편'은 강화(3축)로 조정</strong> — 조달이 재개되며 '차입 수요처 탈락' 고리(G-2)가 약해졌다. 현금 고객 장기 계약의 분리 평가는 CEG +21.1%로 진행됐다.</p>
+  <h3 style="margin-top:18px">G-5-2. 장기 메가트렌드 진행 (6개)</h3>
+  <p>인구구조(美 '저채용·저해고' — 신규 청구 4주 평균 187K·참여율 하락 / 韓 청년 고용률 43.2%·취업자 +9.4만) / 탈세계화(美-中 무역 truce 연장 vs 칩 통제 의회·행정 이중 강화·작동불능 규정·1월 공급망 패키지 3단계·EU 러 LNG 금지 1/1) / 디지털 전환(조달 재개·실시간 멀티모달 모델·오라클 신규 계약 $42B vs 규제가 수요 분모를 깎는 신호) / 에너지 전환(호르무즈 확전으로 화석 프리미엄 재형성·EU 가스 저장 위험 수위·원전은 금리 5%에 할인율 부담) / 건강수명(CagriSema 승인 — 아밀린 병용 비만약 첫 상용화·Corcept 연장·Vanda CRL) / 금융 시스템 재편(GENIUS Act 1/18 발효·사모신용 환매 압력 carry·오라클·CRWV 같은 비전통 차입이 AI 인프라의 한계 자금원).</p>
+</div>
+
+<div class="sec">
+  <h2><span>G-6. 🔗 2차·3차 효과 분석 (1차만 보고 멈추지 말 것 — #19 규칙)</span></h2>
+  <div style="overflow-x:auto"><table>
+    <tr><th>이벤트</th><th>1차 (다 아는 것)</th><th>2차 (아직 덜 반영)</th><th>3차 (선행 기회·위험)</th></tr>
+    <tr><td>ECB 2.75%·BOJ 1.50%·BOE 5대4 — 글로벌 동시 긴축</td><td>해외 금리 상승·10Y +9.6bp</td><td>인상한 나라 통화가 오히려 약했다(유로·엔·DXY +0.74%) — 시장은 '해외 인상'보다 '미국 성장 우위'를 샀다 → 달러 강세가 EM·한국 자본 유출 압력으로 전파</td><td>연준이 '해외도 올리니 우리만 매파가 아니다'로 1월 인상 부담을 덜 수 있다(역설적 매파 강화). 엔 163.99 재시험 시 재무성 개입 → 엔 급반등이 캐리 청산과 다른 경로로 아시아 고베타 흔듦</td></tr>
+    <tr><td>Anthropic 관련 자금 보도(공식 미확인)·HY 3.91→3.71%</td><td>NVDA +11.75%·SOX +8.65%</td><td>같은 변수(조달 가용성)가 두 주 연속 주가 방향을 정했다 — 수요 숫자보다 조달 헤드라인이 가격 결정권을 가진 국면</td><td>보도가 공식화되지 않거나 조건이 차입 의존으로 드러나면 같은 크기의 반대 재료. 연초 조달 시장(오라클 FCF −$24.4B 같은 대형 수요처의 발행)이 HY 3.9% 재시험 장소</td></tr>
+    <tr><td>마이크론 사상 최대 실적 → −6.22%</td><td>메모리 정점론 확산</td><td>정점의 근거 중 '규제(수출 라이선스)' 비중이 커짐(숨은★) — 사이클 지표(계약가)만 보면 오판</td><td>한국 메모리가 사이클 + 규제 이중 할인을 받으면, 1/10 truce 연장 공고·작동불능 규정 세부가 '사이클'과 무관한 반등·하락 촉매가 됨. 삼성 4분기 잠정실적(1월 초)이 한국 쪽 첫 숫자</td></tr>
+    <tr><td>호르무즈 확전·1/1 통항 금지 예고</td><td>Brent $90·에너지주 순풍</td><td>ECB가 에너지를 인상 근거로 명시 → 유가 $90 유지 = 중앙은행 매파 근거 유지. BEI 2.09→2.14%</td><td>1/1이 DFARS·EU 러 LNG 금지와 같은 날 — 얇은 연말 유동성 직후 3중 시행. 실제 시행 시 해상보험·운임(WCI 3주 상승) 경로로 비에너지 물가까지 번짐 → 1월 CPI·FOMC 입력</td></tr>
+    <tr><td>美 셧다운 회피(3/19)·truce 연장 확인</td><td>정치 변수 소거</td><td>이미 가격에 있음(랠리 전 확정). 남은 변수가 '금리 하나'로 좁혀짐 → 시장 민감도가 PCE·10Y에 집중</td><td>3/19 시한은 1분기 말 셧다운 꼬리로 이연 + 120대 의회(민주 장악)의 이란전 예산 제한 재시도 → 국방·에너지 정책 불확실성이 2027 1분기로 이동</td></tr>
+    <tr><td>韓 대법원장 탄핵소추 가결·지지율 최저</td><td>국내 정치 갈등</td><td>정부 지지율 하락 + 고용 둔화 → 증시·내수 부양 정책 압력(관찰)</td><td>부양 정책과 한은 '확인 후 인상' 사이 정책 조합 혼선 시 원화 변동성 확대 — 외국인 수급의 비가격 변수</td></tr>
+  </table></div>
+  <h3 style="margin-top:18px">G-6-2. 과거 유사 사례 비교</h3>
+  <div style="overflow-x:auto"><table>
+    <tr><th>지금 이벤트</th><th>과거 유사</th><th>비슷한 정도</th><th>당시 2·3차 효과</th><th>지금도 적용?</th></tr>
+    <tr><td>ECB가 에너지 충격을 근거로 인상</td><td>2011년 4·7월 ECB(트리셰) 유가 급등기 인상</td><td>중간~높음</td><td>인상 뒤 유럽 재정위기 심화 → 11월 이후 인하로 역전, 에너지발 인상은 '성장 비용'이 컸다</td><td>부분 적용 — 2026 유로존 GDP 1.1%로 약하고 의장 교체(2월)가 겹친다. 다만 2026은 근원(2027 2.8%)도 높아 2011보다 되돌릴 여지가 작다</td></tr>
+    <tr><td>주요국 동시 긴축 + 장기금리 급등</td><td>1994년 2월 이후 글로벌 채권 매도(연준 기습 인상 → 전 세계 장기금리 동반 급등)</td><td>중간</td><td>장기금리 급등이 주식보다 채권·레버리지 투자자에게 먼저 충격 → 멕시코 페소 위기(EM 전이)</td><td>부분 적용 — 이번엔 인상이 예고·반영된 상태. 그러나 30Y 5.37%·곡선 재스티프닝·강달러는 '기간 프리미엄 재확대'라는 점에서 같은 성격</td></tr>
+    <tr><td>사상 최대 실적 뒤 메모리 주가 하락</td><td>2018년 중반 마이크론(기록적 실적·가이던스에도 주가 고점 이탈 → 하반기 메모리 가격 하락)</td><td>중간</td><td>주가가 계약가 하락을 2~3분기 선행 — 실적 정점은 주가 정점 뒤에 왔다</td><td>부분 적용 — 2018엔 공급 증설이 원인이었고, 2026은 HBM 2027 완판·공급 타이트 2028까지(공급 측 다름). 대신 '규제가 수요 분모'라는 2018에 없던 변수</td></tr>
+  </table></div>
+</div>
+
+<div class="sec">
+  <h2><span>G-7. 💰 글로벌 자본 흐름</span></h2>
+  <h3 style="margin-top:18px">G-7-1. 자본 흐름 지도</h3>
+  <div style="overflow-x:auto"><table>
+    <tr><th>흐름</th><th>빠지는 곳</th><th>들어가는 곳</th><th>핵심 이유</th><th>지속?</th></tr>
+    <tr><td>AI 내부 '숏커버 반전'</td><td>(지난주 승자 상대 열위 — META +3.65%·AAPL −0.26%)</td><td>지난주 최대 낙폭 고베타(AMD +22.0%·CRWV +36.2%·ORCL +24.0%·CEG +21.1%·NVDA +10.7%)</td><td>조달 재개 보도·과매도·분기 만기</td><td>2주 연속 승자 교체 — 단일 테마 추종 위험</td></tr>
+    <tr><td>연산칩 ↔ 메모리 분리</td><td>메모리(MU 실적 뒤 −6.22%·한국 메모리 미수령)</td><td>연산칩·장비(AMD·NVDA·ASML +9.2%)</td><td>정점 논쟁 + 규제 노출(숨은★)</td><td>12/21 한국·1월 초 삼성 잠정실적이 판별</td></tr>
+    <tr><td>신용 재유입</td><td>(현금성)</td><td>하이일드(HY −20bp·HYG·BIZD 소폭 반등)</td><td>조달 재개·위험선호</td><td>HY 3.6% 아래 확인 전 미확정</td></tr>
+    <tr><td>국채 장기물 이탈</td><td>10Y(+9.6bp)·30Y(+10.5bp)</td><td>단기물·현금(DFF 4.14%)</td><td>글로벌 동시 긴축·유가 반등·성장 회복</td><td>12/23 PCE 결과</td></tr>
+    <tr><td>아시아·한국 → 달러</td><td>KOSPI(외국인 9거래일 순매도 우위·12/15 −2조 8,029억)·원화</td><td>달러(DXY 106.29·+0.74%)</td><td>메모리·규제 노출 + 美 성장 우위</td><td>달러 환산 KOSPI 주간 +0.3% — '한국 미수령' 누적</td></tr>
+    <tr><td>저AI 시장 이탈</td><td>HSI −0.99%·상하이 −0.26%·센섹스 −1.12%</td><td>대만 +4.41%·니케이 +5.07%</td><td>AI 랠리 주간의 공급자 쏠림</td><td>위험선호 지속 시 유지</td></tr>
+    <tr><td>haven 정상화(가격은 약세)</td><td>금(−1.76%·3주 연속)</td><td>달러·단기채</td><td>실질금리·강달러</td><td>Gold↔DXY 30D 음전환 — 헤지 기능 회복은 진행, 가격 반등은 별개</td></tr>
+    <tr><td>크립토 미수령</td><td>BTC(주간 −2.62%·12/20 live $46,471)</td><td>ETH 상대 강세(주간 +4.57%)</td><td>주식 반등 미동조·크립토 F&amp;G 13</td><td>v25 HV6 주간 판정 '비대칭 유지(지지)'</td></tr>
+  </table></div>
+  <h3 style="margin-top:18px">G-7-2. 달러 사이클·상관·구조 변화</h3>
+  <ul style="line-height:1.7;padding-left:20px">
+    <li><strong>달러 사이클:</strong> ICE DXY 105.51→<strong>106.29</strong>(+0.74%)·FRED DTWEXBGS 124.59(12/04)→<strong>125.16</strong>(12/11). 인상한 ECB·BOJ의 통화가 약했다 — 달러 강세의 동력이 '금리차'에서 '성장 우위'로 바뀌었다. 원화 1,325.9→<strong>1,344.0</strong>(+1.37% 약세·2주 연속)·엔 161.50(160 위 5주째)·유로 약 1.067. ※DXY와 DTWEXBGS는 별개 스케일이며 방향만 같다. 스냅샷 EUR/USD 1.0731(+0.55%)은 DXY 상승과 모순이라 해석하지 않는다(lead_evening 은 1.067 사용).</li>
+    <li><strong>상관(12/19 재산출 승계):</strong> S&amp;P↔10Y 30D +0.590(+1.70σ 🟡·이번 달 최강 동조 — 지난주 '금리↓·주식↓'에서 '금리↑·주식↑'로 부호 유지·방향 반전) · NASDAQ↔BTC +0.503(🟢·주간 크기는 미동조) · USD/KRW↔KOSPI −0.433(🟢·원화 1,350이 🟡 진입 시험) · Gold↔DXY −0.041(+1.17σ 🟡·🔴 복귀) · VIX↔S&amp;P −0.929(🟡 90D·역상관 과밀) · WTI↔BEI +0.633(+0.97σ 🟢·경계선 바로 아래). 집계 🔴0/🟡3/🟢3. MOVE 87.04(12/14~15 92대 후 복귀) vs VIX 17.39.</li>
+    <li><strong>한국 자본계정:</strong> 원화는 '반도체 수출 달러 공급으로 금리차 민감도 낮음'(한은)인데도 2주 연속 약세 — 주식 자금 유출이 무역 흑자를 이긴 주. 국고채 3년 3.531%·10년 3.588%(12/15·평탄)·외국인 국채선물 순매수 = 주식은 팔고 채권은 산다.</li>
+    <li><strong>⚠️13F 시차 경고:</strong> 최신 13F = Q3 2026(포지션일 9/30·공시 11/14) — 11월 디레버리징·12/9 인상·12/10 자금 조달 충격·이번 주 신용 동반 반등·ECB·BOJ 인상·마이크론 뒤 메모리 분리 전부 미반영. 현 포지션 추론 금지. Q4 13F는 2027-02.</li>
+    <li><strong>구조 변화:</strong> GENIUS Act 1/18 발효(연준·FDIC 규칙) — 스테이블코인의 제도권 편입이 국채 단기물 수요로 연결되는 경로(시총 추이는 미수집). 사모신용: 비상장 BDC 상위 12개 1분기 평균 환매 요청 12.1%(제한선 5%)·Fitch 디폴트 6.3% carry — 12월 신규 동결·대형 디폴트 보도 미확인.</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <h2><span>G-8. 🔮 시나리오 플래닝 (★ 갈림길 분석 ★)</span></h2>
+  <h3 style="margin-top:18px">G-8-1. 핵심 갈림길 (3개·향후 1~6주)</h3>
+  <div style="overflow-x:auto"><table>
+    <tr><th>갈림길</th><th>A</th><th>B</th><th>C</th><th>결과 시점</th></tr>
+    <tr><td>① 근원 PCE(12/23·컨센서스 3.3%) × 10Y 5.00%</td><td>3.2% 이하 하회 → 10Y 4.85% 아래·'회복형 동조' 유지 ~20%</td><td>3.3% 부합 → 10Y 4.90~5.05% 고원·방향 1월로 이연 ~50%</td><td>3.4% 이상 → 10Y 5.00% 종가 돌파 + '금리↑·주식↓' 전환(HV2 재확증) ~30%</td><td>12/23~12/24 주간 종가</td></tr>
+    <tr><td>② 한국 메모리 수령(12/21~) — 하이닉스 1,194,000·원화 1,340/1,350</td><td>종가 지지 + 원화 1,340 아래 → '메모리 매도는 미국에서 소화' ~35%</td><td>지지하나 원화 1,340~1,350 → 지수 박스·달러 환산 정체 ~35%</td><td>1,194,000 이탈 + 원화 1,350 위 → '메모리 분화 2막' ~30%</td><td>12/21 종가~1월 초 삼성 잠정</td></tr>
+    <tr><td>③ 호르무즈 1/1 통항 금지 × 유가(HV4 복귀 여부)</td><td>시행 연기·사건 감소 → WTI $78 하회·소거 카운트 재개 ~30%</td><td>저강도 지속 → WTI $78~88·Brent $85~95 박스 ~45%</td><td>시행 + 피격 확인 → WTI $88+·Brent $95+·HV4 '유효' 복귀 재심사 ~25%</td><td>12/24 주간 종가~1월 첫 주</td></tr>
+  </table></div>
+  <p style="font-size:13px;color:var(--sub);margin-top:8px">확률은 본 분석의 주관 가중이다(시장 확률 아님). 근원 PCE 컨센서스는 Reuters 설문 단일 출처(lead_evening_20261220 확보분) — 수요일 재확인 전제.</p>
+  <h3 style="margin-top:18px">G-8-2. 통합 3대 시나리오</h3>
+  <ul style="line-height:1.7;padding-left:20px">
+    <li><strong>베이스 ~46%</strong> ('금리 고원 속 분화 박스' — 10Y 4.85~5.05%·HY 3.55~3.90%·VIX 15~22·S&amp;P 7,050~7,450·SOX 9,600~10,600·KOSPI 4,950~5,300·원화 1,330~1,360·BTC $42~52K·금 $3,600~3,780·WTI $76~88. 연산칩·메가캡 상대 강세, 메모리·한국 정체, 1월 FOMC·1/10 truce·1/27 패키지까지 방향 미결)</li>
+    <li><strong>업사이드 ~26%</strong> (근원 PCE 하회 또는 부합 + 10Y 5% 아래 유지 + HY 3.6% 아래 + 하이닉스 1,194,000 지지 + 1/1 해협 시행 연기 → S&amp;P 7,450+·SOX 10,600+·KOSPI 5,300+·연말 연초 랠리. 단 피벗이 아니라 '1월 인상 확률 하락'이 상한 — 2027 추가 인상 경로는 유지)</li>
+    <li><strong>다운사이드 ~28%</strong> (근원 PCE 3.4%+ → 10Y 5% 종가 돌파·'금리↑·주식↓' 전환 + 1/1 통항 금지 시행·Brent $95 + 한국 메모리 분화 2막 + 엔 163.99 재시험·개입 → S&amp;P 7,000 하회·SOX 9,000 재시험·KOSPI 5,000 하회·VIX 25+·HY 3.9%+. 1994년형 '기간 프리미엄 재확대'에 에너지 충격이 얹히는 경로)</li>
+  </ul>
+  <p><strong>직전(12/13 통합 업20/베46/다34) → 현재(업26/베46/다28):</strong> <strong>업 +6·베 0·다 −6.</strong> 다운사이드가 줄어든 이유 — ①#35 신용 경로가 정점(3.91%)에서 되돌아왔다(HY −20bp) ②조달 뉴스가 반대 방향으로 나왔다 ③심리·변동성이 정상화됐다(F&amp;G 24.5→40.4·VIX 17.39·레짐 중립 3일·추세 상승). 다운사이드가 더 줄지 않은 이유 — 리스크의 출처가 '신용'에서 '금리 수준·동시 긴축·에너지'로 옮겨 갔을 뿐 크기는 남았다(10Y 5%까지 2bp·Brent $90·근원 PCE 컨센서스가 10월보다 높음). 베이스의 성격은 '수요 확인 + 자금 조달 경색' 박스에서 '금리 고원 속 분화' 박스로 바뀌었다. (관찰 레이어 — house_view 정식 결정은 /주간리포트 권한)</p>
+  <h3 style="margin-top:18px">G-8-3. 시나리오 트리 (텍스트 — 메인 시각화용)</h3>
+<div class="scenario-tree">
+  <div class="root">
+    [현재 12/20] 중립 3일째 · 10Y 4.98% · HY 3.71% · Brent $90.02 · SOX 10,194 ·
+    KOSPI 5,150 · 위험 4/5<br /><span style="font-size: 12px; color: var(--sub)"
+      >(12/13 업20/베46/다34 → 12/20 재가중: 업 +6·베 0·다 −6)</span
+    >
+  </div>
+  <div class="branches">
+    <div class="branch a">
+      <strong class="up">업사이드 (A) ~26%</strong>
+      <div class="prob-bar">
+        <div class="fill" style="width: 26%; background: var(--up)"></div>
+      </div>
+      <p style="font-size: 13px; margin-top: 6px">
+        근원 PCE 하회·부합 + 10Y 5% 아래 유지 + HY 3.6% 아래 + 하이닉스
+        1,194,000 지지 + 1/1 해협 시행 연기 → S&amp;P 7,450+·SOX 10,600+·KOSPI
+        5,300+ 연말 연초 랠리. 피벗이 아니라 '1월 인상 확률 하락'이 상한.
+      </p>
+    </div>
+    <div class="branch">
+      <strong class="neutral">베이스 (B) ~46%</strong>
+      <div class="prob-bar">
+        <div class="fill" style="width: 46%; background: var(--neutral)"></div>
+      </div>
+      <p style="font-size: 13px; margin-top: 6px">
+        '금리 고원 속 분화 박스' — 10Y 4.85~5.05%·HY 3.55~3.90%·VIX 15~22·SOX
+        9,600~10,600·KOSPI 4,950~5,300·WTI $76~88. 연산칩·메가캡 상대 강세,
+        메모리·한국 정체, 1월 FOMC·1/10 truce·1/27 패키지까지 방향 미결.
+      </p>
+    </div>
+    <div class="branch b">
+      <strong class="down">다운사이드 (C) ~28%</strong>
+      <div class="prob-bar">
+        <div class="fill" style="width: 28%; background: var(--down)"></div>
+      </div>
+      <p style="font-size: 13px; margin-top: 6px">
+        근원 PCE 3.4%+ → 10Y 5% 종가 돌파·'금리↑·주식↓' 전환 + 1/1 통항 금지
+        시행·Brent $95 + 한국 메모리 분화 2막 → S&amp;P 7,000 하회·SOX 9,000
+        재시험·KOSPI 5,000 하회·VIX 25+. 1994년형 기간 프리미엄 재확대 + 에너지
+        충격.
+      </p>
+    </div>
+  </div>
+</div>
+<div style="overflow-x: auto">
+  <table>
+    <tr>
+      <th>갈림길 (순서)</th>
+      <th>업 쪽 신호</th>
+      <th>다운 쪽 신호</th>
+    </tr>
+    <tr>
+      <td>12/21(월) 한국 메모리 수령</td>
+      <td>하이닉스 1,194,000 지지·원화 1,340 아래</td>
+      <td>1,194,000 이탈·원화 1,350 위(메모리 분화 2막)</td>
+    </tr>
+    <tr>
+      <td>12/23(수) 근원 PCE (컨센서스 3.3%)</td>
+      <td>3.2% 이하 → 10Y 4.85% 아래</td>
+      <td>3.4% 이상 → 10Y 5.00% 종가 돌파 + 금리↑·주식↓</td>
+    </tr>
+    <tr>
+      <td>12/24(목) 조기폐장 = 주간 종가</td>
+      <td>10Y↑·NASDAQ↑ 2주째 (회복형 동조 확정)</td>
+      <td>10Y↑·NASDAQ↓ (HV2 재확증)</td>
+    </tr>
+    <tr>
+      <td>HY 다음 관측치</td>
+      <td>3.60% 아래 → 신호판 개선</td>
+      <td>3.90% 이상 → 신용 재경계</td>
+    </tr>
+    <tr>
+      <td>2027-01-01 3중 시행일 (DFARS·EU 러 LNG·이란 통항 금지)</td>
+      <td>시행 연기·사건 감소 → 유가 소거 재개</td>
+      <td>시행 + 피격 → Brent $95+ → HV4 복귀</td>
+    </tr>
+    <tr>
+      <td>2027-01 관문</td>
+      <td colspan="2">
+        1/8 고용 → 1/10 truce 연장 공고 형식 → 1/27 FOMC(인상
+        64~78%)·Ga/Ge/Sb·흑연 → 하이퍼스케일러 capex 가이던스 (하향 또는 truce
+        미연장 = HV3 강등 트리거 → 다운사이드 확정 경로)
+      </td>
+    </tr>
+  </table>
+</div>
+
+<details style="margin-top:10px"><summary>텍스트 트리 원문</summary><pre style="white-space:pre-wrap;font-size:12.5px;line-height:1.55">[현재 2026-12-20] 중립 3일째 · 10Y 4.98% · HY 3.71% · Brent $90.02 · SOX 10,194 · KOSPI 5,150 · 위험 4/5
+│
+├─ 12/21(월) 한국 메모리 수령 ─┬─ 하이닉스 1,194,000 지지·원화 &lt;1,340 ──┐
+│                              └─ 이탈·원화 &gt;1,350(메모리 분화 2막) ───┼─▶ 다운 가중
+│                                                                      │
+├─ 12/23(수) 근원 PCE(컨센 3.3%) ─┬─ ≤3.2% ─▶ 10Y &lt;4.85 ─────────────▶ 업사이드 경로(26%)
+│                                ├─ 3.3% ──▶ 10Y 4.90~5.05 고원 ────▶ 베이스 경로(46%) ◀──┘
+│                                └─ ≥3.4% ─▶ 10Y ≥5.00 종가 + 금리↑·주식↓ ─▶ 다운사이드 경로(28%)
+│
+├─ 12/24 주간 종가 ─┬─ 10Y↑·NASDAQ↑ 2주째 → HV2 강등 카운트 2/2(회복형 동조 확정)
+│                   └─ 10Y↑·NASDAQ↓ → HV2 재확증·카운트 0
+│
+├─ HY 다음 관측치 ─┬─ &lt;3.60% → 신호판 개선(업 +)
+│                  └─ ≥3.90% → 신용 재경계(다운 +)
+│
+├─ 2027-01-01 3중 시행일(DFARS·EU 러 LNG·이란 통항 금지) ─┬─ 시행 연기·사건 감소 → 유가 소거 재개
+│                                                          └─ 시행 + 피격 → Brent $95+ → HV4 복귀 → 다운 +
+│
+└─ 1월 관문 ─ 1/8 고용 → 1/10 truce 연장 공고 형식 → 1/18 GENIUS → 1/27 FOMC(인상 64~78%)·Ga/Ge/Sb·흑연 → 1/29 NVDA 출석 → 하이퍼스케일러 capex 가이던스
+              └─ capex 하향 또는 truce 미연장 = HV3 강등 트리거 → 다운사이드 확정 경로</pre></details>
+  <h3 style="margin-top:18px">G-8-4. 시나리오별 4종 포트폴리오 대응 (관찰·해석 — 추천 아님)</h3>
+  <div style="overflow-x:auto"><table>
+    <tr><th>시나리오</th><th>안전형</th><th>중립형</th><th>공격형</th><th>배당형</th></tr>
+    <tr><td>업사이드</td><td>단기채 중심 유지·장기채는 10Y 4.85% 아래 확인 관찰</td><td>연산칩·메가캡 현금흐름 비중 관찰·메모리는 한국 수령 확인 후</td><td>반도체 10,600 돌파·KOSPI 5,300 추종 여부 관찰(추격 경계)</td><td>금리 민감 배당(유틸리티·리츠) 반등 여부 관찰</td></tr>
+    <tr><td>베이스</td><td>현금성·단기채(DFF 4.14% 캐리)·달러</td><td>품질 FCF 중심·연산칩 vs 메모리 구분 관찰</td><td>경계선(10Y 5.00%·하이닉스 1,194,000·HY 3.9%) 기준 박스 대응 관찰</td><td>에너지 배당(Brent $90 순풍)·저부채 배당 관찰</td></tr>
+    <tr><td>다운사이드</td><td>달러·단기채 haven(금은 실질금리 부담 — 쿠션 약함)</td><td>방어 섹터·현금 상향·장기채는 금리 정점 확인 전 보류 관찰</td><td>디리스킹·레버리지 축소·소형주·메모리·크립토 노출 점검 관찰</td><td>필수소비·에너지·저부채 배당 관찰(고차입 소형 배당주 경계)</td></tr>
+  </table></div>
+  <p style="font-size:13px;color:var(--sub);margin-top:8px">→ scenario_append 블록(파일 끝)을 메인이 knowledge-db/performance/2026_scenario_tracking.md 에 append.</p>
+</div>
+
+<div class="sec warning">
+  <h2><span>G-9. ⚠️ MODULE G 주의사항 (필수)</span></h2>
+  <ol style="line-height:1.7;padding-left:22px">
+    <li><strong>지표 발표 여부 = FRED 관측일</strong> — CPI·PAYEMS·INDPRO 11월·T10YIE 12/18 관측 정상. 11월 PCE는 12/23 발표 예정(관측 미도래). 관측일 기준 발표 공백 없음.</li>
+    <li><strong>dovish_reflex 가드</strong> — 근원 CPI MoM +0.2%·헤드라인 PPI −0.1%·곡선 재스티프닝을 '인하 피벗'으로 읽지 않는다. 근원 PPI +0.4%·위원 전원 추가 인상 방향·SEP 2027 4.6%·1월 인상 예측시장 64~78%. 근원 PCE 3.2% 이하가 나와도 해석 상한은 '인상 속도 조절'.</li>
+    <li><strong>13F 시차 경고</strong> — 최신 13F = Q3 2026(포지션일 9/30). 11~12월 사건 전부 미반영. 거물 포지션으로 현 판단 추론 금지. Q4 13F는 2027-02.</li>
+    <li><strong>달러지수 혼용 주의</strong> — ICE DXY 106.29(12/18)·FRED DTWEXBGS 125.16(12/11, 광의 교역가중) 별개 스케일. 방향(강달러)만 동일.</li>
+    <li><strong>수집 메모</strong> — 구리·WTI·Brent·S&amp;P 선물 12/17 일봉≠시간봉 → 스냅샷 시간봉 사용. 유가는 정산값(WTI $81.25·Brent $90.02), 금 $3,677.9(정산). 스냅샷 WTI $80.69·Brent $87.80·금 '−1.52%'·EUR/USD 1.0731·USD/KRW 1,338.8/1,347.0은 본문 미사용. 원화는 12/19 모닝 확인값 1,344.0. 미 2Y·HY는 FRED 12/17 관측(2Y 4.81%·HY 3.71%) — 12/18 금요일 랠리분 미반영.</li>
+    <li><strong>보도 단계 정보</strong> — Anthropic 관련 자금 보도(KB 간 '조달 추진'·'칩 판매 계약 임박' 표현 상이·공식 미확인)·애플-마이크론 협력·美-中 '반도체 협력 합의'·BOJ 표결 7대2·CRWV $4.3B 대출(단일 2차 소스) — 방향 판단의 단독 근거로 쓰지 않음.</li>
+    <li><strong>미확보 항목</strong> — 佛 12/18 최종 예산 표결 결과·CME FedWatch 1차·12월 SCFI·EU 저장 12/15 이후·OAT-Bund 스프레드·Putin 12/10 회견 내용·北 전원회의 개막일·12/15 법인세일 SRF 사용량·오라클 RPO 감소의 '신규 규제' 내용·1월 FOMC 정확한 일정(KB 간 표기 상이). prediction_markets.md 는 11/10 수집본(stale). WebSearch는 이번 회차 0회.</li>
+    <li><strong>연도혼재 배제</strong> — 2025-12 ECB·BOJ 회의 기사·2025.12.17 대만 무기판매·Justice Mission-2025·2025-12 셧다운·2025 크리스마스 휴전 거부·2025년 12월 지지율(38~41%)·real-world 2025 코스피 4,056/환율 1,439원 배제.</li>
+    <li><strong>선거·여론</strong> — 스페인 PP-Vox 협상은 '여론조사 발표금지' 대상 기간 아님(연정 협상 단계). 한국 여론조사는 조사방식별(ARS·전화면접) 괴리 유의.</li>
+  </ol>
+<div class="warning-13f" style="margin-top: 10px">
+  <strong>13F 시차 경고:</strong> 최신 13F = Q3 2026(포지션일 9/30·공시 11/14)로
+  11~12월 디레버리징·12/9 연준 인상·12/17 ECB·12/18 BOJ 동시 긴축·이번 주 AI
+  반등과 호르무즈 확전을 반영하지 못한다. Q4 13F는 2027-02 공시 — 거물
+  포지션으로 현재 판단을 추론하지 않는다.
+</div>
+
+</div>
+
+<div class="sec debate-card">
+  <h2><span>⚖️ 핵심 논쟁 — 4축 중 최강 동인은?</span></h2>
+  <p><strong>쟁점: 직전 판정은 'AI 축(무엇이 움직이나)과 긴축·신용 축(누가 살아남나) 공동 1위'였다. 이번 주 신용이 풀린 뒤에도 정책 축(G-2)이 최강 동인인가, 아니면 AI 축(G-3)이 다시 단독 1위로 돌아왔나.</strong></p>
+  <ul style="line-height:1.7;padding-left:20px">
+    <li><strong>AI 축 복귀론:</strong> 주간 가격을 가장 크게 움직인 사건은 여전히 AI 고유였다 — Anthropic 관련 자금 보도 하루에 NVDA +11.75%·SOX +8.65%·S&amp;P 11개 업종 전부 상승, 마이크론 실적 하루에 MU −6.22%·한국 메모리 정체. 📄 [Filing] Oracle Q2 FY27(12/14) — OCI +146%·신규 계약 $42B·RPO $638B가 수요를 다시 확인했고, 그 숫자에 ORCL +24.0%·CRWV +36.2%가 따라왔다. 금리 +9.6bp에도 NASDAQ +5.51% — 금리가 가격 결정권을 잃었다는 증거로 읽을 수 있다.</li>
+    <li><strong>정책 축 상위론:</strong> AI 축이 만든 것은 '방향'이 아니라 '되돌림'이다 — 지난주 낙폭이 가장 컸던 종목이 이번 주 가장 많이 올랐다(2주 연속 승자 교체). 반면 정책 축은 한 방향으로 쌓였다. 📄 [Policy] ECB 12/17 — 예금 2.75%·근거 '에너지 충격 지속'·HICP 2027 3.1%·목표 복귀 2029. BOJ 1.50%·BOE 5대4·연준 위원 전원 추가 인상 방향. 그 결과가 인상 없는 주의 10Y +9.6bp·30Y +10.5bp·곡선 재스티프닝이다. 그리고 랠리의 비용은 이미 보였다 — <strong>Russell 2000 +1.55%로 랠리 참여 폭이 가장 작았다.</strong> 금리 수준이 올라가면 비용은 차입 의존도가 높은 소형주에 먼저 간다. 같은 오라클 숫자도 FCF −$24.4B라는 면에서는 '금리 5% 환경의 조달 비용' 시험대다. KB(global_risk_factors 12/20)도 Top 5를 재배열해 '글로벌 동시 긴축 + 10Y 5% 재시험'을 2위에서 1위로 올렸다.</li>
+    <li><strong>현 판정: 정책 축(G-2) 단독 1위로 전환 — AI 축은 '변동의 크기'를, 정책 축은 '다음 2주의 방향'을 정한다.</strong> 이번 주 남은 거래일은 사실상 사흘 반(목 조기폐장·금 휴장)이고, 그 사이 유일한 1급 이벤트가 근원 PCE다. S&amp;P↔10Y +1.70σ 동조는 금리가 '성장' 때문에 오를 때만 주식에 우호적이다 — 컨센서스(3.3%) 자체가 10월(3.26%)보다 높아 '물가 때문에 오르는 금리'로 바뀔 문턱이 낮다. 결론 한 줄: <strong>소형주(IWM)는 단기 하방 비대칭 — 10Y 5% 시험의 비용이 랠리 참여가 가장 약했던 소형주에 먼저 간다. 반증선은 Russell 2000 종가 2,750 위(12/18 2,687.17 대비 +2.3%) 또는 10Y 4.85% 아래.</strong> (12/19 이브닝 TLT 단기 약세와 같은 금리 축이지만 대상·근거(소형주 조달 비용)가 다르다 — 이중 채점 아님)</li>
+  </ul>
+</div>
+
+<div class="sec contrarian-card">
+  <h2><span>🔎 과소평가 포인트 — 시장이 가격에 반영 안 한 교차점 ★</span></h2>
+  <ul style="line-height:1.7;padding-left:20px">
+    <li><strong>군중의 생각:</strong> '셧다운 회피·truce 연장으로 연말 정치 변수가 다 빠졌다. 공포·탐욕 40.4·VIX 17 — 남은 건 산타 랠리다. 유가 반등은 연말 숏커버고, 공급 과잉(IEA 2027 잉여)이 결국 이긴다.' 에너지는 '경기 민감 수급 자산'으로만 다뤄진다.</li>
+    <li><strong>과소평가된 교차점 (G-1+G-2+G-4+G-7):</strong> ①지정학 — 이란의 통항 금지는 '보도'가 아니라 <strong>시행일(2027-01-01)이 있는 공식 예고</strong>이고, 같은 날 DFARS·EU 러 LNG 장기계약 금지가 시행된다. ②에너지 — 📄 [White Paper] IEA 12월 월보(12/11) 2027 잉여 전망이 7월 4.6 → 11월 ~3.8 → <strong>2.5 mb/d</strong>로 계속 줄었고 걸프 수출은 전쟁 전 대비 −28%(17.8 mb/d)다. 📄 [White Paper] EIA STEO 12월(12/08)은 Brent 2027 $85를 그렸는데 Brent는 이미 $90이다. EU 가스 저장 57%·독일 ~46%는 1~2월 혹한 한 번이면 가격으로 번진다. ③정책 — ECB가 에너지를 인상 근거로 문서화했다. 즉 유가 $90 유지는 곧 '매파 근거 유지'다. ④자본 — 시장 심리 지표(F&amp;G·VIX)는 회복했는데 WTI↔BEI는 +0.97σ로 경계선 바로 아래, 에너지 인사이더 매수(XPRO·MTDR 7인 등)도 3주째 이어진다. <strong>시장은 에너지를 '숏커버 반등'으로 분류해 놓고, 그것이 중앙은행 반응함수 안으로 들어간 4축 정렬은 가격에 덜 넣었을 가능성이 있다(관찰·추정).</strong></li>
+    <li><strong>역-반론(확신 낮춤 요인):</strong> 12/2 이브닝이 같은 해협 뉴스에 '보도 스파이크 뒤 되밀림'을 기록한 뒤 유가는 실제로 4개월 저점까지 내렸다 — 같은 뉴스가 한 달 새 두 번 가격을 밀었다 끌어내렸다. 美 국무부는 '이란 외 통항 전쟁 전 수준', Goldman은 우회 파이프라인 증설을 말한다. 이번 반등에는 RSI 과매도·연말 숏커버·얇은 유동성이 섞여 있다. 확신 낮음. 결론 한 줄: <strong>에너지 섹터(XLE)는 중기적으로 '수급 자산'에서 '정책 변수'로 재분류될 여지가 덜 반영됐을 가능성 — 반증선은 WTI 정산 $76 하회(12/15 4개월 저점 $76.08) 또는 1/1 시행 연기 공식 발표.</strong> (12/11 이브닝 USO 단기 강세와 방향은 같으나 대상·시간축(중기)·근거(중앙은행 반응함수 편입)가 다르다)</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <h2><span>🚦 매크로 위험 등급 (1~5): <strong>종합 4 (위험)</strong> — 12/13 4 유지 · 상향 압력 해소 · 구성 교체(신용 → 금리 수준·동시 긴축·에너지)</span></h2>
+  <div style="overflow-x:auto"><table>
+    <tr><th>항목</th><th>등급</th><th>근거</th></tr>
+    <tr><td>미국 통화정책</td><td>4 (↑압력)</td><td>DFF 4.14%·SEP 2027 4.6%·1월 인상 64~78%·위원 전원 추가 인상 방향·근원 PPI +0.4% — 여기에 ECB·BOJ 동시 인상과 10Y 4.98%(5%까지 2bp)·30Y 5.37%가 더해짐</td></tr>
+    <tr><td>지정학</td><td>3 (↑압력)</td><td>호르무즈 확전 군집·1/1 통항 금지 예고·北 핵태세 강화 예고 vs 美-中 truce 연장 양측 확인·러-우 정체</td></tr>
+    <tr><td>정치 사이클</td><td>2 (↓)</td><td>美 셧다운 회피(3/19)·佛 불신임 4건 부결·truce 확인 → 연말 정치 변수 축소. 韓 대법원장 탄핵소추·지지율 최저·스페인 협상은 잔존</td></tr>
+    <tr><td>공급망</td><td>3</td><td>1/1(DFARS·EU LNG)→1/10(희토)→1/27(Ga/Ge/Sb) 패키지·EU 가스 저장 57%·작동불능 규정 추진 vs SEMI 2027 $240B·WCI 계절 반등</td></tr>
+    <tr><td>미국 경제</td><td>3</td><td>소매판매 컨트롤그룹 +0.7%·신규 청구 4주 평균 187K(1969년 이후 최저)·GDPNow 1.7% vs NFP −6천·참여율 하락·임금 +3.0%(2021년 이후 최저)·산업생산 −0.1%·가동률 76.7%</td></tr>
+    <tr><td>한국 경제</td><td>3</td><td>수출 호황 vs 외국인 9거래일 순매도 우위·원화 1,344·취업자 +9.4만·한은 '확인 후 인상'·메모리 규제 노출</td></tr>
+    <tr><td>글로벌 리스크</td><td>3 (↓)</td><td>HY 3.91→3.71%·VIX 17.39·CNN F&amp;G 40.4·레짐 중립 vs 엔 163.99 재시험·개입 꼬리·사모신용 환매 압력 carry·연말 레포 미확인</td></tr>
+    <tr><td><strong>종합</strong></td><td><strong>4 (위험)</strong></td><td>신용·심리는 개선됐으나 금리 수준·글로벌 동시 긴축·에너지 재점화가 같은 6주 창(12/23 PCE → 1/1 3중 시행 → 1/10 → 1/27)에 몰려 있음 — 크기는 유지, 출처 교체</td></tr>
+  </table></div>
+  <ul style="line-height:1.7;padding-left:20px">
+    <li><strong>상향(5 격상) 트리거:</strong> 10Y 5.00% 종가 돌파 + '금리↑·주식↓' 전환 + HY 3.90% 재확대 + WTI $88 위(1/1 시행 확인 동반 시 가중).</li>
+    <li><strong>하향(3 완화) 조건:</strong> 근원 PCE 3.2% 이하 + 10Y 4.85% 아래 + HY 3.6% 아래 + 하이닉스 1,194,000 종가 지지 + 1/1 통항 금지 시행 연기(현재 충족 0/5 — VIX·심리 조건은 별도로 충족).</li>
+    <li><strong>완충 요인:</strong> 신용 동반 반등(HY −20bp)·조달 재개 뉴스·수요 하드데이터(마이크론·오라클·SEMI)·신규 청구 반세기 최저·셧다운 회피·truce 연장 확인.</li>
+    <li><strong>판정:</strong> 4 유지. 구성이 '수요는 확인, 돈줄은 흔들림'(12/13)에서 <strong>'돈줄은 다시 열렸다, 이번엔 금리가 문제다 — 글로벌 동시 긴축·10Y 5%·유가의 정책 변수 복귀'</strong>(12/20)로 교체. 3주 연속 성격 교체이며, 이번엔 방향이 '상향 압력 → 양방향'으로 바뀌었다.</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <h2><span>📎 인용 (Citations)</span></h2>
+  <ul style="line-height:1.7;padding-left:20px">
+    <li>[knowledge-base/macro/global_risk_factors.md, 2026-12-20]</li>
+    <li>[knowledge-base/macro/geopolitics.md, 2026-12-20]</li>
+    <li>[knowledge-base/macro/political_cycle.md, 2026-12-20]</li>
+    <li>[knowledge-base/macro/tech_breakthrough.md, 2026-12-20]</li>
+    <li>[knowledge-base/macro/supply_chain.md, 2026-12-19]</li>
+    <li>[knowledge-base/macro/us_economy.md, 2026-12-19]</li>
+    <li>[knowledge-base/macro/korea_economy.md, 2026-12-19]</li>
+    <li>[knowledge-base/macro/us_monetary_policy.md, 2026-12-13 — SEP 경로 승계용]</li>
+    <li>[knowledge-base/market/house_view.md, v25 26차 재심사 2026-12-19 — lead_weekly_20261219 경유]</li>
+    <li>[knowledge-base/market/daily_snapshot.md·market_snapshot.json, 2026-12-20 21:09 KST — scripts/market_snapshot.py 44/44, 12/18 종가 + 크립토 live]</li>
+    <li>[knowledge-base/market/regime.json·fear_greed.json, 2026-12-20] · [knowledge-base/market/prediction_markets.md, 2026-11-10 — stale, 미사용]</li>
+    <li>[analysis/briefing/lead_weekly_20261219.md · lead_evening_20261220.md — 사실 확인용(정산 교차검증값·상관 6쌍·인사이더 성공본·근원 PCE 컨센서스 Reuters 12/18)]</li>
+    <li>[FRED: DFF 4.14%·DGS2 4.81%·DGS10 4.99%·BAMLH0A0HYM2 3.71%·VIXCLS 20.38 (2026-12-17) / T10Y2Y +0.17·T10YIE 2.14% (2026-12-18) / CPIAUCSL 3.73% YoY·UNRATE 4.0%·PAYEMS −6K·INDPRO +1.84% (2026-11) / PCEPILFE 3.26% (2026-10) / DTWEXBGS 125.16 (2026-12-11) / GDPC1 +2.29% (Q3) / M2SL 23,532.8B (2026-10)]</li>
+    <li>📄 [Policy] ECB 통화정책 결정 2026-12-17 (Euronews·ZeroHedge — research/_index.md L1, ECB 원문 미대조)</li>
+    <li>📄 [Filing] Micron FQ1 FY2027 8-K (2026-12-17) · Oracle Q2 FY2027 IR (2026-12-14) — research/_index.md L1</li>
+    <li>📄 [White Paper] IEA Oil Market Report 12월판 (2026-12-11) · EIA STEO 12월판 (2026-12-08) — research/_index.md L1</li>
+    <li>📄 [Data] 美 11월 소매판매(Census 12/16) · Fed G.17 산업생산 11월(12/16) — research/_index.md L1</li>
+    <li>[웹검색: 이번 회차 0회 — 조정자 지시로 추가 조회 중단, KB 공백은 '미확보' 표기]</li>
+  </ul>
+  <p>&lt;!-- scenario_append:begin --&gt;</p>
+</div>
+
+<script>
+  function applyTheme(light) {
+    if (light) {
+      document.body.setAttribute("data-theme", "light");
+      document.getElementById("theme-icon").textContent = "🌙";
+      document.getElementById("theme-label").textContent = "다크 모드";
+    } else {
+      document.body.removeAttribute("data-theme");
+      document.getElementById("theme-icon").textContent = "☀️";
+      document.getElementById("theme-label").textContent = "라이트 모드";
+    }
+    localStorage.setItem("theme", light ? "light" : "dark");
+  }
+  function toggleTheme() {
+    applyTheme(document.body.getAttribute("data-theme") !== "light");
+  }
+  (function () {
+    applyTheme(localStorage.getItem("theme") === "light");
+  })();
+</script>
+</body>
+</html>
