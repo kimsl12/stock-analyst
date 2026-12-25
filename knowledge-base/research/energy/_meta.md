@@ -1,12 +1,12 @@
 ---
 sector: energy
 created: 2026-05-12
-last_updated: 2026-12-19
+last_updated: 2026-12-26
 status: active
 related_industry_kb:
   - knowledge-base/industry/energy.md
   - knowledge-base/industry/capex.md
-l1_index_count: 31
+l1_index_count: 32
 l2_summary_count: 14
 l3_deep_dive_count: 1
 deep_dive_priority: 2
