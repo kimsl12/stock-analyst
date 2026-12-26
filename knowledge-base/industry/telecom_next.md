@@ -1,6 +1,6 @@
 ---
-updated: 2026-12-19
-valid_until: 2027-01-18
+updated: 2026-12-26
+valid_until: 2027-01-25
 category: industry
 sub_category: telecom
 topic: telecom_next
@@ -257,14 +257,29 @@ sources:
   - Gotrade
   - New Space Economy
   - Advanced Television
+  - SpacePolicyOnline
+  - Texas Public Radio
+  - Zawya
+  - Legis1
+  - Manufacturing Dive
 confidence: high
-last_synced_from_db: 2026-12-19
+last_synced_from_db: 2026-12-26
 ---
 
 # Telecom Next (6G / 5G Advanced / Open RAN / 위성통신 / NTN / AI-RAN) Knowledge Base
 
 ## CURRENT
 
+> **2026.12.26 핵심 변화 요약 (12/19 이후 델타, 커버리지 윈도우 12/19~12/25 -- 美 4거래일(12/24 단축장·12/25 성탄절 휴장)·한국 12/25 휴장, 가격은 12/18->12/24 일봉 종가[yfinance]. 이번 주 굵은 델타는 2건: 위성 D2C의 Starship Flight 16 궤도급 첫 2단 완전 회수(12/21 V3 부스터 캐치·12/22 Ship 43 캐치·Starlink V3 24기 배치)와 6G의 보스턴 TSG#114 결과 공개(MRSS 본류 유지+축소형 Option 1 과도기 추가). 광통신은 美 '수출통제 현대화법' 하원 331-0 가결(12/21) 충격으로 12/22 COHR -12.6% 등 직전 주 랠리 절반 반납, 통신주는 방어 순환으로 SKT +4.8%·TMUS +4.8%. AI-RAN 신규 상용딜·한국 종합대책은 여전 미확인. 종합 confidence medium~high)**:
+>
+> 1. **★위성직결 D2C -- Starship Flight 16 궤도급 로켓 첫 2단 완전 회수: 12/21 16:14 ET 발사(12/20 지상설비 추진제 누설로 1일 연기)·V3 Super Heavy 첫 타워 캐치(통산 4번째)·Ship 43 22시간+/14바퀴 궤도에서 Starlink V3 24기 전량 배치 후 12/22 타워 캐치 + SPCX 주간 +0.7%($155.15, 이정표에 무반응) + ASTS 12/21 +16.7%($32.83) 급등 후 3연속 하락(주간 -1.0%, $27.83)** -- **★델타(confidence high, 다수 매체·SpaceX 공식 성명 대신 TPR·Zawya·Space.com 경유·Musk '양 단 양호·재비행'). 다음=케네디 우주센터 첫 Starship 발사 '이르면 다음 달'. V3 용량(기당 +1Tbps)+완전 재사용이 Starlink D2C 2세대(2027 Q4 발사 계획 승계) 원가 곡선의 핵심 이정표. 'V3 3번째 배치' 서술과 직전 KB 'Group 30 셸 첫 배치' 상충은 미해결. ASTS 12/21 급등 촉매 검색 미확인 -- BlueBird 14~16 Falcon 9 12/30 발사(미확정) D-9 기대 추정(confidence low). VSAT 12/24 -4.6%($60.96)·GSAT 보합·IRDM 일봉 미집계.** [SpacePolicyOnline 12/21~22; Texas Public Radio 12/22; Zawya; Space.com(NeoTeo 경유); yfinance]
+> 2. **★6G -- 보스턴 TSG#114(12/7~11) 결과 공개(IEEE ComSoc 12/22): RAN#114가 MRSS를 1차 마이그레이션 베이스라인으로 유지하고 '축소형 Option 1'(6G 앵커+5G NR 이중연결)을 Rel-21 한정 과도기 수단(향후 고도화 없음)으로 추가 승인·split bearer 제외·Option 2/6G-6G DC 폐기 / SA#114가 6G 코어 가드레일 확정(필수 호처리에 에이전틱 AI 전용 기능 배제·의도 처리 단일 기능 TBDF만 표준화·Option 3 이중등록 종료)** -- **★델타(confidence medium~high, 2차 해설·3GPP 공식 보고서 초안 단계). 14사 연합(DOCOMO·Qualcomm·Samsung·SKT·Verizon·AT&T 등) Option 1 요구는 '부분 수용', T-Mobile US·DT·Jio·Nokia·Ericsson의 SA+MRSS 노선이 본류 = 절충. 다중대역 CA·배치 토폴로지 합의로 Rel-21 6G RAN Work Item 범위 확정. 고밀도 LEO 하향 사전보상 규범작업 중단·유럽/한국 사업자가 지상대역 위성-단말 작업을 WRC-27 이후로 연기(D2C 표준 일정 변수). EPS-6GS 유휴모드 이동성 의무화(Huawei 조건부)·AI 연결절차 선택 참여는 SA#115로 이월. 일정: 2027.02 SA2 6G 아키텍처 스터디 마무리·ITU-R WP 5D 초기 RIT 후보 / 2027.03 TSG#115 로테르담(Rel-20 기능 freeze) / IMT-2030 RIT 제출창 2027.02~2029.02·완전 규격 2030 중반. Rel-21 기능 freeze 2028.12 승계.** [IEEE ComSoc Tech Blog 12/22; 3GPP TSGS_114 Tdoc]
+> 3. **★광통신 -- 美 '수출통제 현대화법 2026'(AI Overwatch·Chip Security·MATCH Act 통합, 민사벌금 상한 $30만->$120만·첨단칩 수출허가 15일 전 의회 통보) 상원 만장일치 후 하원 12/21 331-0 가결·대통령 송부 -> 12/22 AI 인프라 동반 매도(COHR -12.6%·LITE -8.1%·MRVL -7.6%·CIEN -7.4%·^SOX -4.6%) -> 주간 CIEN -8.9%($267.35)·LITE -8.5%($632.33)·COHR -12.3%($257.40)·MRVL -8.3%($160.61)·AAOI -9.1%·GLW -4.0% vs AVGO +1.9%·NVDA +0.4%** -- **★델타(가격 confidence high·원인 medium~high[Stocktwits·Trefis 12/23]). 직전 주 +20% 랠리의 절반가량 반납. Stocktwits 'SOX 6%+ 하락'은 yfinance 종가 -4.6%와 불일치(장중치 추정). 서명 여부 미발표지만 표차가 거부권 무력화선 상회. 직전 주 12/18 1시간봉 마감치는 일봉으로 확정(CIEN $293.31·LITE $691.19). Marvell-Lumentum(2027말 종료 목표) 교환비 4.5 기준 LITE 내재가 ~$723 vs $632.33(스프레드 ~14.3%, 계산치·직전 주와 동일).** [yfinance; Stocktwits; Trefis 12/23; Legis1; Manufacturing Dive]
+> 4. **★AI-RAN -- 신규 대형 운영사 상용계약 없음(최신=12/1 Nokia+NVIDIA+T-Mobile 피지컬AI 파일럿·12/11 Ericsson 상용 6만+ 사이트 승계, Nokia 공개 타임라인상 확정 일정 운영사는 T-Mobile US뿐) vs 주가 디커플링 역전: Ericsson ADR +4.7%($10.77, 4연속 상승) vs Nokia ADR -0.8%($8.28)·NVDA +0.4%·^SOX -4.4%** -- **★델타 얇음(시장 confidence high·딜 무변화 medium). 수출통제 충격일(12/22) NVIDIA 연동 Nokia -2.5% vs 자체실리콘 Ericsson -0.3% = GPU-RAN 진영의 반도체 정책 베타 재확인. GTC 베를린 '약 20개 운영사 약정' 중 유료 상용 전환 수 미공개·BT/DT/Elisa 2027 트라이얼 승계.** [yfinance; Nokia newsroom; The Next Web]
+> 5. **★한국통신 -- 종합대책 12/26 기준 발표 미확인(연내 잔여 영업일 12/28~31)·12월 5G SA 품질 시범측정 결과 미공개 vs 방어 순환 랠리: SKT +4.8%(₩76,000, 12/24 +3.4%)·KT +3.9%(₩47,650, 4연속 상승)·LGU+ +0.3%(₩15,060)·美 TMUS +4.8%·T +3.5%·VZ +2.4%** -- **★델타 얇음(뉴스 confidence medium·가격 high). 직전 주 '반도체 랠리 속 방어주 소외'에서 '수출통제발 반도체 매도 속 방어주 순환'으로 반전. Fed 인상 사이클(매파 레짐) 하에서도 방어 순환 우세. 2026.01 발행 보안사고 여파 기사 등 과거 기사 배제.** [yfinance; 디지털데일리 8/27; CEO스코어데일리; SBS Biz]
+>
+> **(이전 갱신 -- 12/19 핵심 요약, 참고용)**:
+>
 > **2026.12.19 핵심 변화 요약 (12/12 이후 델타, 커버리지 윈도우 12/12~12/18 1주 -- 뉴스 델타는 얇고 가격 델타가 굵은 주. 광통신이 Ciena 실적 급락을 1주 만에 전액 만회 후 초과(CIEN +20.8%·LITE +20.2%·MRVL +17.8%, 12/16~17 집중, 직접 촉매 미확인), ^SOX 10,194로 1만선 재탈환(+11.2%), 위성 D2C는 FAA Starship Flight 16 라이선스(V3 24기·첫 듀얼 캐치·목표 12/20)와 SPCX +6.4%·ASTS +17.6%. 6G RAN#114 결과·한국 종합대책은 12/19 기준 여전 미공개, AI-RAN 신규 상용딜 없음. 종합 confidence medium)**:
 >
 > 1. **★광통신 -- 직전 주 Ciena 실적 급락(-11.6%) 1주 만에 전액 만회 후 초과: CIEN $243.01->~$293.44(+20.8%)·LITE $574.78->~$691.17(+20.2%)·MRVL +17.8%·COHR +14.7%·GLW +9.6%·AVGO +11.6% vs AAOI +1.2% 상대 부진** -- **★델타(가격 confidence high[yfinance]·원인 confidence low~medium). 12/11 종가 -> 12/18(1시간봉 마감치, 미 개별주 12/18 일봉 미집계). 랠리 집중일 12/16~17: CIEN +13.7%/+6.6%(12/17 $297.93)·LITE +7.7%/+10.9%(12/17 $699.42)·^SOX +6.0%/+8.6%. 12/14 오전 '2주 연속 하락 후 기술주 재유입' 동반 상승은 StockStory로 확인되나 12/16~17 급등의 직접 촉매(개별 공시·실적)는 검색 미확인 -> 원인 미상. MU 12/17 $859.81->12/18 ~$806.48(-6.2%) 되돌림에도 광학은 12/18 보합권(CIEN -1.5%·COHR +2.1%). Marvell-Lumentum 교환비 4.5 기준 LITE 내재가 ~$789 vs 시가 ~$691(딜 스프레드 ~14%, 계산치·2027말 종료 목표 승계).** [yfinance; StockStory 12/14]

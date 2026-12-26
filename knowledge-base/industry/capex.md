@@ -1,6 +1,6 @@
 ---
-updated: 2026-12-19
-valid_until: 2027-01-18
+updated: 2026-12-26
+valid_until: 2027-01-25
 sector: capex
 confidence: high
 tags:
@@ -274,15 +274,33 @@ sources:
     benzinga,
     Reuters,
     gevernova.com,
+    newsquawk,
+    storagenewsletter,
+    cryptobriefing,
+    inquirer,
+    timesofisrael,
+    broadbandbreakfast,
+    pymnts,
+    zdnet,
   ]
-last_synced_from_db: 2026-12-19
+last_synced_from_db: 2026-12-26
 ---
 
 # 글로벌 설비투자(CapEx) 트래커
 
-> 갱신일: 2026-12-19 | 신뢰도: high | 유효: ~2027-01-18
+> 갱신일: 2026-12-26 | 신뢰도: high | 유효: ~2027-01-25
 
 ---
+
+## ★ 주간 델타 (12/26) — 직전 갱신(12/19) 이후 변화 (윈도우 12/19~12/24, 美 4거래일·12/24 단축장·12/25 성탄절 휴장)
+
+> 배경: 직전 주 전면 반등이 **美 의회 수출통제현대화법 통과(12/21 하원 331-0)**로 반도체 공급망에서 꺾인 주간. SOX -4.43%(9,743.25)로 되밀렸고 낙폭은 중국 노출이 큰 WFE(-6~-9%)에 집중된 반면, capex 지출 주체인 빅4(+3.2~3.7%)와 DC 전력장비(보합)는 방어 — **'칩 공급망(-) vs 지출 주체·전력(+/0)' 디커플링**. 직전 런 미확인이던 Micron FQ1 FY27은 가이드 상단 상회·HBM 2027 완판으로 수요 측 펀더멘털을 재확인. 매파 레짐 지속(DFF 4.14%·DGS10 5.02%) 속에서도 HY OAS는 3.55%로 축소. 12/23 SOX 반등·NVDA 반등 단독 촉매는 N/A.
+
+- **[핵심] 수출통제현대화법(Export Controls Modernization Act of 2026) — 상원 만장일치 → 하원 12/21 331-0 → 대통령 서명 대기·SOX 12/22 -4.57%(9,662.64)·주간 -4.43%(9,743.25)·NVDA 12/22 -4.60% 후 주간 +0.43%(141.83)·WFE AMAT -9.36%·LRCX -9.19%·KLAC -9.31%·ASML -6.27%**: 상무부의 중국 기업 대상 제한 칩 수출허가 금지, 허가 시 의회 15일 사전 통보, 밀수 방지 요건, Blackwell 대중 판매 금지. 엔비디아 칩 대중 유출(Megaspeed 밀수 조사) 청문회의 후속. 백악관 서명 여부 미확인이나 표차는 거부권 무효화 요건(2/3) 상회. 직전 주 '트럼프 대중 수출 확대 의향' 기대(12/16)를 정면으로 뒤집음. 대형 칩 13사 시총 ~$443B 감소 추정(인과 미확정). WFE 낙폭 확대는 중국 매출 비중 해석(2차·검증 미완). AVGO +2.06%·TSM -1.96% [inquirer(2026.12.21), AP(timesofisrael·broadbandbreakfast·kptv 2026.12.22), fourweekmba(2026.12.22), 247wallst(2026.12.23), yfinance]
+- **[핵심] Micron FQ1 FY27(12/17 장마감 후) 사후 확정 — 매출 ~$63.6B(가이드 $61.5B±1.5B 상단 상회·YoY +366%)·EPS $39.93(컨센 ~$38.5)·FCF ~$36.5B·FQ2 가이드 $68B±1.5B·EPS $43.50·GM ~87%·HBM CY2027 완판·HBM TAM 2027 ~$200B(3배)·12/18 MU -6.20%·주간 -5.73%(760.19)**: DRAM $46.5B(73%)·DC SSD 사상 최대 ~$13B(QoQ +30%). HBM4 램프·HBM4E 샘플·첫 커스텀 HBM5 프로그램. 실적 후 하락은 'GM 87% 근처 정체'가 원인으로 지목(2차). FY27 capex 추가 상향은 이번 콜 보도에서 미확인(상반기 ~$25B·FY27 컨센 ~$54.5~55B carry). 한국: 삼성·SK 새해 역대 최대 메모리 설비투자 준비 — 삼성 평택 P5 준공 1년 앞당겨 2027년 5월·SK 청주 M15X 2027 상반기 양산. 주간 SK하이닉스 -3.84%(1,178,000)·삼성전자 +3.14%(183,700) [Micron IR(Q1FY27 Prepared Remarks), newsquawk, storagenewsletter(2026.12.18), cryptobriefing, zdnet(2026.12.15), yfinance]
+- **하이퍼스케일러 2027 capex 전망 집계 — Stifel 빅4 $1.1T(2026 ~$730~800B)·JPMorgan $1.4T·Goldman 5사 $1.2T(2028 $1.4T)·Moody's 6사 ~$1T·S&P 6사 $1.3T·합산 FCF 2027 음전환 컨센·빅4 주간 META +3.43%·MSFT +3.20%·GOOGL +3.69%·AMZN +3.72%·ORCL -0.35%(120.04)**: 집계 범위(4~6사)·회계연도 기준이 달라 직접 비교 주의. S&P는 GOOGL $357B·AMZN $319.1B·META $164B, MSFT FY27 컨센 ~$194B(+67%). 6사 중 2027 FCF 플러스 1곳뿐(S&P). 12월 중 공식 가이던스 변경 없음(carry). 수출통제 충격 주간에도 지출 주체는 상승 [cryptobriefing(Stifel), tikr(JPMorgan 2026.12.14), pymnts(Goldman), datacenterdynamics(Moody's), fool.com(S&P 2026.09), yfinance]
+- **데이터센터 전력 — GEV -0.48%(813.74)·VRT -3.26%(185.55)·ETN 보합(335.28)·Williams 2.5GW 텍사스 현장 가스발전 하이퍼스케일러 계약(12/2, 기존 미반영)·한국 3사 HD현대일렉트릭 +0.55%(552,000)·효성중공업 +0.32%(2,196,000)·LS일렉트릭 +0.77%(156,100)**: 반도체 충격 대비 방어적. Williams 계약은 익명 투자등급 하이퍼스케일러, 첫 전력 2028 후반·2030부터 20년, 계약가 미공개 — 전력망 외(BTM) 가스 자가발전 트렌드. 당주 신규 GW급 유틸리티 계약은 미수집. GEV 2027 백로그 $250B+·리드타임 128주+·한국 3사 수주잔고 38조 carry [fourweekmba(2026.12.02), yfinance, gevernova.com(carry)]
+- **AI 인프라 신용·조달 — HY OAS 3.71%→3.55%(12/23 FRED, -16bp, 1개월 전 3.63% 하회)·VIX 15.68·DGS10 5.02%(12/22)·DGS2 4.85%·DFF 4.14%·HYG +0.43%·JNK +0.58%·CRWV +2.77%(57.05)·NBIS -10.36%(95.17)**: 장기금리 5% 재돌파에도 신용 스프레드는 축소 — 11월 이후 확대분 대부분 되돌림. 네오클라우드는 분화. CoreWeave 12월 신규 발행은 여전히 미확인(최근 확인 9월 $4.2B 2.875% 전환사채 2033년물, 6/30 기준 총부채 $35.55B·2027 원금상환 $6.18B). 앤트로픽 $17B 칩 대출 확정 보도 미수집(carry). BTC ~$49.2K(12/24) [FRED(BAMLH0A0HYM2·VIXCLS·DGS10·DGS2·DFF), yfinance, benzinga(CoreWeave 10-Q)]
 
 ## ★ 주간 델타 (12/19) — 직전 갱신(12/12) 이후 변화 (윈도우 12/12~12/18)
 
