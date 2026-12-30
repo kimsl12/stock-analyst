@@ -367,6 +367,12 @@ SUPPLY_CHAIN_PLACEHOLDER
 > **[2026-11-25 정정 안내]** 아래 KB 업데이트 이력 표의 과거 날짜 행은 이력 보존 원문이다. 이 가운데 '셧다운 블랙아웃·9·10월 BLS 미발표' 서술은 `macro/us_economy.md` 상단 2026-11-25 정정 블록으로 대체됨.
 
 | 날짜 | 파일 | 변경 | 레코드 |
+| 2026-12-30 | `industry/bio_pharma.md` | **Gilead Zenddmya 가속승인·Praxis CRL, 대형 제약 강세 vs XBI -2.2%** -- anito-cel 12/22 가속승인($618K), relutrigine CRL 12/15, bezuclastinib REMS·연장 예상, Camurus CRL. GILD YTD +35.1%, XBI $154.72. 삼바 12/30 장중 +6.7%. 2027-01 캘린더(Novo $675·IRA·JPM 1/11~14) 신설 | +17 |
+| 2026-12-30 | `industry/healthcare_service.md` | **헬스케어 상대강세 반전·루닛 경영진 매도 -24%·Medicaid 근로요건 31개 주 유예** -- XLV +2.0% vs SPY +0.7%(12/21→12/29), DGX 신고가, 디지털헬스 -7~-9%. 루닛 312억원 매도 12/24 -24.2%. 근로요건 hold harmless 31개 주. 보건 패키지 서명 미확인. 의료 CPI +1.62%. 1월 캘린더 신설 | +15 |
+| 2026-12-30 | `industry/banking_capital.md` | **은행·자본: KRE 12월 최악의 월 페이스·사모신용 환매 정점 통과·한국 은행장 3곳 교체** -- BKX 154.75(고점 -20.2%), KRE 1M -12.4%, HY 3.52%, T10Y2Y 0.22%p. Apollo ADS 4Q 13.3%·BCRED ~9%. KB +3.4%·신한 +4.5%(12/29). 서기원·김정남·강성묵 내정. 4Q 실적 JPM 1/14~GS 1/19 | +19 |
+| 2026-12-30 | `industry/insurance.md` | **보험: 11월 차보험 손해율 80.9%·실손 9.2% 인상, 미 보험주 연말 반등** -- KIE +2.2%·HY 3.52%·UST10Y 5.04%, Allianz/Munich Re 신고가, 2027 자동차보험료 1% 안팎 인하 검토, Swiss Re 자연재해 손실 $90B, CB ASSA $1.2B, 2027년 1월 캘린더(TRV 1/21) 신설 | +19 |
+| 2026-12-30 | `industry/crypto_bitcoin.md` | **BTC $47.8K 연말 박스권 — ETF 첫 연간 순유출·Strategy 매수 0** -- BTC +1.7%(12/25 $50.7K 일시 회복), ETF YTD -$7.45B·연휴 주간 +$7.6M, MSTR 855,000 BTC 유지·STRC $242.6M 매입, 난이도 -5.94%, 공포탐욕 10(22일 연속 극단적 공포), FDIC GENIUS 최종 규칙·한국 기본법 연내 무산, 2027년 1월 캘린더 추가 | +20 |
+| 2026-12-30 | `industry/real_estate.md` | **미 신규주택 562K 4년 최저·KBH 쇼크, 서울 4주 연속 하락** -- 신규주택 11월 562K(-25.8% YoY)·재고 10.1개월, KBH 순주문 -24%·1Q GM 11~13%, 모기지 7.21%, CS 10월 +1.9%, 허가 FRED 1,214K 정정, VNQ +2.1%, 서울 12/21 -0.11%(12개구 하락)·11월 매매 -26.7%, Trepp 2027 CMBS 만기 $61.1B, 2027-01 캘린더 추가 | +16 |
 | 2026-12-28 | `industry/semiconductor.md` | **반도체: 수출통제법(MATCH법) 통과에 장비·메모리 급락, SOX 주간 -4.3%** -- 하원 331-0(12/21)→12/22 AMAT·LRCX·KLAC -5.6~-5.9%, SK -5.21%; MU 12/17 대비 -11.6%; DDR5 현물 -16%(12/22); 12/1~20 반도체 수출 +237.3%·비중 49.8%; 미중 휴전 2027-07 연장(수출통제 제외); 트럼프 서명 미확인 | +15 |
 | 2026-12-28 | `industry/ai.md` | **AI: 수출통제법 만장일치 통과 — 칩↓·플랫폼↑ 분화, ANT 신모델로 신고가** -- 수출통제현대화법 하원 331-0(12/21)·트럼프 서명 의사. SOX 1W -4.3%·MU -11.6% vs MSFT +6.2%·CRWV +10.5%. ANT $157.05(1W +14.2%, Opus 5.6 출시·Jefferies $165). 미중 휴전 7/10까지 연장. 1/5 ANT 보호예수 해제 대기 | +18 |
 | 2026-12-28 | `industry/robotics.md` | **로봇: TER 급락=반도체 장비 동조, 연말 로봇주는 뉴스 공백 속 수급** -- TER 1W -13.7%(장비 업종 일괄 매도, 로봇 무관) / Yaskawa 1M +31%(11/20 저점 ¥3,166比)·UBTech 1M +40% / 로보티즈 12/28 장중 +8.5% 사유 미확인 / 중국 수출통제 12/29 시행 / CES 2027 삼성·LG 휴머노이드 / Tesla·Figure·1X 12월 발표 없음 | +14 |
@@ -470,12 +476,6 @@ SUPPLY_CHAIN_PLACEHOLDER
 | 2026-12-09 | `industry/insurance.md` | 주간 증분: 10Y 5.01%·허리케인 시즌 named 10/허리케인 1 종료·1/1/27 재보험 -10~-15% 전망·PGR 10월 CR 91.2(+1.5pt)·NAIC recapture RBC 세후 3.8%·삼성화재 캐노피우스 80.56%·K-ICS 기본자본 50% 2027 시행·시세 재측정 | +16 |
 | 2026-12-09 | `industry/crypto_bitcoin.md` | BTC $47.3K(주간 -19.6%, 12/5 장중 $40.9K)·NSA 암호 경고 급락·ETF 12월 -$1.16B·MSTR 853,000 BTC·해시프라이스 $19 사상 최저·신규 리스크 R11(양자 암호) | +16 |
 | 2026-12-09 | `industry/real_estate.md` | 주간 증분: 서울 아파트 11/30 -0.01% 하락 전환(94주 상승 마감), BOK 3.25% 인상 확정, 모기지 7.21% 보합·10Y 5.01%, Pending -16.7% YoY 사상최저, TOL 순주문 -15%, Trepp CMBS 7.73%·오피스 11.87%(-46bp), 미분양 67,412호, 시세표 12/8 재측정 | +15 |
-| 2026-12-07 | `industry/semiconductor.md` | 6개월 공백 전면 재작성: 3Q26 실적(삼성 OP 107.4조·SK 83.3조·TSMC 10월 NT$586.9B·NVDA $115.8B), 메모리 가격 모멘텀 급감속·NAND 첫 하락, DRAM 점유율 삼성 38% 1위, yfinance 실측 밸류(SOX 고점 -36%), BIS 원격접근 규칙, 11월 반도체 수출 +264.9% | +27 |
-| 2026-12-07 | `industry/ai.md` | 6개월 공백 전면 재작성: capex ~$730B·NVDA Q3 $115.8B/지배구조 쇼크·Anthropic 상장(ANT)·OpenAI 정체·AI주 고점 대비 -30~-65%(yfinance)·EU 고위험 연기·네카오 Q3 | +27 |
-| 2026-12-07 | `industry/robotics.md` | 6개월 공백 전면 재작성: IFR WR2026 사상최대 설치 vs 로봇주 급락 괴리, Optimus 초기생산(판매 2027말), Unitree 상장, BD RMAC, 한국 로봇 3Q 적자 지속, yfinance 주가 실측 | +26 |
-| 2026-12-07 | `industry/battery.md` | 6개월 공백 전면 재작성: SNE 1~10월 점유(CATL 38.4%·LGES 7.8%), K3 3Q(LGES 7,560억·SDI 4,078억 흑전·SK온 -805억), 리튬 86,500위안 1년 최저, ESS 셀 1,043GWh, EU PHEV 상한, 배터리주 6월比 -30~60% | +27 |
-| 2026-12-07 | `industry/auto.md` | 6개월 공백 전면 재작성: 관세 15% 유지(Section 301 중첩 쟁점)·현대 3Q OP 2.68조/가이던스 하향·기아 3Q OP 1.82조·현대차 6M -57%·4Q 원화강세 역풍·SAAR 15.71M(FRED)·중국 NEV 수출 +145%·EU BEV 23.4%·OEM 3Q·로보택시 | +26 |
-| 2026-12-07 | `industry/defense_industry.md` | 6개월 만의 전면 재작성: K-방산 3분기 어닝쇼크·수주 공백·LIG D&A 제재, 미 Primes 3분기 백로그 신기록(LMT $292B·RTX $340B), Rheinmetall 2차 하향, FY27 미 예산 $1.15조, NATO 앙카라, 2027 국방예산 72.66조, yfinance 주가 실측 | +25 |
 
 <!-- blackout-check: end -->
 

@@ -348,3 +348,11 @@
 | 2026-12-06 | `industry/energy.md` | **OPEC+ 2027 목표 6월 연기·유가 주간 보합(WTI $83.15·Brent 2월물 ~$91.6)** -- Brent 롤오버 아티팩트 시간봉 교정, EIA 원유재고 +3.3M, Rystad 2027Q1 과잉 3.8Mb/d, SMR 12/4 급락·두산에너빌 주간 +13%, JKM 12월 N/A | +10 |
 | 2026-12-06 | `macro/tech_breakthrough.md` | **AWS re:Invent(Trainium3SR·Trainium4·GPU 200만개)·Marvell FY28 >$22B 상향** -- 11월 DRAM +1.8% 급감속·NAND 23개월 만 첫 하락 vs 메모리주 급등 괴리, SOX +14% 후 12/4 -6.4%·NVDA 고점 대비 -43%, 12/4 급락 원인 N/A | +7 |
 | 2026-12-06 | `industry/science_tech.md` | **FDA 11월 미결 3건 해소·지레데스트란트 '미결' 오류 정정(11/16·11/23 기승인)** -- 데라미오셀 2차 CRL·MOLBREEVI 목표일 미준수·포베타시셉트 2/28 연장, 티라브루티닙 12/3 가속승인, 12월 PDUFA/ASH 캘린더, 광학 시간반사(Science) | +7 |
+
+<!-- === 2026-12-30 weekly-industry-wed 회전: 2026-12-09 이전 이력 6행 === -->
+| 2026-12-07 | `industry/semiconductor.md` | 6개월 공백 전면 재작성: 3Q26 실적(삼성 OP 107.4조·SK 83.3조·TSMC 10월 NT$586.9B·NVDA $115.8B), 메모리 가격 모멘텀 급감속·NAND 첫 하락, DRAM 점유율 삼성 38% 1위, yfinance 실측 밸류(SOX 고점 -36%), BIS 원격접근 규칙, 11월 반도체 수출 +264.9% | +27 |
+| 2026-12-07 | `industry/ai.md` | 6개월 공백 전면 재작성: capex ~$730B·NVDA Q3 $115.8B/지배구조 쇼크·Anthropic 상장(ANT)·OpenAI 정체·AI주 고점 대비 -30~-65%(yfinance)·EU 고위험 연기·네카오 Q3 | +27 |
+| 2026-12-07 | `industry/robotics.md` | 6개월 공백 전면 재작성: IFR WR2026 사상최대 설치 vs 로봇주 급락 괴리, Optimus 초기생산(판매 2027말), Unitree 상장, BD RMAC, 한국 로봇 3Q 적자 지속, yfinance 주가 실측 | +26 |
+| 2026-12-07 | `industry/battery.md` | 6개월 공백 전면 재작성: SNE 1~10월 점유(CATL 38.4%·LGES 7.8%), K3 3Q(LGES 7,560억·SDI 4,078억 흑전·SK온 -805억), 리튬 86,500위안 1년 최저, ESS 셀 1,043GWh, EU PHEV 상한, 배터리주 6월比 -30~60% | +27 |
+| 2026-12-07 | `industry/auto.md` | 6개월 공백 전면 재작성: 관세 15% 유지(Section 301 중첩 쟁점)·현대 3Q OP 2.68조/가이던스 하향·기아 3Q OP 1.82조·현대차 6M -57%·4Q 원화강세 역풍·SAAR 15.71M(FRED)·중국 NEV 수출 +145%·EU BEV 23.4%·OEM 3Q·로보택시 | +26 |
+| 2026-12-07 | `industry/defense_industry.md` | 6개월 만의 전면 재작성: K-방산 3분기 어닝쇼크·수주 공백·LIG D&A 제재, 미 Primes 3분기 백로그 신기록(LMT $292B·RTX $340B), Rheinmetall 2차 하향, FY27 미 예산 $1.15조, NATO 앙카라, 2027 국방예산 72.66조, yfinance 주가 실측 | +25 |
