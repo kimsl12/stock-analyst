@@ -1,14 +1,14 @@
 ---
 sector: energy
 created: 2026-05-12
-last_updated: 2026-12-26
+last_updated: 2027-01-02
 status: active
 related_industry_kb:
   - knowledge-base/industry/energy.md
   - knowledge-base/industry/capex.md
 l1_index_count: 32
 l2_summary_count: 14
-l3_deep_dive_count: 1
+l3_deep_dive_count: 2
 deep_dive_priority: 2
 ---
 
@@ -77,7 +77,8 @@ deep_dive_priority: 2
   - 핵심: DC 전력 2030 2배 + SMR Part 53 + DOE 5~10기 + TRISO-X + CapEx 직접 베타
   - L2 5건 통합 + capex.md + energy.md + geopolitics.md 교차
   - 인용 15건 / 길이 61KB / debate-card 4건 / contrarian-card 3건 / 트래킹 지표 10개 / 종목 매트릭스 13종
-- (예정) `reports/research/energy_2026Q3.html` — 2026-08 첫 일요일 발행 목표
+- 2026 Q4 (2027-01-02, 회고형) — `reports/research/energy_2026Q4.html` — 원유 과잉 복귀·OPEC+ 2027 쿼터 연기·디젤 병목·원자력 인허가→실행 전환 / Q4 L2 6건 + 맥락 L2 4건 + L1 교차 / 인용 24건·89KB·debate 5·contrarian 3·트래킹 10개(+Q2 지표 재평가)·매트릭스 16종
+- (미발행) 2026 Q3 — Q3 vintage L2(가스터빈)는 Q4 L3 S3-4 로 흡수
 
 ## 분석 에이전트 활용 가이드
 

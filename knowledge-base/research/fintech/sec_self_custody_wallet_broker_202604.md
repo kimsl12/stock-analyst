@@ -4,11 +4,12 @@ sector: fintech
 topic: sec_self_custody_wallet_broker
 date_published: 2026-04-13
 date_collected: 2026-05-12
-last_updated: 2026-05-12
+last_updated: 2027-01-02
 source_type: Policy
 source: "US SEC — Division of Trading and Markets Staff Statement"
 url: https://www.sec.gov/newsroom/speeches-statements/peirce-041326-interfacing-our-inner-demons-comments-division-trading-markets-statement-certain-user-interfaces
 citation: "📄 [Policy] SEC Staff Statement (2026-04-13) — '셀프 호스팅 지갑 인터페이스 브로커 미해당'"
+verify_note: "[verify 2027-01-02] sec.gov 직접 fetch 는 anti-bot 403 지속(7/4·10/3)이나 실재 확정 — Dechert OnPoint(2026-04-23) 가 Division of Trading and Markets staff statement(2026-04-13, Covered User Interface 제공자 broker-dealer 등록 불요·PFOF 금지·고정수수료 조건·2031-04-14 자동 철회)와 Peirce 위원 2026-04-13 성명 'Interfacing with our Inner Demons: Comments on the Division of Trading and Markets' Statement on Certain User Interfaces'(본 URL 슬러그와 일치)를 각주로 인용. 환각 아님 — 403 은 접근 제한 사유로 분류."
 key_finding: "SEC가 셀프 호스팅(self-custody) 지갑 인터페이스 소프트웨어는 미국 증권법상 broker 정의에 해당하지 않는다는 staff statement 발표 — 디파이·온체인 지갑 사업자 진입 장벽 완화, 3/17 SEC+CFTC 공동 token taxonomy + Atkins 의장 '10년 불확실성 해소' 발언과 연속선, COIN·HOOD·crypto ETF 자금 흐름 채널 확장"
 ---
 
@@ -60,5 +61,5 @@ key_finding: "SEC가 셀프 호스팅(self-custody) 지갑 인터페이스 소�
 📄 [Policy] SEC Staff Statement (2026-04-13) — "셀프 호스팅 지갑 인터페이스 브로커 미해당" → self-custody 지갑 소프트웨어는 broker 규제 트리거 X = 디파이·온체인 지갑 사업자 진입 장벽 완화
 
 URL: https://www.sec.gov/newsroom/speeches-statements/peirce-041326-interfacing-our-inner-demons-comments-division-trading-markets-statement-certain-user-interfaces (Commissioner Peirce 4/13 부속 코멘트 statement — Division 본문 게재 newsroom 디렉토리)
-보조 출처: Dechert OnPoint 2026-04 "SEC Staff Provides Relief for Crypto Wallet Interfaces", Carlton Fields 2026-05 "SEC Staff Clarifies Broker-Dealer Status of Self-Custody Wallet Interface Providers", Baker Botts 2026-05, WilmerHale 2026-04-17 클라이언트 알러트
+보조 출처: Dechert OnPoint 2026-04-23 "SEC Staff Provides Relief for Crypto Wallet Interfaces" (https://www.dechert.com/knowledge/onpoint/2026/4/sec-staff-provides-relief-for-crypto-wallet-interfaces.html — 2027-01-02 fetch 확인), Carlton Fields 2026-05 "SEC Staff Clarifies Broker-Dealer Status of Self-Custody Wallet Interface Providers", Baker Botts 2026-05, WilmerHale 2026-04-17 클라이언트 알러트
 관련: `knowledge-base/research/fintech/sec_cftc_token_taxonomy_202603.md` (3/17 SEC+CFTC 공동 5분류 token taxonomy), `knowledge-base/research/fintech/stablecoin_bis_papers_170_202605.md` (BIS 글로벌 시각과 미국 규제 명확화의 비대칭), `knowledge-base/industry/financial_services.md`

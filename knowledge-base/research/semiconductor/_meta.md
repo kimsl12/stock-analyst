@@ -1,14 +1,14 @@
 ---
 sector: semiconductor
 created: 2026-05-12
-last_updated: 2026-12-26
+last_updated: 2027-01-02
 status: active
 related_industry_kb:
   - knowledge-base/industry/semiconductor.md
   - knowledge-base/industry/capex.md
 l1_index_count: 46
 l2_summary_count: 15
-l3_deep_dive_count: 1
+l3_deep_dive_count: 2
 deep_dive_priority: 1
 ---
 
@@ -82,7 +82,8 @@ deep_dive_priority: 1
   - 인용 17건 (Conference 5 / Policy 6 / Think Tank 1 / Preprint 1 / White Paper 2 / Filing·WP 2)
   - debate-card 4건 / contrarian-card 3건 / 트래킹 지표 10개 / 종목 매트릭스 10종
   - 길이 ~53KB
-- (예정) `reports/research/semiconductor_2026Q3.html` — 2026-08 첫 일요일 발행 목표
+- (미발행) `reports/research/semiconductor_2026Q3.html` — Q3 판 미발행, Q4 판에 통합 회고
+- 2026 Q4 (2027-01-02) — `reports/research/semiconductor_2026Q4.html` — 회고형(Q3·Q4 통합): 메모리 정점 논쟁·Vera Rubin 램프와 마진 변곡·이익 풀 인터커넥트 이동·BIS 원격접근 규칙 / L2 10건 + L1 7건 교차 / 인용 24건 / debate 6·contrarian 3·트래킹 10·매트릭스 10행 / 약 82KB
 
 ## 분석 에이전트 활용 가이드
 

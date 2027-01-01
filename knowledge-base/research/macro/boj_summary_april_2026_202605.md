@@ -4,12 +4,12 @@ sector: macro
 topic: boj_summary_april_2026
 date_published: 2026-05-12
 date_collected: 2026-05-12
-last_updated: 2026-05-12
+last_updated: 2027-01-02
 source_type: Policy
 source: "Bank of Japan — Summary of Opinions at the April 27-28 MPM"
-url: https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/index.htm
-citation: "📄 [Policy] BOJ Summary of Opinions (2026-05-12) — '4월 27-28일 정책결정회의 의견 요약' [link broken 2026-10-03: 개별 퍼머링크 미복구, 섹션 랜딩으로 대체]"
-verify_note: "[verify 2026-10-03] 구 URL .../opi260512.htm 및 .pdf 변형 모두 404(7/4·10/3 2회 연속). 개별 퍼머링크 미복구 → 섹션 랜딩(opinion_2026/index.htm)으로 대체. 내용(6-3 동결·0.75%·FY26 Core CPI 1.9→2.8% 상향)은 WebSearch 다수 매체로 실재 확정 — 환각 아님. 다음 회차 정확 퍼머링크 재탐색 권장."
+url: https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260428.htm
+citation: "📄 [Policy] BOJ Summary of Opinions (2026-05-12) — '4월 27-28일 정책결정회의 의견 요약' [url updated 2027-01-02: 개별 퍼머링크 opi260428.htm 복구]"
+verify_note: "[verify 2026-10-03] 구 URL .../opi260512.htm 및 .pdf 변형 모두 404(7/4·10/3 2회 연속). 개별 퍼머링크 미복구 → 섹션 랜딩(opinion_2026/index.htm)으로 대체. 내용(6-3 동결·0.75%·FY26 Core CPI 1.9→2.8% 상향)은 WebSearch 다수 매체로 실재 확정 — 환각 아님. 다음 회차 정확 퍼머링크 재탐색 권장. [verify 2027-01-02] 정확 퍼머링크 opi260428.htm('Summary of Opinions at the Monetary Policy Meeting on April 27 and 28, 2026', 2026-05-12 공표) ALIVE 확인 → URL 교체. 단 Summary 본문에는 수치형 CPI 전망·0.75% 표기가 없음(정성 서술 + 3월 실적 'below 2 percent'만) — 0.75%·6-3 표결은 4/28 statement(k260428a), FY26 CPI 전망 수치는 4월 Outlook(gor2604a) 출처로 귀속 정정(수치 자체는 본 회차 미재검증)."
 key_finding: "BOJ가 4월 회의에서 정책금리 0.75%를 동결했으나 6-3 양분 표결 (Takata·Tamura·Nakagawa가 1.0% 인상 반대) + FY2026 Core CPI 전망을 1.9%에서 2.8%로 대폭 상향한 매파적 동결 — 일본 통화정책 정상화 (YCC 해제 + 추가 인상) 6~7월 회의에서 임박"
 ---
 
@@ -18,7 +18,7 @@ key_finding: "BOJ가 4월 회의에서 정책금리 0.75%를 동결했으나 6-3
 ## 핵심 발견 (5건)
 
 - BOJ가 4/27-28 정책결정회의에서 **정책금리 0.75% 동결** — 그러나 **6-3 양분 표결**, Takata·Tamura·Nakagawa 위원이 **1.0%로 25bp 인상 반대표**. 4월 회의 기준 BOJ 내 매파 비중 30% 도달.
-- **FY2026 Core CPI 전망 1.9% → 2.8% 대폭 상향** (5/12 발표 Summary of Opinions). 중동發 유가 상승 (WTI $101.94 수준) 및 엔 약세 (USD/JPY 152~158 구간) 의 통합 영향 반영.
+- **FY2026 Core CPI 전망 1.9% → 2.8% 대폭 상향** (4/28 Outlook 리포트 수치 — 5/12 Summary of Opinions 본문엔 수치 전망 없음, 2027-01-02 출처 귀속 정정). 중동發 유가 상승 (WTI $101.94 수준) 및 엔 약세 (USD/JPY 152~158 구간) 의 통합 영향 반영.
 - 의사록 본문은 **6/19 발표** 예정 — 본 Summary 는 익명화된 의견 요약 (위원별 미배정).
 - **YCC (Yield Curve Control)** 형식상 종료 후에도 BOJ 의 JGB 매입 잔액 누적 + 만기 wall 처리가 차기 주제. JGB 10년 금리 1.5~1.6% 수준 → BOJ 의도적 상단 캡 부재 확인 시 1.8~2.0% 시나리오.
 - 한국·미국 매크로 채널: USD/JPY 약세 전환 시 KRW·NTD 등 EM 통화 동조 강세 + Carry trade unwind → 글로벌 risk-off 가능성 (BIS QR 3월 로테이션 thesis 와 결합).
@@ -60,7 +60,7 @@ key_finding: "BOJ가 4월 회의에서 정책금리 0.75%를 동결했으나 6-3
 
 📄 [Policy] BOJ Summary of Opinions (2026-05-12) — "4월 27-28일 정책결정회의 의견 요약" → 0.75% 동결 + 6-3 split + FY2026 Core CPI 1.9%→2.8% 상향 = 6-7월 추가 인상 임박
 
-URL: https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/index.htm (Summary 인덱스 — 본 파일 미러 5/12 발행분)
+URL: https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260428.htm (Summary of Opinions 4/27-28 MPM, 2026-05-12 공표) [url updated 2027-01-02]
 보조 출처: BOJ Outlook for Economic Activity and Prices, April 2026 (gor2604a.pdf), BOJ k260428a.pdf (4/28 정책결정 statement, 6-3 vote 명시)
 차기 일정: 다음 정책결정회의 **2026-06-15/16** (시장 컨센서스: 1.0% 인상 가능성 50%+, Reuters/Bloomberg 5/12 종합)
 관련: `knowledge-base/research/macro/fomc_8_4_dissent_april_202604.md` (FOMC 4/29 8-4 dissent와 비대칭 정책 경로 비교), `knowledge-base/macro/global_risk_factors.md` (글로벌 듀레이션 리스크), `knowledge-base/macro/korea_economy.md` (USD/JPY → KRW 채널)

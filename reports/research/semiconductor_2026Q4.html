@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>반도체 2026 Q4 Deep Dive — 메모리 정점 논쟁 · Vera Rubin 램프와 마진 변곡 · 수출통제 클라우드 확장</title>
+<style>
+:root{
+  --bg:#0f1419;
+  --card:#1a212c;
+  --text:#e8eaed;
+  --sub:#9aa0a6;
+  --border:#2d3742;
+  --up:#3fb950;
+  --down:#f85149;
+  --neutral:#8b949e;
+  --highlight:#58a6ff;
+  --warning:#d29922;
+  --debate:#8b5cf6;
+  --contrarian:#d29922;
+  --research:#7ee787;
+}
+[data-theme="light"]{
+  --bg:#f5f7fa;--card:#ffffff;--text:#24292f;--sub:#57606a;
+  --border:#d0d7de;--up:#1a7f37;--down:#cf222e;--neutral:#57606a;
+  --highlight:#0969da;--warning:#9a6700;--debate:#6639ba;
+  --contrarian:#bc4c00;--research:#1a7f37;
+}
+[data-theme="light"] body{background:#f5f7fa}
+[data-theme="light"] th{background:#eaeef2 !important;color:#1f2328 !important}
+[data-theme="light"] td{background:#ffffff;color:#24292f;border-bottom-color:#d0d7de !important}
+[data-theme="light"] tr:nth-child(even) td{background:#f6f8fa !important}
+[data-theme="light"] tr:hover{background:#ddf4ff !important}
+[data-theme="light"] .sec{background:#ffffff;border-color:#d0d7de}
+[data-theme="light"] .debate-card{background:rgba(102,57,186,0.08) !important}
+[data-theme="light"] .contrarian-card{background:rgba(188,76,0,0.08) !important}
+[data-theme="light"] .citation-block{background:#f6f8fa !important;color:#24292f}
+[data-theme="light"] .footer{background:#f6f8fa;border-color:#d0d7de}
+[data-theme="light"] .footer code{background:rgba(0,0,0,0.06);color:#9a6700}
+[data-theme="light"] .disclaimer{border-top-color:#d0d7de;color:#57606a}
+[data-theme="light"] .key-box{background:#fff8c5 !important;color:#24292f;border-color:#9a6700 !important}
+[data-theme="light"] .signal-bar{background:rgba(0,0,0,0.08) !important}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo',sans-serif;padding:16px;max-width:1000px;margin:0 auto;font-size:16px;line-height:1.75}
+
+.header{text-align:center;padding:28px 0;border-bottom:2px solid var(--border);margin-bottom:24px}
+.header h1{font-size:28px;margin-bottom:8px;line-height:1.35}
+.header .subtitle{color:var(--research);font-size:15px;margin-bottom:6px;font-weight:600}
+.header .meta{color:var(--sub);font-size:13px}
+
+.up{color:var(--up)}
+.down{color:var(--down)}
+.neutral{color:var(--neutral)}
+.highlight{color:var(--highlight)}
+.warning{color:var(--warning)}
+.research{color:var(--research)}
+
+.bg-up{background:rgba(63,185,80,0.10)}
+.bg-down{background:rgba(248,81,73,0.10)}
+.bg-warning{background:rgba(210,153,34,0.10)}
+.bg-highlight{background:rgba(88,166,255,0.10)}
+
+.sec{background:var(--card);border-radius:12px;padding:22px;margin-bottom:18px;border:1px solid var(--border)}
+.sec h2{font-size:21px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.sec h3{font-size:17px;color:var(--highlight);margin:18px 0 10px}
+.sec h4{font-size:15px;color:var(--research);margin:14px 0 8px}
+.sec p{margin:8px 0;font-size:14.5px;line-height:1.75}
+.sec ul{margin:8px 0 8px 20px;font-size:14.5px;line-height:1.8}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th{background:rgba(255,255,255,0.04);padding:10px 8px;text-align:left;font-weight:600;border-bottom:2px solid var(--border)}
+td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,0.04)}
+tr:hover{background:rgba(255,255,255,0.02)}
+
+.debate-card{
+  background:rgba(139,92,246,0.06);
+  border-left:4px solid var(--debate);
+  border-radius:0 10px 10px 0;
+  padding:14px 18px;
+  margin:14px 0;
+}
+.debate-card .card-title{color:var(--debate);font-weight:700;margin-bottom:8px;font-size:16px}
+.debate-card .bull{color:var(--up);margin-top:6px}
+.debate-card .bear{color:var(--down);margin-top:6px}
+.debate-card .src{color:var(--sub);font-size:12px;margin-top:4px;padding-left:12px;font-style:italic}
+.debate-card .verdict{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(139,92,246,0.3);font-size:13.5px}
+
+.contrarian-card{
+  background:rgba(210,153,34,0.06);
+  border-left:4px solid var(--contrarian);
+  border-radius:0 10px 10px 0;
+  padding:14px 18px;
+  margin:14px 0;
+}
+.contrarian-card .card-title{color:var(--contrarian);font-weight:700;margin-bottom:8px;font-size:16px}
+.contrarian-card .assumption{color:var(--neutral);font-style:italic;margin-top:6px}
+.contrarian-card .signal{margin-top:6px}
+.contrarian-card .src{color:var(--sub);font-size:12px;margin-top:4px;padding-left:12px;font-style:italic}
+.contrarian-card .probability{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(210,153,34,0.3);font-size:13.5px}
+
+.signal-bar{margin:8px 0;height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden}
+.signal-bar .fill{height:100%;border-radius:4px}
+.signal-bar.up .fill{background:linear-gradient(90deg,var(--up),#2ea043)}
+.signal-bar.down .fill{background:linear-gradient(90deg,var(--down),#da3633)}
+.signal-bar.warning .fill{background:linear-gradient(90deg,var(--warning),#b08800)}
+
+.key-box{background:rgba(210,153,34,0.08);border:1px solid var(--warning);border-radius:10px;padding:14px 18px;margin:12px 0;font-size:14px;line-height:1.7}
+
+.citation-block{background:rgba(255,255,255,0.03);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:13px;line-height:1.85;border-left:3px solid var(--research);font-family:'SF Mono','Menlo','Monaco',monospace}
+.citation-block .cit-item{margin:4px 0;color:var(--text)}
+.citation-block .cit-num{color:var(--research);font-weight:700;margin-right:6px}
+
+.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.scenario-card{padding:14px;border-radius:10px;border:1px solid var(--border)}
+.scenario-card.bull{background:rgba(63,185,80,0.06);border-color:var(--up)}
+.scenario-card.base{background:rgba(88,166,255,0.06);border-color:var(--highlight)}
+.scenario-card.bear{background:rgba(248,81,73,0.06);border-color:var(--down)}
+.scenario-card .sc-title{font-weight:700;margin-bottom:6px;font-size:15px}
+.scenario-card .sc-prob{font-size:12px;color:var(--sub);margin-bottom:8px}
+.scenario-card .sc-detail{font-size:13px;line-height:1.6}
+
+.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.summary-item{background:rgba(255,255,255,0.03);border-radius:8px;padding:14px;border:1px solid var(--border)}
+.summary-item .s-label{font-size:11px;color:var(--sub);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.summary-item .s-val{font-size:16px;font-weight:700;margin-bottom:6px}
+.summary-item .s-detail{font-size:13px;color:var(--text);line-height:1.55}
+
+sup.cit{color:var(--research);font-weight:700;font-size:11px;padding:0 2px;cursor:help}
+
+.tracker-row td:first-child{font-weight:700;width:42px;text-align:center}
+.tracker-row td:nth-child(2){font-weight:600}
+
+.matrix-table .net-strong-up{color:var(--up);font-weight:700}
+.matrix-table .net-mid-up{color:var(--up)}
+.matrix-table .net-mid-down{color:var(--down)}
+.matrix-table .net-zero{color:var(--neutral)}
+
+.footer{margin-top:32px;padding:20px;background:var(--card);border-radius:10px;border:1px solid var(--border)}
+.footer h3{color:var(--highlight);margin-bottom:12px;font-size:16px}
+.footer table{font-size:13px}
+.footer code{background:rgba(255,255,255,0.06);padding:2px 8px;border-radius:4px;color:var(--warning)}
+
+.disclaimer{margin-top:24px;padding:16px;border-top:1px solid var(--border);color:var(--sub);font-size:12px;line-height:1.7}
+.disclaimer h4{color:var(--warning);margin-bottom:8px;font-size:13px}
+
+@media(max-width:700px){
+  body{padding:12px;font-size:15px}
+  .header h1{font-size:21px}
+  .scenario-grid{grid-template-columns:1fr}
+  .summary-grid{grid-template-columns:1fr}
+  table{font-size:12.5px}
+}
+
+/* L3 압축 토글 (P2 #7, 2026-05-13) */
+details.sec-toggle{margin:1.5rem 0;border:1px solid var(--border);border-radius:8px;background:var(--card)}
+details.sec-toggle>summary{cursor:pointer;padding:0.85rem 1.1rem;color:var(--highlight);font-weight:600;font-size:0.95rem;list-style:none;user-select:none;border-radius:8px}
+details.sec-toggle>summary::-webkit-details-marker{display:none}
+details.sec-toggle>summary::before{content:'▶';display:inline-block;margin-right:0.5rem;font-size:0.7rem;transition:transform .15s}
+details.sec-toggle[open]>summary::before{transform:rotate(90deg)}
+details.sec-toggle>summary:hover{background:rgba(88,166,255,.08)}
+details.sec-toggle[open]>summary{border-bottom:1px solid var(--border);border-radius:8px 8px 0 0}
+details.sec-toggle .sec{margin:0;border:none;border-radius:0}
+
+</style>
+</head>
+<body>
+
+<!-- 테마 토글 -->
+<div style="position:sticky;top:0;z-index:99;background:var(--card);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;justify-content:flex-end">
+  <button onclick="toggleTheme()" style="background:var(--border);color:var(--text);border:none;padding:6px 16px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit">
+    <span id="theme-icon">☀️</span> <span id="theme-label">라이트 모드</span>
+  </button>
+</div>
+
+<div class="header">
+  <h1>
+    🔬 반도체 2026 Q4 Deep Dive<br />메모리 정점 논쟁 · Vera Rubin 램프와 마진
+    변곡 · 수출통제 클라우드 확장
+  </h1>
+  <div class="subtitle">
+    research-curator L3 분기 종합 (회고형) / Q4 발행분 L2 7건 + Q3 발행분 L2
+    3건 + 2026-10~12 L1 헤드라인 7건 교차
+  </div>
+  <div class="meta">
+    발행일 2027-01-02 (KST) · L3 #2 / 직전 L3 2026 Q2 (2026-05-12) · 2026 Q3
+    판은 미발행 — 본 판이 Q3·Q4 두 분기를 통합 회고
+  </div>
+</div>
+
+<!-- S1. Executive Summary -->
+<div class="sec">
+  <h2>S1. Executive Summary — 분기 핵심 5건</h2>
+  <p>
+    2026 Q4 반도체 섹터는
+    <strong class="research"
+      >"실적은 정점권, 가격의 기울기는 꺾이기 시작한 분기"</strong
+    >로 요약된다. 10월 실적 시즌에 SK하이닉스(분기 매출 첫 100조원대,
+    예비·비감사)·삼성전자(영업이익 +782.5% YoY, 예비)·TSMC(매출
+    US$46.72B)·ASML(순매출 €11.7B)이 모두 사상 최대를 기록했고, 11월 NVIDIA 는
+    Vera Rubin NVL72 출하와 함께 매출 $115.8B 를 발표했다. 그러나 같은 11월에
+    NVIDIA 의 Q4 총이익률 가이던스가 71~72%로 내려왔고, TrendForce 는 통상 DRAM
+    계약가가 "2027년 상승폭 축소 → 2H27 보합 → 1Q28 전 품목 하락"으로 가는 기본
+    시나리오를 공식화했다. 동시에 미 BIS 는 수출통제 대상을 칩 선적에서 클라우드
+    원격 접근·파운드리 위탁생산으로 넓혔다.<sup class="cit"
+      >[1][2][3][4][5][6][7]</sup
+    >
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>분기 핵심 thesis</th>
+        <th>영향 종목</th>
+        <th>방향</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="bg-warning">
+        <td>1</td>
+        <td>
+          <strong>메모리 슈퍼사이클 실적 정점권 확인 + 가격 2차 변곡</strong> —
+          SK하이닉스 분기 매출 약 104.6조원·영업이익률 약 80%(예비·비감사),
+          Micron FQ1 FY27 매출 $63.61B·GAAP 총마진 86.7%. 그러나 TrendForce
+          계약가 전망은 10월 "4Q26 약 +20%"에서 11월 말 "1Q28 전 품목 하락" 기본
+          시나리오로 방향 전환<sup class="cit">[4][7][13][16]</sup>
+        </td>
+        <td>000660·005930·MU</td>
+        <td class="warning">🟡 정점 논쟁</td>
+      </tr>
+      <tr class="bg-up">
+        <td>2</td>
+        <td>
+          <strong
+            >AI 가속기 수요 최상류는 가속 지속, 마진은 첫 하향 신호</strong
+          >
+          — NVIDIA 매출 $115.8B(+103%)·데이터센터 $107.6B, Vera Rubin NVL72
+          "사상 최빠른 램프". Q4 가이던스 $130.0B±3%(추가 1주 포함), 총이익률
+          74.8% → 71.0~72.0%, 임시 CEO 체제<sup class="cit">[5]</sup>
+        </td>
+        <td>NVDA·HBM 3강·TSM</td>
+        <td class="up">🟢 수요 / 🟡 마진</td>
+      </tr>
+      <tr class="bg-up">
+        <td>3</td>
+        <td>
+          <strong>전공정·장비 공급 부족이 2029~2030 가시성으로 확장</strong> —
+          TSMC Q4 가이던스 US$52.3~54.3B(분기 첫 $50B+), ASML CEO "2027·2028
+          계획 공급으로 수요 미충족, 일부 고객 2029~2030 발주 희망", SEMI 장비
+          매출 2026 $182B → 2028 $279B<sup class="cit">[1][2][17]</sup>
+        </td>
+        <td>TSM·ASML·장비 3사</td>
+        <td class="up">🟢 Bull (장기 🟠)</td>
+      </tr>
+      <tr class="bg-up">
+        <td>4</td>
+        <td>
+          <strong
+            >이익 풀이 메모리에서 인터커넥트·커스텀 실리콘으로 확장</strong
+          >
+          — Marvell 데이터센터 매출 비중 84%·FY28 전망 재상향·Lumentum 전량 주식
+          인수, Broadcom AI 반도체 $22.3B(+245%)·Q1 FY27 가이던스 $26.0B<sup
+            class="cit"
+            >[10][14]</sup
+          >
+        </td>
+        <td>MRVL·AVGO·LITE</td>
+        <td class="up">🟢 Bull</td>
+      </tr>
+      <tr class="bg-down">
+        <td>5</td>
+        <td>
+          <strong
+            >수출통제 축의 확장 — 칩 선적 → 클라우드 원격 접근·파운드리</strong
+          >
+          — BIS 잠정최종규칙(91 Fed. Reg. 74970, 2026-11-19 즉시 시행): 중국계
+          대상 1,200만 TPP 초과 데이터센터 전 세계 라이선스, 파운드리·OSAT
+          데이터센터칩 추정, 동남아 4국·브라질 추가, AI Diffusion Rule 폐지<sup
+            class="cit"
+            >[6]</sup
+          >
+        </td>
+        <td>TSM·NVDA·동남아 DC 체인</td>
+        <td class="down">🔴 리스크</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="key-box">
+    <strong class="warning">핵심 메시지</strong>: Q4 의 가장 중요한 신호는 절대
+    수준이 아니라 <strong>기울기의 변화</strong>다. 실적·가이던스의 절대 수준은
+    모든 체인에서 사상 최대였지만, (1) 메모리 계약가 상승률 전망 둔화, (2)
+    NVIDIA 총이익률 하향 가이던스, (3) 삼성전자의 "사상 최대 실적에도 주가
+    -2.42%" 반응이 같은 분기에 겹쳤다. 공급 측(ASML·SEMI·메모리 3사 증설)은
+    가속하는데 공급망 수요 측(중국 CSP·서버 OEM)은 2027~2028 계획을 재평가
+    중이라는 <strong>비대칭</strong>이 2027 Q1 의 관전 포인트다.<sup class="cit"
+      >[3][5][7][17]</sup
+    >
+  </div>
+
+  <h3>1.1 Q2 Deep Dive 대비 thesis 변화 — 무엇이 확인·반증됐나</h3>
+  <p>
+    직전 L3(2026 Q2, 2026-05-12)의 5대 thesis 와 주요 contrarian 을 Q4 실측과
+    대조한다. Q3 판이 발행되지 않았으므로 7개월 간의 변화를 한 번에 정리한다.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Q2 thesis / 카드</th>
+        <th>Q4 판정</th>
+        <th>근거 (Q3~Q4 1차 자료)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="bg-up">
+        <td>HBM4 양산 가시화 (Q2 가중판단: 컨센 2027 Q1 우선)</td>
+        <td class="up">✅ 확인 — 컨센보다 빨랐음</td>
+        <td>
+          HBM4 는 2026-02 양산 개시<sup class="cit">[20]</sup>, 삼성 3Q26 HBM4
+          매출 '의미 있는 기여' 개시·HBM 출하 +50% QoQ<sup class="cit">[3]</sup
+          >, SK하이닉스 "HBM4 가 4Q26 출하·매출 양면에서 HBM3E 추월"<sup
+            class="cit"
+            >[4]</sup
+          >, NVIDIA Vera Rubin NVL72 출하<sup class="cit">[5]</sup>. Q2 의
+          보수적 가중판단(2027 Q1)은 틀렸고 학술 시그널 우선 쪽이 맞았다.
+        </td>
+      </tr>
+      <tr class="bg-down">
+        <td>Contrarian #1 — HBM4 양산 1년 이상 지연</td>
+        <td class="down">❌ 반증</td>
+        <td>
+          위와 같음. 16-Hi 는 별도 — L1(2026-09) 기준 SK하이닉스 16-Hi 는 고객
+          퀄 단계, 삼성은 "16단 고객 수요 제한적" 입장. 지연 리스크는 12-Hi 가
+          아니라 16-Hi·하이브리드 본딩 세대로 이동.<sup class="cit">[18]</sup>
+        </td>
+      </tr>
+      <tr class="bg-up">
+        <td>시장 규모 McKinsey 2030 $1.6T</td>
+        <td class="up">✅ 강화 — 앵커 자체가 낡음</td>
+        <td>
+          TrendForce 2027 DRAM 매출 전망 $1.15T(+69%, 하향 후 수치)·NAND
+          $419.3B<sup class="cit">[8]</sup>. 메모리 두 품목만으로 2027년에
+          McKinsey 의 2030 전체 반도체 앵커에 근접 — 2026-04 시점 앵커는 더 이상
+          상단 기준으로 쓰기 어렵다(curator 해석, 수치 규모 자체는 예비·추정치
+          다수).<sup class="cit">[22]</sup>
+        </td>
+      </tr>
+      <tr class="bg-warning">
+        <td>지정학 — MATCH Act 입법·다자 장비 통제</td>
+        <td class="warning">🔄 축 이동</td>
+        <td>
+          입법 트랙(S.4281, 2026-04 상원위 통과)<sup class="cit">[21]</sup>보다
+          <strong>행정 규칙 트랙</strong>이 먼저 움직였다 — BIS 원격접근 IFR 이
+          클라우드·파운드리로 통제를 확장.<sup class="cit">[6]</sup> 반면 AI
+          Diffusion Rule 폐지로 동맹·중립국 출하의 행정 장벽은 단순화 — 양방향.
+        </td>
+      </tr>
+      <tr class="bg-warning">
+        <td>Chiplet-PIM-CXL 2028~2030 장기 도전</td>
+        <td class="warning">🔄 부분 진전</td>
+        <td>
+          Hot Chips 2026 에서 d-Matrix 가 3D-DRAM·tensor engine 통합을 성능
+          수치와 함께 발표, 커스텀 ASIC(TPUv8·OpenAI Jalapeño·MAIA 200 등) 대량
+          등장.<sup class="cit">[18][19]</sup> 다만 HBM 수요 둔화로 연결된 실측
+          증거는 아직 없음.
+        </td>
+      </tr>
+      <tr class="bg-warning">
+        <td>Contrarian #2 — 메모리 사이클 정점 2026 H2</td>
+        <td class="warning">⏳ 시점 이연, 방향은 부상</td>
+        <td>
+          2026 H2 실적은 정점이 아니라 사상 최대 경신. 그러나 TrendForce 가 정점
+          시점을 "2H27 보합·1Q28 하락(약세 시 4Q27)"으로 제시<sup class="cit"
+            >[7]</sup
+          >
+          — Q2 contrarian 은 시점이 약 1년 빨랐고 방향성은 컨센 논쟁으로 승격.
+        </td>
+      </tr>
+      <tr class="bg-down">
+        <td>Debate #2 — 3사 진입 시 마진 -15~20%p (NBER 일반 패턴)</td>
+        <td class="down">❌ 현재까지 반증</td>
+        <td>
+          Micron 진입 이후에도 Micron GAAP 총마진 86.7%(FQ1 FY27)·가이던스 약
+          87%<sup class="cit">[16]</sup>, SK하이닉스 영업이익률 약 80%(예비)<sup
+            class="cit"
+            >[4]</sup
+          >. 공급사 3사 체제에서 마진 침식은 아직 관측되지 않음 — 단, 가격
+          기울기 둔화가 선행 지표.
+        </td>
+      </tr>
+      <tr class="bg-highlight">
+        <td>(신규) 계약 구조 — Q1 2026 "2~3년 장기계약 거부, 분기 계약"</td>
+        <td class="highlight">🆕 전환</td>
+        <td>
+          2026 Q1 에는 삼성·SK하이닉스가 2~3년 장기계약을 거부하고 분기 단위
+          단계적 인상을 관철했으나<sup class="cit">[20]</sup>, 3Q26 SK하이닉스는
+          "2027·2028 캐파의 50%+ 장기계약 커버"를 공시.<sup class="cit"
+            >[4]</sup
+          >
+          공급사가 가격 상승 국면에서 물량 고정으로 선회 — 하방 방어 장치로 읽을
+          수도, 공급사 스스로의 정점 헤지로 읽을 수도 있음(curator 해석).
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<details class="sec-toggle">
+  <summary>
+    📖 본문 심층 분석 펼치기 (S2 · S3 · S4) — 정량 데이터, 표, 1차 공시 인용
+    포함
+  </summary>
+  <!-- S2. 메모리 슈퍼사이클 정점 논쟁 -->
+  <div class="sec">
+    <h2>
+      S2. 메모리 슈퍼사이클 정점 논쟁 — 사상 최대 실적 vs 계약가 기울기 둔화
+    </h2>
+
+    <h3>2.1 3사 Q3~Q4 실적 — 규모는 전례 없음 (예비·비감사 포함)</h3>
+    <p>
+      메모리 3사 모두 분기 사상 최대 실적을 냈다. 다만 한국 2사 수치는
+      <strong>예비·비감사</strong> 이고 규모가 역사적 상식을 크게 상회하므로, 본
+      표의 한국 기업 금액은 공식 IR·DART 공시 대조 전까지 '약' 수치로만 인용해야
+      한다.<sup class="cit">[3][4]</sup>
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>기업 (분기)</th>
+          <th>매출</th>
+          <th>수익성</th>
+          <th>질적 신호</th>
+          <th>자료 성격</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SK하이닉스</strong> (3Q26)</td>
+          <td>약 104.6조원 (+327.9% YoY, 분기 첫 100조원대)</td>
+          <td>영업이익 약 83.3조원 · 영업이익률 약 80%</td>
+          <td>
+            HBM4 4Q26 HBM3E 추월 · 캐파 2029까지 약정 · 2027~2028 50%+ 장기계약
+            · "공급 부족 2030까지" · 연 약 100조원 주주환원
+          </td>
+          <td class="warning">
+            예비·비감사 (보도 경유)<sup class="cit">[4]</sup>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>삼성전자</strong> (3Q26)</td>
+          <td>약 195조원 (+126.6% YoY)</td>
+          <td>
+            영업이익 약 107.4조원 (+782.5% YoY) · DS 가 전사 영업이익의 약 99%
+          </td>
+          <td>
+            HBM4 매출 기여 개시 · HBM 출하 +50% QoQ · 파운드리 적자 지속 · DX
+            적자 확대 · 발표 후 주가 -2.42%
+          </td>
+          <td class="warning">
+            예비 (TrendForce 경유) + 확정 보도 (보조)<sup class="cit"
+              >[3][23]</sup
+            >
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Micron</strong> (FY4Q26, 9/3 종료)</td>
+          <td>$54.23B (컨센 $51.07B 상회)</td>
+          <td>GAAP 총이익률 약 87% · 코어 데이터센터 총이익률 90%</td>
+          <td>
+            경영진 "2027년 HBM 비트 공급 대부분 선계약, 가격 전년 대비 대폭
+            인상"
+          </td>
+          <td>실적 발표 (보도 경유)<sup class="cit">[15]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>Micron</strong> (FQ1 FY27, 12/3 종료)</td>
+          <td>$63.61B (+366% YoY, 7분기 연속 신기록)</td>
+          <td>GAAP 총마진 86.7% · FQ2 가이던스 $68.0B±1.5B · 총마진 약 87%</td>
+          <td>
+            자사주 한도 $36.0B 증액 · 순 capex $11.73B · 공시상 HBM 별도 매출
+            미기재
+          </td>
+          <td>SEC 8-K Ex.99.1 (전재 경유)<sup class="cit">[16]</sup></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>
+      2.2 TrendForce 전망의 방향 전환 — 10월 상향 → 11월 말 2028 하락 기본
+      시나리오
+    </h3>
+    <p>
+      같은 분기 안에서 1위 메모리 리서치 기관의 전망 방향이 바뀌었다는 점이 Q4
+      의 가장 중요한 데이터다.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>발표일</th>
+          <th>핵심 내용</th>
+          <th>해석</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="bg-up">
+          <td>2026-10-20</td>
+          <td>
+            통상 DRAM 4Q26 계약가 약 +20% QoQ(9/30판 +10~15%에서 상향)·NAND
+            +15~20%, 2027 HBM 블렌디드 ASP +121% YoY 전망<sup class="cit"
+              >[13]</sup
+            >
+          </td>
+          <td>상향 — AI 서버가 범용 DRAM 캐파까지 잠식</td>
+        </tr>
+        <tr class="bg-warning">
+          <td>2026-11-25</td>
+          <td>
+            일부 중국 CSP 가 장기계약 외 2027 서버 비트 수요 축소 → 2027 DRAM
+            매출 $1.15T(+69%)·NAND $419.3B(+29%)로 하향. 단 "2027년 내내 DRAM
+            공급 타이트" 유지<sup class="cit">[8]</sup>
+          </td>
+          <td>매출 전망 하향 — 그러나 여전히 고성장</td>
+        </tr>
+        <tr class="bg-down">
+          <td>2026-11-27</td>
+          <td>
+            기본 시나리오: 통상 DRAM 계약가 상승폭 2027년 내내 축소 → 2H27 보합
+            → 1Q28 전 품목 하락. 약세 시나리오: 2027년 서버 출하 조기 둔화 시
+            4Q27 하락 전환. 공급망은 "4Q26 초부터 2027~2028 생산·판매 계획
+            재평가 중"<sup class="cit">[7]</sup>
+          </td>
+          <td>방향 전환 — 정점 시점을 처음으로 명시</td>
+        </tr>
+        <tr class="bg-warning">
+          <td>2026-11 말 (보도)</td>
+          <td>
+            통상 DRAM 4Q26 +10~15%·1Q27 +3~8% (KitGuru 경유, TrendForce 원문
+            차트 미확인)<sup class="cit">[9]</sup>
+          </td>
+          <td>
+            10/20 의 "+20%" 와 불일치 — 원문 확인 전까지 범위 인용 시 '보도
+            기준' 명시
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="warning">
+      <em
+        >※ TrendForce 11월 보고서는 HBM 을 다루지 않는다. HBM 비중이 높은
+        SK하이닉스에 통상 DRAM 가격 경로를 그대로 적용하는 것은 과도한
+        일반화다.</em
+      ><sup class="cit">[7]</sup>
+    </p>
+
+    <h3>2.3 정점 판정 체크리스트 — Q4 기준 충족 여부</h3>
+    <p>
+      L2 들이 공통으로 제시한 "고전적 메모리 사이클 정점 패턴" 요소를 Q4 자료로
+      점검한다(판정은 curator 종합).
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>정점 신호</th>
+          <th>Q4 상태</th>
+          <th>근거</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>가격 상승률 둔화 (2차 미분 음전환)</td>
+          <td class="down">충족</td>
+          <td>
+            4Q26 → 1Q27 상승폭 축소 전망, 2H27 보합<sup class="cit">[7][9]</sup>
+          </td>
+        </tr>
+        <tr>
+          <td>공급사 동시 증설</td>
+          <td class="down">충족</td>
+          <td>
+            SEMI DRAM 장비 투자 2026 $46.1B(+65%)·2027 +43.2%·2028 $78.8B<sup
+              class="cit"
+              >[17]</sup
+            >, SK하이닉스 M15X 연말 풀가동<sup class="cit">[4]</sup>, Micron
+            분기 순 capex $11.73B<sup class="cit">[16]</sup>
+          </td>
+        </tr>
+        <tr>
+          <td>수요 측 발주 축소</td>
+          <td class="warning">부분 충족</td>
+          <td>
+            중국 CSP 2027 발주 축소 — 단 북미 CSP 가 풀린 물량을 빠르게 흡수<sup
+              class="cit"
+              >[8]</sup
+            >
+          </td>
+        </tr>
+        <tr>
+          <td>실적 호조에도 주가 약세</td>
+          <td class="warning">부분 충족</td>
+          <td>
+            삼성전자 사상 최대 실적 발표 후 -2.42%(보조 자료)<sup class="cit"
+              >[3]</sup
+            >. SK하이닉스·Micron 주가 반응은 L2 범위 밖(미확인)
+          </td>
+        </tr>
+        <tr>
+          <td>재고 증가·가격 하락 실측</td>
+          <td class="up">미충족</td>
+          <td>
+            Q4 까지 계약가는 여전히 상승. 하락은 전망일 뿐 실측 아님<sup
+              class="cit"
+              >[7]</sup
+            >
+          </td>
+        </tr>
+        <tr>
+          <td>마진 하락 실측</td>
+          <td class="up">미충족</td>
+          <td>
+            Micron 총마진 86.7% → 가이던스 약 87%<sup class="cit">[16]</sup>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      6개 중 2개 충족·2개 부분 충족·2개 미충족.
+      <strong>"선행 신호는 켜졌고, 실측 신호는 아직 꺼져 있다"</strong>가 Q4
+      시점의 정직한 판정이다. 메모리 주가는 통상 가격 변곡보다 선행한다는 L2 의
+      관찰<sup class="cit">[7]</sup>을 감안하면, 2027 Q1 의 논쟁은 "실적 정점
+      시점"보다 "밸류에이션 디레이팅 시점"에 가깝다.
+    </p>
+
+    <h3>2.4 삼성전자 — 메모리 호황과 파운드리 적자의 디버전스</h3>
+    <p>
+      삼성은 메모리 호황의 수혜를 온전히 받으면서도(DS 영업이익 약 106.5조원,
+      보조 자료), 파운드리는 고정비·낮은 가동률로 적자가 지속되고
+      DX(모바일·가전)는 2Q 첫 분기 적자 약 8천억원에서 3Q 1조원+로 적자가 확대된
+      것으로 추정된다.<sup class="cit">[3][23]</sup> 같은 분기 TSMC 의
+      영업이익률 58.7%<sup class="cit">[1]</sup>와의 대비는 선단 파운드리
+      경쟁에서의 구조적 격차를 재확인한다. 영업이익의 약 99%가 DS 에서 나온다는
+      것은 메모리 사이클이 반전될 경우 전사 이익이 그대로 노출된다는 뜻이다.
+    </p>
+  </div>
+<!-- S3. AI 가속기 수요·마진·이익 풀 이동 -->
+<div class="sec">
+  <h2>S3. AI 가속기 수요 — Vera Rubin 램프, 마진 하향, 이익 풀의 인터커넥트 이동</h2>
+
+  <h3>3.1 NVIDIA Q3 FY2027 — 수요 검증과 첫 마진 하향 가이던스</h3>
+  <table>
+    <thead>
+      <tr><th>항목</th><th>Q3 FY27 (10/25 종료)</th><th>비교·비고</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>총매출</td><td>$115.8B</td><td>+20% QoQ · +103% YoY (Q2 $96.2B · 전년 $57.0B)</td></tr>
+      <tr><td>데이터센터</td><td>$107.6B</td><td>+21% QoQ · +110% YoY · 총매출의 약 93%</td></tr>
+      <tr><td>GAAP 총이익률</td><td>74.8%</td><td>Q2 75.0% · 전년 73.4%</td></tr>
+      <tr class="bg-warning"><td>Q4 매출 가이던스</td><td>$130.0B ±3%</td><td>13주 → 14주 분기(추가 1주 포함) · 중국 데이터센터 컴퓨트 매출 0 가정</td></tr>
+      <tr class="bg-down"><td>Q4 총이익률 가이던스</td><td>71.0~72.0%</td><td>Q3 대비 약 -3%p — 하향 사유는 보도자료에 미기재</td></tr>
+      <tr><td>주주환원 (Q3)</td><td>$28.1B</td><td>자사주 한도 잔여 약 $227.3B</td></tr>
+      <tr class="bg-warning"><td>리더십</td><td>Colette Kress 임시 CEO 겸 CFO</td><td>선임 배경은 보도자료에 미기재</td></tr>
+    </tbody>
+  </table>
+  <p>출처: NVIDIA IR 보도자료 (2026-11-17)<sup class="cit">[5]</sup></p>
+  <p><strong>추가 1주 효과 보정</strong>: Q3 13주 $115.8B 는 주당 약 $8.9B, Q4 14주 $130.0B 는 주당 약 $9.3B 로 단순 환산된다(curator 계산). 헤드라인 순차 성장 약 +12% 가 주당 기준으로는 약 +4% 수준이라는 뜻으로, "수요 가속"보다는 "고원 위 완만한 성장"에 가깝게 읽을 여지가 있다. Vera Rubin NVL72 가 CoreWeave·Google Cloud·Microsoft Azure·OCI·Nebius 에서 가동 중이라는 점은 HBM4 수요의 직접 트리거로서 유효하다.<sup class="cit">[5]</sup></p>
+  <p><strong>마진 하향의 해석</strong>: 총이익률 가이던스 71~72%는 최근 4분기 75% 안팎 대비 첫 뚜렷한 하향이다. L2 는 Rubin 초기 램프 원가와 HBM4 원가(HBM3E 대비 GB당 약 2배, 기존 L1)를 후보로 제시했으나, 이는 curator 추론이며 회사는 사유를 명시하지 않았다.<sup class="cit">[5]</sup> 메모리 공급사 입장에서는 NVIDIA 마진 하향 = HBM 가격 협상력의 방증으로도 읽힌다 — 같은 현상이 S2 의 "공급사 우위" 논리와 S5 의 "수요사 마진 압박" 논리를 동시에 지지한다.</p>
+
+  <h3>3.2 GPU 외 축 — 커스텀 실리콘·광 인터커넥트</h3>
+  <table>
+    <thead>
+      <tr><th>기업</th><th>핵심 수치</th><th>가이던스·이벤트</th><th>출처</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Broadcom</strong> Q4 FY26 (11/1 종료)</td>
+        <td>매출 $35.44B(+97%) · AI 반도체 $22.3B(+245%, 9월 자체 가이던스 $21.7B 상회)</td>
+        <td>Q1 FY27 매출 약 $38.7B · AI 반도체 $26.0B</td>
+        <td>SEC 8-K (2026-12-09)<sup class="cit">[14]</sup></td>
+      </tr>
+      <tr>
+        <td><strong>Marvell</strong> Q3 FY27 (10/31 종료)</td>
+        <td>매출 $3.155B(+52%, 사상 최대) · 데이터센터 $2,650.4M(+75%, 비중 84%) · Non-GAAP 총이익률 58.4%</td>
+        <td>Q4 $3.900B±5% · FY28 매출 전망 재상향(수치 미기재) · Lumentum 전량 주식 인수 S-4 제출, 2027년 말 종결 목표 · FY31 Non-GAAP EPS '$35 초과'</td>
+        <td>IR 보도자료 (2026-12-01)<sup class="cit">[10]</sup></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Hot Chips 2026 의 관통 서사는 "병목이 컴퓨트에서 데이터 이동(메모리·인터커넥트·패키징)으로 이동"이었다. 원문은 AI 가속기 컴퓨트가 2년에 약 3배 증가하는 반면 HBM 대역폭은 같은 기간 2배 미만이라고 정량화했고, Google TPUv8·OpenAI 첫 추론 ASIC 'Jalapeño'(9개월 개발)·Microsoft MAIA 200·Meta 칩 등 커스텀 실리콘이 대거 공개됐다.<sup class="cit">[18][19]</sup> VLSI Symposium 2026 의 Micron 기조 역시 "memory now emerging as the primary bottleneck in advanced systems" 라고 규정했다.<sup class="cit">[24]</sup></p>
+  <p>Q4 의 Marvell·Broadcom 실적은 이 서사의 실적 확인이다. Marvell 이 메모리 가격 변곡 경고가 나온 바로 그 시점에 광학(레이저·광트랜시버·광회로스위칭) 기업을 인수해 수직계열화에 나섰다는 점은 <strong>AI 인프라 내부 이익 풀이 '메모리 → 인터커넥트'로 넓어지는 신호</strong>로 해석할 수 있다. 반대로 인수가가 광학 사이클 고점을 반영했다면 향후 광트랜시버 단가 하락 시 영업권 손상 리스크가 된다.<sup class="cit">[10]</sup></p>
+
+  <div class="key-box">
+    <strong class="warning">S3 정리</strong>: 수요 최상류(NVIDIA·Broadcom)는 절대 수준에서 여전히 가속 중이지만, (1) NVIDIA 는 추가 1주·중국 0 가정·마진 하향이라는 세 가지 주석이 붙었고, (2) 성장의 폭이 GPU 단일에서 커스텀 ASIC·광 인터커넥트로 분산되고 있다. HBM 수요 관점에서는 커스텀 ASIC 도 HBM 을 쓰므로 단기 중립, 장기적으로는 d-Matrix 3D-DRAM 류 대안 아키텍처가 변수다.<sup class="cit">[5][14][18][19]</sup>
+  </div>
+</div>
+
+<!-- S4. 전공정·장비·수출통제 -->
+<div class="sec">
+  <h2>S4. 전공정·장비 공급 부족과 수출통제 확장 — 2030 가시성 vs 규제 리스크</h2>
+
+  <h3>4.1 TSMC — 분기 첫 $50B+ 가이던스와 월별 경로</h3>
+  <table>
+    <thead>
+      <tr><th>항목</th><th>수치</th><th>출처</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>3Q26 매출</td><td>NT$1,494.24B / US$46.72B (+41.2% YoY US$ 기준)</td><td>6-K (2026-10-15)<sup class="cit">[1]</sup></td></tr>
+      <tr><td>3Q26 마진</td><td>GM 66.4% · OM 58.7% · 순이익률 51.1%</td><td>6-K<sup class="cit">[1]</sup></td></tr>
+      <tr><td>노드 믹스</td><td>2nm 8% · 3nm 33% · 5nm 28% · 7nm 10% · 7nm 이하 79%</td><td>6-K<sup class="cit">[1]</sup></td></tr>
+      <tr class="bg-up"><td>4Q26 가이던스</td><td>US$52.3~54.3B · GM 65~67% (환율 31.8 가정)</td><td>6-K<sup class="cit">[1]</sup></td></tr>
+      <tr><td>10월 매출</td><td>NT$586.89B (+59.7% YoY, 월간 사상 최고)</td><td>6-K (2026-11-10)<sup class="cit">[11]</sup></td></tr>
+      <tr><td>11월 매출</td><td>NT$561.91B (-4.3% MoM · +63.5% YoY)</td><td>6-K (2026-12-10)<sup class="cit">[12]</sup></td></tr>
+      <tr class="bg-highlight"><td>12월 필요 매출 (curator 계산)</td><td>가이던스 환산 NT$약 1,663~1,727B − 10·11월 합계 NT$1,148.80B = <strong>NT$약 514~578B</strong></td><td>[1][11][12] 기반 산술</td></tr>
+    </tbody>
+  </table>
+  <p>11월이 10월 대비 소폭 조정됐지만 12월에 NT$514B 이상이면 가이던스 하단을 충족한다. 8~11월 월 매출이 모두 NT$510B 를 넘었다는 L1 기록을 감안하면 하단 충족 경로는 유지되고 있다(12월 매출은 1/10 발표 예정 — S7 지표 #6).<sup class="cit">[11][12]</sup> 단, TSMC 6-K 는 AI 수요·CoWoS 캐파·FY26 capex 를 명시하지 않으므로, "FY26 capex $60~64B"·"2027 capex $75~80B(Morgan Stanley 추정)" 는 보조 자료로만 취급한다.<sup class="cit">[1]</sup></p>
+
+  <h3>4.2 ASML·SEMI — 장비 공급 부족의 2029~2030 가시성</h3>
+  <p>ASML 3Q26 순매출은 €11,662M(Q2 €9,326M), GM 57.5%(Q2 54.0%), 신규 리소그래피 113대였고 Q4 €14.2~15.2B·FY26 €44~45B 를 제시했다. CEO Christophe Fouquet 은 "our supply as currently planned for both 2027 and 2028 will not fully meet the demand of our customers" 라고 밝히며 2028 캐파를 기존 +30% 이상으로 증설하는 방안을 검토한다고 했다.<sup class="cit">[2]</sup> SEMI 는 12월 SEMICON Japan 에서 반도체 장비 총매출을 2026 $182B(+35.1%)·2027 $240B·2028 $279B 로 제시했고, 상향의 주동력은 HBM 발 DRAM 증설이었다(DRAM 장비 2026 +65.0%, NAND 는 2028 +4.3%로 급둔화).<sup class="cit">[17]</sup></p>
+  <p class="warning"><em>※ 해석상 주의: ASML 의 "2029~2030 발주 희망(interest)"은 구속력 있는 주문이 아니다. ASML 6-K 는 순수주(net bookings)·EUV 분해·중국 비중을 명시하지 않았다.</em><sup class="cit">[2]</sup></p>
+  <p><strong>가격 둔화 국면에 공급 증설이 가속되는 구도</strong>가 Q4 의 구조적 긴장이다. 장비 측(ASML·SEMI)은 2028 까지 증설 가속을 말하고, 가격 측(TrendForce)은 2028 에 하락을 말한다 — 두 전망이 동시에 맞으려면 2028 에 공급이 수요를 넘는다는 뜻이 된다(curator 종합).<sup class="cit">[2][7][17]</sup></p>
+
+  <h3>4.3 BIS 원격접근 규칙 — 수출통제의 새 축</h3>
+  <table>
+    <thead>
+      <tr><th>조항</th><th>내용</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>§744.24 신설 (원격접근)</td><td>중국·마카오 등 D:5 본사 기업에 합산 1,200만 TPP 초과 컴퓨트를 제공하는 데이터센터에 첨단 칩·서버 공급 시 라이선스 필요 — 소재지 무관(전 세계). 고객 실사 정보 미제공은 '레드플래그' 추정</td></tr>
+      <tr><td>파운드리·OSAT 추정 규칙</td><td>일정 첨단 로직칩을 데이터센터용으로 추정. D:1·D:4·D:5 및 신규 5개국 연계 설계사는 트랜지스터 수 기반 증명 경로 제거. 승인 IC 설계사 신청 마감 2026-12-31</td></tr>
+      <tr><td>§742.6 국가 추가</td><td>브라질·인도네시아·말레이시아·싱가포르·태국. 미국 본사 수령인은 §743.10 월간 보고 시 예외</td></tr>
+      <tr><td>AI Diffusion Rule 폐지</td><td>국가 등급·라이선스 예외 AIA/LPP·Data Center VEU·모델 가중치 통제 제거. 첨단 컴퓨팅 FDPR 은 유지</td></tr>
+      <tr><td>소급 경고 (§744.23)</td><td>기존 통제가 지정 수하인에만 한정된 적이 없다는 입장 + 자발적 자진신고 권고</td></tr>
+    </tbody>
+  </table>
+  <p>출처: BIS 잠정최종규칙 91 Fed. Reg. 74970 (2026-11-19, Mayer Brown 해설 경유 — 관보 원문 미대조)<sup class="cit">[6]</sup></p>
+  <p>TrendForce 는 이 규칙을 2028 DRAM 가격 하락 리스크 요인 중 하나로 명시했다.<sup class="cit">[7]</sup> NVIDIA 는 이미 Q4 가이던스에서 중국 데이터센터 컴퓨트 매출을 0 으로 가정했으므로 직접 매출 충격은 제한적이나<sup class="cit">[5]</sup>, 동남아 4국은 중국계 수요의 우회 데이터센터 거점이라는 점에서 서버·HBM 수요 일부가 영향을 받을 수 있다(기업별 연결은 curator 추론 — 해설에 기업 언급 없음). 해설은 서버를 소유하지 않는 코로케이션 사업자·'네오클라우드'의 의무가 불명확하다고 지적해 집행 공백도 남아 있다.<sup class="cit">[6]</sup></p>
+  <p>입법 트랙의 MATCH Act(S.4281·H.R.8170, 2026-04-22 상원 은행위 44-0)<sup class="cit">[21]</sup>는 Q4 중 본회의 진전이 L2 에 기록되지 않았다 — 지정학 리스크의 실행 주체가 의회에서 행정부 규칙으로 이동한 분기로 정리된다.</p>
+</div>
+
+</details>
+
+<!-- S5. Debate Cards -->
+<div class="sec">
+  <h2>S5. Debate Cards — 분기 핵심 논쟁 6건</h2>
+
+  <div class="debate-card">
+    <div class="card-title">Debate #1 — 메모리 가격 정점: "2H27 보합·1Q28 하락" vs "공급 부족 2030까지"</div>
+    <div class="bull">🟢 Bull (공급 부족 장기화): SK하이닉스는 HBM·DRAM 캐파가 2029년까지 약정됐고 "공급이 2030년까지 수요에 계속 못 미칠 것"이라고 밝혔다. Micron 도 2027년 HBM 비트 대부분을 선계약했다. TrendForce 조차 2027년 내내 DRAM 공급 타이트를 유지했고 2027 DRAM 매출 +69%를 전망 — 상승률 둔화이지 하락이 아니다.</div>
+    <div class="src">출처: 📄 [Filing] SK hynix 3Q26 예비실적 (2026-10-28) [4] · 📄 [Think Tank] TrendForce (2026-11-25) [8] · Micron FY4Q26 [15]</div>
+    <div class="bear">🔴 Bear (기울기가 먼저 꺾인다): TrendForce 11-27 기본 시나리오가 1Q28 전 품목 하락, 약세 시나리오가 4Q27 하락이다. 공급망은 4Q26 초부터 2027~2028 계획을 재평가 중이며, 10월 "+20%" 상향 전망이 한 달 만에 방향을 바꿨다. "공급 부족 2030까지"는 공급사 자체 전망이다.</div>
+    <div class="src">출처: 📄 [Think Tank] TrendForce (2026-11-27) — "Limited Demand Visibility and Growing Supply Chain Caution Heighten Risk of DRAM Contract Price Declines in 2028" (DRAM 계약가 2028 하락 위험) [7]</div>
+    <div class="verdict">⚖️ <strong>가중 판단</strong>: 두 주장은 대상이 다르다 — SK하이닉스 전망은 HBM 중심, TrendForce 11월 보고서는 통상 DRAM 중심이며 HBM 을 다루지 않는다. 통상 DRAM 비중이 높은 공급사일수록 Bear 에 가깝고, HBM 장기계약 비중이 높을수록 Bull 에 가깝다. 1Q27 계약가 실측(+3~8% 범위 중 어디인지)이 첫 판정 데이터.</div>
+  </div>
+
+  <div class="debate-card">
+    <div class="card-title">Debate #2 — NVIDIA 총이익률 하향: 신제품 램프의 일시 비용 vs 구조적 마진 피크</div>
+    <div class="bull">🟢 Bull (일시적): 신제품 초기 램프 구간의 원가 부담은 수율 개선에 따라 회복되는 것이 일반적이다. Vera Rubin 은 "사상 최빠른 램프"이고 로드맵은 "on track"이다. 수요(데이터센터 +110%)는 훼손되지 않았다.</div>
+    <div class="src">출처: 📄 [Filing] NVIDIA Q3 FY2027 (2026-11-17) — Kress "Vera Rubin is off to an explosive start, our roadmap is on track" [5]</div>
+    <div class="bear">🔴 Bear (구조적): HBM4 원가 상승과 메모리 공급사의 가격 협상력(장기계약·선계약)이 NVIDIA 마진을 잠식하는 국면. 추가 1주 효과를 빼면 순차 성장은 헤드라인보다 작고, 임시 CEO 체제까지 겹쳤다. 커스텀 ASIC(Broadcom AI $22.3B)의 대체 압력도 가격 결정력을 제약할 수 있다.</div>
+    <div class="src">출처: 📄 [Filing] NVIDIA Q3 FY2027 (2026-11-17) [5] · 📄 [Filing] Broadcom Q4 FY26 8-K (2026-12-09) [14]</div>
+    <div class="verdict">⚖️ <strong>가중 판단</strong>: 회사가 사유를 밝히지 않았으므로 판정 보류. Q4 FY27 실제 총이익률이 가이던스 상단(72%) 이상이면 Bull, 하단 미달 또는 Q1 FY28 가이던스가 추가 하향되면 Bear. 판정 시점은 2027 Q1 NVIDIA 실적 발표.</div>
+  </div>
+
+  <div class="debate-card">
+    <div class="card-title">Debate #3 — 장기계약(LTA) 50%+: 하방 방어 장치 vs 재협상 리스크</div>
+    <div class="bull">🟢 Bull (변동성 구조적 축소): 2027~2028 캐파의 50% 이상이 장기계약이면 과거 메모리 사이클의 "공급 과잉 → 가격 붕괴" 공포가 완화된다. HBM 커스텀화로 고객 전환 비용도 높다.</div>
+    <div class="src">출처: 📄 [Filing] SK hynix 3Q26 예비실적 (2026-10-28) — "more than 50 percent of our production capacity for 2027 and 2028 is covered by long-term agreements" [4]</div>
+    <div class="bear">🔴 Bear (계약은 수요를 보장하지 않는다): 2026 Q1 에는 공급사가 장기계약을 거부했는데 3Q 에 장기계약으로 선회했다 — 가격 고점에서 물량을 고정하려는 공급사 측 헤지로도 읽힌다. 고객의 AI 수익성이 부진하면 take-or-pay 조항·물량 재협상 리스크가 생기고, 중국 CSP 는 이미 장기계약 외 물량을 줄였다.</div>
+    <div class="src">출처: 📄 [White Paper] Introl (2026-01) — "Both companies have rejected long-term agreements of two to three years" [20] · 📄 [Think Tank] TrendForce (2026-11-25) [8]</div>
+    <div class="verdict">⚖️ <strong>가중 판단</strong>: 장기계약의 가격 조항(고정가 vs 연동가)이 공개되지 않아 하방 방어 강도를 정량화할 수 없다. 장기계약은 '물량' 방어이지 '가격' 방어가 아닐 가능성에 무게 — 통상 DRAM 가격 둔화가 장기계약 갱신 가격에 반영되는지가 관건.</div>
+  </div>
+
+  <div class="debate-card">
+    <div class="card-title">Debate #4 — ASML "2029~2030 발주 희망": 실수요 vs 리드타임 공포의 과발주</div>
+    <div class="bull">🟢 Bull (수요 가시성 5년): 고객이 AI 투자 규모·지속기간 전망에 근거해 수요를 상향 중이며, 2027·2028 계획 공급으로 수요를 다 못 맞춘다. SEMI 도 2028 장비 $279B 까지 5년 연속 사상 최대를 전망했다.</div>
+    <div class="src">출처: 📄 [Filing] ASML 3Q26 6-K (2026-10-14) [2] · 📄 [White Paper] SEMI 연말 장비 전망 (2026-12-09) [17]</div>
+    <div class="bear">🔴 Bear (발주 '희망'은 주문이 아니다): "interest in placing orders" 는 구속력이 없고, 리드타임 공포로 인한 중복 발주는 사이클 반전 시 가장 먼저 취소된다. 메모리 가격 하락 시나리오(2028)와 장비 증설 가속(2028)이 동시에 실현되면 장비 수요의 근거가 약해진다.</div>
+    <div class="src">출처: 📄 [Filing] ASML 3Q26 6-K — "some customers are expressing an interest in placing orders with us for 2029 and even 2030" [2] · 📄 [Think Tank] TrendForce (2026-11-27) [7]</div>
+    <div class="verdict">⚖️ <strong>가중 판단</strong>: ASML 4Q26 실적의 순수주 공개 여부와 2027 가이던스가 판정 데이터. 메모리향 장비(DRAM +65%)가 증설의 주동력이므로, 메모리 가격 경로가 곧 장비 수요의 선행 변수다.</div>
+  </div>
+
+  <div class="debate-card">
+    <div class="card-title">Debate #5 — BIS 원격접근 규칙: 동남아 수요 소멸 vs 집행 공백·협상 카드</div>
+    <div class="bull">🟢 Bull (영향 제한적): NVIDIA 가이던스는 이미 중국 컴퓨트 0 가정. AI Diffusion Rule 폐지로 동맹·중립국 출하의 행정 장벽은 단순화됐고, 미국 본사 수령인 예외는 미국 하이퍼스케일러의 동남아·브라질 확장을 상대적으로 유리하게 만든다. 코로케이션·네오클라우드 의무가 불명확해 집행 공백도 있다.</div>
+    <div class="src">출처: 📄 [Policy] US BIS IFR 91 Fed. Reg. 74970 (2026-11-19, Mayer Brown 해설) [6] · NVIDIA Q3 FY27 [5]</div>
+    <div class="bear">🔴 Bear (우회 거점 차단): 말레이시아·싱가포르·태국·인도네시아는 중국계 수요의 우회 데이터센터 거점이다. 전 세계 적용 + 레드플래그 추정 + 파운드리 추정 규칙은 서버·HBM 수요 일부를 소멸시키고 파운드리의 중국 팹리스 위탁 물량을 줄인다. TrendForce 가 메모리 가격 하락 리스크로 지목.</div>
+    <div class="src">출처: 📄 [Policy] US BIS IFR (2026-11-19) [6] · 📄 [Think Tank] TrendForce (2026-11-27) [7]</div>
+    <div class="verdict">⚖️ <strong>가중 판단</strong>: 규칙 문언보다 일정이 변수다 — 1/10 미·중 무역 휴전 만료, 1/19 의견 제출 마감, 2/17 기존 데이터센터 전환기 종료. 휴전 연장 협상에서 집행 유예가 나오면 Bull, 전환기 종료 후 동남아 데이터센터 서비스 종료 사례가 나오면 Bear.</div>
+  </div>
+
+  <div class="debate-card">
+    <div class="card-title">Debate #6 — 이익 풀 이동: 광 인터커넥트가 다음 병목 vs 고점 인수</div>
+    <div class="bull">🟢 Bull (병목 이동의 실적 확인): Hot Chips 가 정량화한 메모리 월(컴퓨트 약 3배/2년 vs HBM 대역폭 2배 미만)은 데이터 이동 계층의 가치를 높인다. Marvell 데이터센터 84%·FY28 재상향·Lumentum 통합으로 광학 풀스택 확보, Broadcom AI 반도체 +245%.</div>
+    <div class="src">출처: 📄 [Conference] Hot Chips 2026 / SEMIVISION (2026-08) [18] · 📄 [Filing] Marvell Q3 FY27 (2026-12-01) [10]</div>
+    <div class="bear">🔴 Bear (인수 실행·희석): 전량 주식 인수로 기존 주주 희석, 약 1년의 규제 승인 불확실성, 교환비율·가액 미공개. GAAP·Non-GAAP 총이익률 괴리 5.6%p 는 인수 상각 확대 시 더 벌어질 수 있다. 인수가가 광학 사이클 고점이면 영업권 손상 리스크.</div>
+    <div class="src">출처: 📄 [Filing] Marvell Q3 FY27 IR 보도자료 (2026-12-01) [10]</div>
+    <div class="verdict">⚖️ <strong>가중 판단</strong>: 병목 이동 서사 자체는 복수 1차 자료(Hot Chips·VLSI·Marvell·Broadcom)로 지지된다. 인수 성패는 별개 변수 — 서사의 수혜와 개별 인수의 가치 판단을 분리해 인용할 것.</div>
+  </div>
+</div>
+
+<!-- S6. Contrarian Cards -->
+<div class="sec">
+  <h2>S6. Contrarian Cards — 컨센서스 깨는 반대 가설 3건</h2>
+
+  <div class="contrarian-card">
+    <div class="card-title">Contrarian #1 — "사상 최대 실적 분기 = 메모리 주가의 정점 분기" (실적 정점보다 주가 정점이 먼저)</div>
+    <div class="assumption">컨센서스 가정: 공급 부족이 2030년까지 이어지므로 메모리 실적·주가 모두 2027년 중 추가 상승</div>
+    <div class="signal">⚡ <strong>반대 시그널</strong>: 삼성전자는 영업이익 +782.5% 사상 최대 실적 발표 후 주가가 2.42% 하락했다. 같은 분기 TrendForce 가 정점 시점을 처음으로 명시했고, 메모리 주가는 통상 가격 변곡 2~3분기 전에 선행 정점을 형성한다는 L2 관찰을 적용하면 "2H27 보합"의 2~3분기 전은 바로 Q4~2027 Q1 이다. 실적은 2027년에도 사상 최대를 경신할 수 있지만, 주가는 그보다 먼저 기울기 둔화를 반영할 수 있다.</div>
+    <div class="src">출처: 📄 [Filing] 삼성전자 3Q26 예비 (2026-10-08) [3] · 📄 [Think Tank] TrendForce (2026-11-27) [7]</div>
+    <div class="probability">📊 <strong>트래킹 트리거</strong>: (1) 삼성 4Q26 잠정실적 발표일 주가 반응이 3Q 에 이어 재차 음(-)이면 강화, (2) 1Q27 통상 DRAM 계약가가 +3~8% 범위 하단이면 강화, (3) HBM 장기계약 갱신 가격 상승이 확인되면 약화. 주가 반응 데이터는 L2 범위 밖이므로 정량 확률은 제시하지 않는다.</div>
+  </div>
+
+  <div class="contrarian-card">
+    <div class="card-title">Contrarian #2 — 2028 공급 과잉은 수요 쇼크가 아니라 공급 측 자기실현으로 온다</div>
+    <div class="assumption">컨센서스 가정: 메모리 사이클 반전은 AI 수요 둔화(ROI 실망)가 트리거</div>
+    <div class="signal">⚡ <strong>반대 시그널</strong>: 수요가 꺾이지 않아도 공급이 먼저 넘칠 수 있다. SEMI 는 DRAM 장비 투자를 2026 +65%·2027 +43.2%·2028 $78.8B 로 전망했고, ASML 은 2028 캐파 +30% 이상 증설을 검토 중이며, Micron 분기 순 capex 는 $11.73B, SK하이닉스는 용인 클러스터를 600조원 규모로 확대했다. TrendForce 기본 시나리오의 1Q28 하락 전제도 "2028 서버 출하 증가율 둔화로 부족이 완화"이지 수요 감소가 아니다 — 성장률 둔화 + 증설 가속만으로 충분하다.</div>
+    <div class="src">출처: 📄 [White Paper] SEMI 연말 장비 전망 (2026-12-09) [17] · 📄 [Filing] ASML 3Q26 6-K [2] · 📄 [Filing] Micron FQ1 FY27 8-K [16] · 📄 [White Paper] Introl (2026-01) [20] · TrendForce [7]</div>
+    <div class="probability">📊 <strong>트래킹 트리거</strong>: (1) 메모리 3사 2027 capex 가이던스(4Q 실적 시즌)가 2026 대비 추가 상향이면 강화, (2) ASML 4Q 순수주 중 메모리 비중 확대 시 강화, (3) 중국 메모리(CXMT·YMTC) 캐파 진전이 확인되면 강화. 반대로 3사가 증설 속도 조절을 공언하면 해제.</div>
+  </div>
+
+  <div class="contrarian-card">
+    <div class="card-title">Contrarian #3 — 수출통제는 오히려 '완화 카드'가 될 수 있다 (1/10 휴전 만료 협상)</div>
+    <div class="assumption">컨센서스 가정: 수출통제는 단방향 강화 — BIS 원격접근 규칙은 2027년 반도체의 순수 하방 리스크</div>
+    <div class="signal">⚡ <strong>반대 시그널</strong>: 규칙이 2027-01-10 미·중 무역 휴전 만료 직전에 즉시 시행됐고, 해설은 이 일정을 '주시 항목'으로 꼽았다. 협상 국면의 규칙은 양보 대상이 될 수 있다. 또 규칙은 재무부·NSC 주도로 작성됐다고 명시돼 있어 정책 목적이 협상 지렛대일 가능성이 있다. NVIDIA 가 중국 0 을 가정한 상태이므로 집행 유예·중국 출하 일부 허용은 가이던스에 없는 순수 상방 요인이 된다. 동시에 AI Diffusion Rule 폐지는 이미 동맹국 출하 장벽을 낮췄다.</div>
+    <div class="src">출처: 📄 [Policy] US BIS IFR 91 Fed. Reg. 74970 (2026-11-19, Mayer Brown 해설) — "written by and at the direction of" (재무부·NSC) [6] · NVIDIA Q3 FY27 — 중국 컴퓨트 0 가정 [5]</div>
+    <div class="probability">📊 <strong>트래킹 트리거</strong>: (1) 1/10 전후 휴전 연장 여부와 수출통제 항목 포함 여부, (2) 1/19 의견 마감 후 최종규칙 기준 완화 여부, (3) 2/17 전환기 연장 여부. 셋 중 하나라도 완화 방향이면 본 가설 강화, 셋 모두 원안 유지면 해제. 정치 일정 변수라 정량 확률은 제시하지 않는다.</div>
+  </div>
+</div>
+<details class="sec-toggle">
+  <summary>📊 차분기 트래킹 지표 (S7) — 2027 Q1 모니터 항목 10개</summary>
+  <!-- S7. 차분기 트래킹 지표 -->
+  <div class="sec">
+    <h2>S7. 차분기 트래킹 지표 (2027 Q1)</h2>
+    <p>
+      다음 L3(2027 Q1 판)까지 추적할 10개 지표. 날짜는 L2·L1 에 기록된 것만 확정
+      표기하고, 기록이 없는 실적 발표일은 '일정 미확인'으로 둔다.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>지표</th>
+          <th>일정</th>
+          <th>임계값·판정 기준</th>
+          <th>연결 카드</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="tracker-row bg-down">
+          <td>1</td>
+          <td>미·중 무역 휴전 만료 — 연장 여부와 수출통제 포함 여부</td>
+          <td>2027-01-10</td>
+          <td>연장 + 집행 유예 = 완화 / 미연장 + 추가 규제 = 강화</td>
+          <td>Debate #5 · Contrarian #3</td>
+        </tr>
+        <tr class="tracker-row bg-down">
+          <td>2</td>
+          <td>BIS 원격접근 IFR 의견 제출 마감 → 최종규칙 방향</td>
+          <td>2027-01-19</td>
+          <td>1,200만 TPP 기준·레드플래그 추정 완화 여부</td>
+          <td>Debate #5 · Contrarian #3</td>
+        </tr>
+        <tr class="tracker-row bg-down">
+          <td>3</td>
+          <td>기존 데이터센터 서비스 90일 전환기간 종료</td>
+          <td>2027-02-17</td>
+          <td>동남아 데이터센터 서비스 종료·구조조정 사례 발생 여부</td>
+          <td>Debate #5</td>
+        </tr>
+        <tr class="tracker-row bg-warning">
+          <td>4</td>
+          <td>TrendForce 1Q27 통상 DRAM 계약가 실측·원문 차트</td>
+          <td>분기 중 (일정 미확인)</td>
+          <td>
+            +3~8% 범위 하단(≤+3%) = 정점 가속 / 상단 이상 = 정점 이연. 10/20
+            "+20%" 와 11월 보도 "+10~15%" 의 4Q26 불일치 원문 확인
+          </td>
+          <td>Debate #1 · Contrarian #1</td>
+        </tr>
+        <tr class="tracker-row bg-warning">
+          <td>5</td>
+          <td>삼성전자 4Q26 잠정실적 — 파운드리 적자·주가 반응</td>
+          <td>1월 초 (L1 트래킹 기준)</td>
+          <td>
+            발표일 주가 반응 재차 음(-) = Contrarian #1 강화. 파운드리 적자 축소
+            여부
+          </td>
+          <td>Contrarian #1</td>
+        </tr>
+        <tr class="tracker-row bg-highlight">
+          <td>6</td>
+          <td>TSMC 12월 매출 · 4Q26 실적 · 2027 capex 가이던스</td>
+          <td>12월 매출 1/10 · 4Q 실적 1월 중순 (L1 트래킹 기준)</td>
+          <td>
+            12월 NT$514B 이상 = 4Q 가이던스 하단 충족. 2027 capex 회사 가이던스
+            vs Morgan Stanley 추정 $75~80B 대조
+          </td>
+          <td>S4.1 · Debate #4</td>
+        </tr>
+        <tr class="tracker-row bg-highlight">
+          <td>7</td>
+          <td>
+            SK하이닉스 4Q26 실적 — HBM4 의 HBM3E 추월 실측 + 3Q 예비 수치 확정
+          </td>
+          <td>일정 미확인</td>
+          <td>
+            HBM4 출하·매출 비중 과반 확인 = 전환 thesis 확정. 3Q 예비 수치의
+            감사 후 변동 폭
+          </td>
+          <td>Debate #1 · #3</td>
+        </tr>
+        <tr class="tracker-row bg-warning">
+          <td>8</td>
+          <td>NVIDIA Q4 FY27 실적 — 실제 총이익률 · Q1 FY28 가이던스</td>
+          <td>일정 미확인</td>
+          <td>
+            총이익률 72% 이상 = 일시 비용 판정 / 71% 미달 또는 추가 하향 =
+            구조적 판정. 14주 효과 제거 후 순차 성장률
+          </td>
+          <td>Debate #2</td>
+        </tr>
+        <tr class="tracker-row bg-highlight">
+          <td>9</td>
+          <td>ASML 4Q26 실적 — 순수주 공개 여부 · 2027 가이던스</td>
+          <td>일정 미확인</td>
+          <td>
+            Q4 가이던스 €14.2~15.2B 달성 + 메모리향 수주 비중. "2029~2030 발주
+            희망"의 주문 전환 여부
+          </td>
+          <td>Debate #4 · Contrarian #2</td>
+        </tr>
+        <tr class="tracker-row">
+          <td>10</td>
+          <td>Micron FQ2 FY27 · Marvell Q4 FY27 실적</td>
+          <td>일정 미확인 (Marvell 분기 종료 2027-01-30)</td>
+          <td>
+            Micron 가이던스 $68.0B±1.5B·총마진 약 87% 유지 여부 = 마진 침식 판정
+            / Marvell $3.900B±5% 달성 + FY28 수치 공개
+          </td>
+          <td>S2.3 · Debate #6</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      본 10개 중
+      <strong>#1~#3(규제)가 모두 원안 유지되고 #4 가 범위 하단이면</strong> Q4
+      의 "정점권·기울기 둔화" thesis 가 "정점 통과"로 격상된다. 반대로 #4 가
+      범위 상단이고 #7·#8 이 기대 이상이면 정점 시점이 추가로 이연된다.
+    </p>
+  </div>
+</details>
+
+<!-- S8. 종목 영향 매트릭스 -->
+<div class="sec">
+  <h2>S8. 관련 종목 영향 매트릭스 (Bull/Bear 시나리오 방향)</h2>
+  <p>
+    Bull 시나리오 = 공급 부족 장기화 + NVIDIA 마진 일시 판정 + 수출통제 완화.
+    Bear 시나리오 = 1Q28(또는 4Q27) 계약가 하락 + 마진 구조적 하향 + 동남아 수요
+    소멸. 아래는 본 L3 의 5개 thesis 에 대한 <strong>노출 방향</strong>만
+    표시하며, 크기·목표가·투자의견을 의미하지 않는다.
+  </p>
+
+  <table class="matrix-table">
+    <thead>
+      <tr>
+        <th>종목</th>
+        <th>노출 축</th>
+        <th>Bull 시나리오 영향</th>
+        <th>Bear 시나리오 영향</th>
+        <th>thesis 민감도</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>000660 SK하이닉스</strong></td>
+        <td>HBM4 주력 전환 · 장기계약 50%+ · 공급 부족 2030 전망</td>
+        <td class="up">HBM 장기계약이 통상 DRAM 둔화를 차단</td>
+        <td class="down">피크 마진(약 80%, 예비) 되돌림 · 장기계약 재협상</td>
+        <td class="net-mid-up">
+          HBM 비중 덕에 통상 DRAM 가격 경로 민감도 상대적 낮음
+        </td>
+      </tr>
+      <tr>
+        <td><strong>005930 삼성전자</strong></td>
+        <td>HBM4 진입 · 범용 DRAM 가격 · 파운드리 적자 · DS 쏠림 99%</td>
+        <td class="up">HBM4 기여 확대 + 범용 DRAM 고가 지속</td>
+        <td class="down">
+          통상 DRAM 하락 시 전사 이익 직격 + 파운드리·DX 적자
+        </td>
+        <td class="net-mid-down">
+          통상 DRAM 가격 경로에 가장 민감 (Contrarian #1 직접 대상)
+        </td>
+      </tr>
+      <tr>
+        <td><strong>MU 마이크론</strong></td>
+        <td>2027 HBM 선계약 · 총마진 86.7% · 분기 capex $11.73B</td>
+        <td class="up">7분기 연속 신기록 연장</td>
+        <td class="down">총마진 정점 통과 + 증설 부담</td>
+        <td class="net-zero">마진 침식 판정의 1차 지표 (S7 #10)</td>
+      </tr>
+      <tr>
+        <td><strong>NVDA 엔비디아</strong></td>
+        <td>
+          Vera Rubin 램프 · 총이익률 71~72% 가이던스 · 중국 0 가정 · 임시 CEO
+        </td>
+        <td class="up">마진 회복 + 중국 출하 재개(가이던스 밖 상방)</td>
+        <td class="down">마진 구조적 하향 + 커스텀 ASIC 대체</td>
+        <td class="net-zero">마진·규제 두 축 모두 양방향 (Debate #2·#5)</td>
+      </tr>
+      <tr>
+        <td><strong>AVGO 브로드컴</strong></td>
+        <td>AI 반도체 $22.3B(+245%) · 커스텀 ASIC</td>
+        <td class="up">GPU 대체 수요 흡수</td>
+        <td class="down">하이퍼스케일러 capex 조정 시 동반 둔화</td>
+        <td class="net-mid-up">이익 풀 분산 thesis 의 직접 수혜 축</td>
+      </tr>
+      <tr>
+        <td><strong>MRVL 마벨</strong></td>
+        <td>데이터센터 84% · Lumentum 인수 · FY28 재상향</td>
+        <td class="up">광 인터커넥트 풀스택 · 병목 이동 수혜</td>
+        <td class="down">인수 희석·승인 지연·광학 고점 인수</td>
+        <td class="net-mid-up">
+          서사 수혜와 인수 실행 리스크 분리 필요 (Debate #6)
+        </td>
+      </tr>
+      <tr>
+        <td><strong>LITE 루멘텀</strong></td>
+        <td>Marvell 피인수 (전량 주식, 2027년 말 종결 목표)</td>
+        <td class="up">광학 수요 + 인수 종결</td>
+        <td class="down">규제 불승인·지연</td>
+        <td class="net-zero">독립 thesis 보다 거래 종결 변수 우선</td>
+      </tr>
+      <tr>
+        <td><strong>TSM TSMC</strong></td>
+        <td>4Q 첫 $50B+ · 2nm 램프 · 파운드리 추정 규칙</td>
+        <td class="up">선단 79% · 2nm 램프 지속</td>
+        <td class="down">
+          중국 팹리스 위탁 물량 축소 · 컴플라이언스 비용 · 2nm 초기 GM 희석
+        </td>
+        <td class="net-mid-up">수요 측 강함, 규제 측 일부 노출 (S4.3)</td>
+      </tr>
+      <tr>
+        <td><strong>ASML</strong></td>
+        <td>2027·2028 공급 부족 · 2029~2030 발주 희망 · 메모리향 증설</td>
+        <td class="up">수주 가시성 2030 · 2028 캐파 +30% 이상</td>
+        <td class="down">
+          발주 '희망' 증발 · 메모리 가격 하락이 장비 수요로 전이
+        </td>
+        <td class="net-zero">메모리 가격 경로가 선행 변수 (Debate #4)</td>
+      </tr>
+      <tr>
+        <td><strong>AMAT · LRCX · KLAC 장비 3사</strong></td>
+        <td>SEMI WFE 2026 $156.7B(+34.1%) · DRAM 장비 +65%</td>
+        <td class="up">5년 연속 사상 최대 전망</td>
+        <td class="down">
+          Contrarian #2 (공급 측 자기실현 과잉) 시 2028 증설 축소
+        </td>
+        <td class="net-zero">
+          메모리향 비중이 높을수록 민감 (개별 분해 L2 미수록)
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="warning">
+    <em
+      >※ 본 매트릭스는 L3 시나리오 양 극단에 대한 노출 방향 정리일 뿐
+      매수·매도·비중 추천이 아니다. 종목별 판단은 별도 종목 분석 리포트를
+      참조한다. 장비 3사는 SEMI 산업 전망만으로 묶은 것으로 개별 기업 1차 자료는
+      본 L3 범위 밖이다.</em
+    >
+  </p>
+</div>
+
+<details class="sec-toggle">
+  <summary>
+    📄 인용 전체 (S9) — Filing / Think Tank / Policy / Conference / White Paper
+    통합 24건
+  </summary>
+  <!-- S9. 인용 -->
+  <div class="sec">
+    <h2>S9. 인용 (Citation) — 통합 24건</h2>
+    <p>
+      L2 요약본 frontmatter·인용 블록과 2026-10~12 L1 헤드라인에 기록된
+      URL·발행일만 사용했다. 본 L3 작성 세션에서 신규 웹 수집은 수행하지
+      않았으며, 새 URL 은 추가하지 않았다. [L1] 표기는 L2 로 승격되지 않은 주간
+      헤드라인 출처다.
+    </p>
+
+    <h3>출처 유형별 분포</h3>
+    <ul>
+      <li>
+        <strong>Filing</strong>: 12건 (TSMC 3Q26·10월·11월 / ASML 3Q26 / 삼성
+        3Q26 예비·확정 보도 / SK하이닉스 3Q26 / NVIDIA Q3 FY27 / Marvell Q3 FY27
+        / Broadcom Q4 FY26 / Micron FY4Q26·FQ1 FY27)
+      </li>
+      <li>
+        <strong>Think Tank</strong>: 4건 (TrendForce 10-20·11-25·11-27 /
+        McKinsey)
+      </li>
+      <li>
+        <strong>Policy</strong>: 2건 (BIS 원격접근 IFR / MATCH Act S.4281)
+      </li>
+      <li>
+        <strong>Conference</strong>: 3건 (Hot Chips 2026 × 2 / VLSI Symposium
+        2026)
+      </li>
+      <li>
+        <strong>White Paper·업계 보도</strong>: 3건 (SEMI 연말 장비 전망 /
+        Introl HBM4 / KitGuru 보도)
+      </li>
+    </ul>
+
+    <div class="citation-block">
+      <div class="cit-item">
+        <span class="cit-num">[1]</span> 📄 [Filing] TSMC 3Q26 결과 (SEC Form
+        6-K, 2026-10-15) — 매출 US$46.72B(+41.2% YoY)·GM 66.4%·OM 58.7%·7nm 이하
+        79%(2nm 8%), 4Q 가이던스 US$52.3~54.3B. URL:
+        https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000726/a3q26e_withguidancexfinal.htm
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[2]</span> 📄 [Filing] ASML 3Q26 결과 (SEC Form
+        6-K, 2026-10-14) — 순매출 €11,662M·GM 57.5%·리소그래피 신규 113대, 4Q
+        €14.2~15.2B·FY26 €44~45B, CEO "2027·2028 공급으로 수요 미충족, 일부 고객
+        2029·2030 발주 희망". URL:
+        https://www.sec.gov/Archives/edgar/data/0000937966/000162828026065813/pressreleasefinancialresul.htm
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[3]</span> 📄 [Filing] 삼성전자 3Q26 예비 가이던스
+        (2026-10-08, 예비 — TrendForce 경유) — 영업이익 약 107.4조원(+782.5%
+        YoY)·매출 약 195조원, HBM4 기여 개시·HBM 출하 +50% QoQ, 파운드리 적자
+        지속. 주가 -2.42% 는 보조(검색 종합). URL:
+        https://trendforce.com/news/2026/10/08/news-samsung-sees-3q26-operating-profit-soaring-783-to-record-krw-107-4-trillion-on-hbm4-memory-price-gains
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[4]</span> 📄 [Filing] SK hynix 3Q26 예비실적
+        (2026-10-28, 예비·비감사 — The Korea Times 경유) — 분기 매출 약
+        104.6조원·영업이익률 약 80%, HBM4 4Q26 HBM3E 추월, 캐파 2029까지
+        약정·2027~2028 50%+ 장기계약·공급 부족 2030까지. URL:
+        https://www.koreatimes.co.kr/business/companies/20261028/sk-hynix-logs-record-q3-operating-profit-of-628-bil
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[5]</span> 📄 [Filing] NVIDIA Q3 FY2027 실적
+        보도자료 (2026-11-17) — "NVIDIA Announces Financial Results for Third
+        Quarter Fiscal 2027" (3분기 실적 발표) → 매출 $115.8B·데이터센터
+        $107.6B·Vera Rubin NVL72 출하·Q4 $130.0B±3%(추가 1주)·총이익률
+        71.0~72.0%·임시 CEO Colette Kress. URL:
+        https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[6]</span> 📄 [Policy] US BIS 잠정최종규칙 91 Fed.
+        Reg. 74970 (2026-11-19, RIN 0694-AK50) — "Addressing Remote Access to
+        Advanced Semiconductors" (첨단 반도체 원격접근 대응) → 1,200만 TPP
+        데이터센터 라이선스·파운드리/OSAT 추정·5개국 추가·AI Diffusion Rule 폐지
+        (Mayer Brown 해설 경유, 관보 원문 미대조). URL:
+        https://www.mayerbrown.com/de/insights/publications/2026/11/bis-extends-chip-controls-to-remote-access-and-tightens-license-requirements
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[7]</span> 📄 [Think Tank] TrendForce (2026-11-27)
+        — "Limited Demand Visibility and Growing Supply Chain Caution Heighten
+        Risk of DRAM Contract Price Declines in 2028" (수요 가시성 제한·공급망
+        경계로 2028 DRAM 계약가 하락 위험 고조) → 기본 2H27 보합·1Q28 전 품목
+        하락 / 약세 4Q27 하락. URL:
+        https://trendforce.com/presscenter/news/20261127-13327.html
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[8]</span> 📄 [Think Tank] TrendForce (2026-11-25)
+        — "Chinese CSP Demand Cuts Slow Memory Revenue Growth Outlook for 2027"
+        (중국 CSP 수요 축소로 2027 메모리 매출 성장 전망 둔화) → 2027 DRAM
+        $1.15T(+69%)·NAND $419.3B(+29%), 2027 공급 타이트 유지. URL:
+        https://iconnect007.com/article/152528/chinese-csp-demand-cuts-slow-memory-revenue-growth-outlook-for-2027/152525/pcb
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[9]</span> 📄 [White Paper·보도] KitGuru (2026-11
+        말, TechPowerUp 경유) — "RAM prices may finally start falling in 2028
+        according to TrendForce" (TrendForce 기준 2028년 램 가격 하락 시작 가능)
+        → 4Q26 +10~15%·1Q27 +3~8% (원문 차트 미확인). URL:
+        https://www.kitguru.net/?p=752853
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[10]</span> 📄 [Filing] Marvell Q3 FY2027 실적
+        보도자료 (2026-12-01) — 매출 $3.155B(+52%)·데이터센터 $2,650.4M(84%)·Q4
+        $3.900B±5%·FY28 재상향·Lumentum 전량 주식 인수 S-4(2027년 말 종결 목표).
+        URL:
+        https://investor.marvell.com/news-events/press-releases/detail/1045/marvell-technology-inc-reports-third-quarter-of-fiscal-year-2027-financial-results-and-provides-update-on-lumentum-transaction
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[11]</span> 📄 [Filing][L1] TSMC 10월 매출 (SEC
+        6-K, 2026-11-10) — NT$586.89B(+59.7% YoY·+14.7% MoM), 월간 사상 최고.
+        URL:
+        https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000796/tsm-revenue20261110.htm
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[12]</span> 📄 [Filing][L1] TSMC 11월 매출 (SEC
+        6-K, 2026-12-10) — NT$561.91B(-4.3% MoM·+63.5% YoY), 1~11월 누적
+        NT$5,047.5B(+45.3%). URL:
+        https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000870/tsm-revenue20261210.htm
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[13]</span> 📄 [Think Tank][L1] TrendForce 4Q26
+        메모리 계약가 전망 상향 (2026-10-20) — 통상 DRAM 4Q26 약 +20% QoQ·NAND
+        +15~20%, 2027 HBM 블렌디드 ASP +121% YoY (TrendForce 추정). URL:
+        https://www.trendforce.com/news/2026/10/20/news-dram-prices-seen-rising-20-qoq-in-4q26-despite-slower-gains-ai-demand
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[14]</span> 📄 [Filing][L1] Broadcom Q4 FY2026
+        실적 (SEC 8-K Ex.99, 2026-12-09) — 매출 $35.44B(+97%)·AI 반도체
+        $22.3B(+245%), Q1 FY27 매출 약 $38.7B·AI $26.0B. URL:
+        https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[15]</span> 📄 [Filing][L1] Micron FY4Q26 실적
+        (2026-09-30) — 매출 $54.23B·GAAP 총이익률 약 87%, "2027년 HBM 비트 공급
+        대부분 선계약" (보도 경유). URL:
+        https://pulse2.com/micron-reports-record-fiscal-q4-revenue-of-54-23-billion-and-fy2026-revenue-of-133-19-billion/
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[16]</span> 📄 [Filing][L1] Micron FQ1 FY2027 실적
+        (SEC 8-K Ex.99.1, 2026-12-17 — 전재 경유) — 매출 $63.61B·GAAP 총마진
+        86.7%·순 capex $11.73B, FQ2 가이던스 $68.0B±1.5B·총마진 약 87%. URL:
+        https://www.stocktitan.net/sec-filings/MU/8-k-micron-technology-inc-reports-material-event-e3d63875dd18.html
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[17]</span> 📄 [White Paper][L1] SEMI 연말 장비
+        전망 — SEMICON Japan 2026 (2026-12-09, AnySilicon 전재 — semi.org 원문
+        403) — 장비 총매출 2026 $182B(+35.1%)·2027 $240B·2028 $279B, WFE 2026
+        $156.7B, DRAM 장비 2026 $46.1B(+65.0%)·2028 $78.8B. URL:
+        https://anysilicon.com/news/semiconductor-equipment-sales-on-track-for-five-consecutive-record-years/
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[18]</span> 📄 [Conference] Hot Chips 2026 (HC38)
+        / SEMIVISION Research (2026-08-27) — "The Memory Wall" (메모리 월) →
+        컴퓨트 약 3배/2년 vs HBM 대역폭 2배 미만, 하이브리드 본딩 필수화, 커스텀
+        ASIC 대량 등장. URL:
+        https://tspasemiconductor.substack.com/p/hot-chips-2026-the-memory-wall-is
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[19]</span> 📄 [Conference] Hot Chips 2026 프리뷰
+        / Chip Log (2026-08-20) — d-Matrix 3D-DRAM tensor engine 통합,
+        TPUv8·OpenAI Jalapeño·MAIA 200 등. URL:
+        https://www.chiplog.io/p/hot-chips-2026-preview-3d-dram-rubin
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[20]</span> 📄 [White Paper] Introl (2026-01) —
+        HBM4 Stargate 메모리 슈퍼사이클 → HBM4 2026-02 동시 양산, 서버 DRAM Q1
+        2026 +60~70%, 2~3년 장기계약 거부, 용인 600조원. URL:
+        https://introl.com/blog/south-korea-hbm4-stargate-memory-supercycle-2026
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[21]</span> 📄 [Policy] MATCH Act S.4281 (119th
+        Congress, 2026-04-13 발의, 4-22 상원 은행위 44-0) / H.R.8170 — 다자 장비
+        통제 입법. URL:
+        https://www.congress.gov/bill/119th-congress/senate-bill/4281
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[22]</span> 📄 [Think Tank] McKinsey (2026-04-02)
+        — "Computing to Propel Chip Boom" (컴퓨팅이 반도체 붐 견인) → 2030년
+        $1.6T (CAGR 13%). URL:
+        https://www.mckinsey.com/featured-insights/charts/computing-to-propel-chip-boom
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[23]</span> 📄 [Filing] 삼성전자 3Q26 확정 실적
+        보도 (Money Today, 2026-10-29 — 보조, 딥페치 미수행·URL 미기록) — DS
+        매출 약 147.1조원·영업이익 약 106.5조원(전사 영업이익의 약 99%). 정량
+        인용 시 원출처 재확인 필요.
+      </div>
+      <div class="cit-item">
+        <span class="cit-num">[24]</span> 📄 [Conference] VLSI Symposium 2026
+        (2026-06-14~18, 호놀룰루) — Micron 기조 "memory now emerging as the
+        primary bottleneck in advanced systems" (메모리가 첨단 시스템의 1차
+        병목으로 부상). URL:
+        https://www.semiconductor-digest.com/the-2026-ieee-jsap-symposium-on-vlsi-technology-circuits-will-feature-advances-in-microelectronics/
+      </div>
+    </div>
+    <p>
+      <em
+        >내부 비교 기준: reports/research/semiconductor_2026Q2.html (L3 #1,
+        2026-05-12) — S1.1 thesis 변화 대조표의 비교 대상.</em
+      >
+    </p>
+  </div>
+</details>
+
+<!-- Footer -->
+<div class="footer">
+  <h3>📑 본 L3 deep dive 메타</h3>
+  <table>
+    <tr>
+      <td>발행일</td>
+      <td>2027-01-02 (KST)</td>
+    </tr>
+    <tr>
+      <td>발행 주기</td>
+      <td>분기 (Quarterly) — 본 판은 Q3 미발행분을 포함한 회고형</td>
+    </tr>
+    <tr>
+      <td>다음 발행 예정</td>
+      <td>2027 Q1 판 (분기 중반 리듬 기준 2027-02 전후)</td>
+    </tr>
+    <tr>
+      <td>발행 채널</td>
+      <td>research-curator Mode C (Quarterly L3 Deep Dive)</td>
+    </tr>
+    <tr>
+      <td>통합 L2 건수</td>
+      <td>
+        10건 (Q4 발행분 7건 + Q3 발행분 3건: Hot Chips·HBM4 양산·VLSI) + Q2 발행분 참조 2건 (MATCH Act·McKinsey)
+      </td>
+    </tr>
+    <tr>
+      <td>교차 L1</td>
+      <td>
+        2026-10~12 반도체 헤드라인 7건 (TSMC 10·11월 매출, TrendForce 10-20,
+        Broadcom Q4 FY26, Micron FY4Q26·FQ1 FY27, SEMI 장비 전망)
+      </td>
+    </tr>
+    <tr>
+      <td>인용 건수</td>
+      <td>
+        24건 (Filing 12 / Think Tank 4 / Policy 2 / Conference 3 / White
+        Paper·보도 3)
+      </td>
+    </tr>
+    <tr>
+      <td>Debate Cards</td>
+      <td>6건</td>
+    </tr>
+    <tr>
+      <td>Contrarian Cards</td>
+      <td>3건</td>
+    </tr>
+    <tr>
+      <td>차분기 트래킹 지표</td>
+      <td>10개</td>
+    </tr>
+    <tr>
+      <td>관련 종목 매트릭스</td>
+      <td>10행 (12종)</td>
+    </tr>
+  </table>
+</div>
+
+<div class="disclaimer">
+  <h4>⚠️ 본 보고서 한계 + 면책</h4>
+  <p>
+    본 리포트는 <strong>research-curator L3 분기 Deep Dive</strong> 결과입니다.
+    <strong>매수·매도·비중·목표가 추천이 아닙니다</strong> — 1차 자료 종합,
+    시나리오, 트래킹 지표 제공이 목적입니다.<br /><br />
+    데이터 한계: (1) SK하이닉스·삼성전자 3Q26 수치는
+    <strong>예비·비감사</strong>이며 규모가 역사적 상식을 크게 상회 — 공식
+    IR·DART 공시 대조 전까지 '약' 수치로만 인용, (2) TrendForce 분기별 계약가
+    %는 원문 차트 미확인(2차 보도 경유)이며 10/20 수치와 불일치, (3) BIS 규칙은
+    관보 원문이 아닌 법률사무소 해설 기준, (4) Micron FQ1 FY27·SEMI 수치는 전재
+    사이트 경유, (5) 삼성 확정 실적·주가 반응은 보조 자료(URL 미기록).<br /><br />
+    curator 계산·해석 표기: NVIDIA 주당 환산 성장률, TSMC 12월 필요 매출, 정점
+    체크리스트 판정, 장기계약 전환의 해석, 기업별 규제 영향 연결은 1차 자료의
+    직접 진술이 아닌 research-curator 의 산술·종합이다.<br /><br />
+    무력화 조건: (1) 1Q27 통상 DRAM 계약가가 전망 상단을 크게 상회하거나
+    TrendForce 가 2028 하락 시나리오를 철회, (2) 하이퍼스케일러 2027 capex
+    가이던스 추가 상향, (3) 미·중 휴전 연장과 BIS 규칙 집행 유예, (4) NVIDIA Q4
+    총이익률이 가이던스 상단 이상으로 회복.<br /><br />
+    <em
+      >본 L3 는 L2·L1 에 기록된 인용만 사용했습니다 — 작성 세션 중 신규 웹
+      수집·임의 출처 추가 없음(환각 방지). 페이지·섹션 번호는 L2 에 기록되지
+      않아 표기하지 않았습니다.</em
+    >
+  </p>
+</div>
+
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute('data-theme');
+  const newTheme = current === 'light' ? 'dark' : 'light';
+  html.setAttribute('data-theme', newTheme);
+  document.getElementById('theme-icon').textContent = newTheme === 'light' ? '🌙' : '☀️';
+  document.getElementById('theme-label').textContent = newTheme === 'light' ? '다크 모드' : '라이트 모드';
+  localStorage.setItem('research-theme', newTheme);
+}
+// 페이지 로드 시 저장된 테마 적용
+const saved = localStorage.getItem('research-theme');
+if (saved) {
+  document.documentElement.setAttribute('data-theme', saved);
+  document.getElementById('theme-icon').textContent = saved === 'light' ? '🌙' : '☀️';
+  document.getElementById('theme-label').textContent = saved === 'light' ? '다크 모드' : '라이트 모드';
+}
+</script>
+
+</body>
+</html>

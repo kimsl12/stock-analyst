@@ -4,11 +4,12 @@ sector: energy
 topic: gas_turbine_shortage_ai_datacenter
 date_published: 2026-03
 date_collected: 2026-09-05
-last_updated: 2026-09-05
+last_updated: 2027-01-02
 source_type: Journal
 source: "Engineering (CAE, Vol.58 Iss.3, Mitch Leslie) + OilPrice(Tsvetana Paraskova) 종합"
 url: https://www.engineering.org.cn/engi/EN/10.1016/j.eng.2026.02.014
 citation: "📄 [Journal] Engineering Vol.58(3) / Leslie (2026-03) — 'Gas Turbine Shortage Could Derail Data Center Expansion'"
+verify_note: "[verify 2027-01-02] 10/03 UNREACHABLE 해소 — engineering.org.cn 페이지 ALIVE, 메타데이터 전부 일치(Mitch Leslie, Engineering 2026 Vol.58(3) pp.3–5, 온라인 2026-03-31, DOI 10.1016/j.eng.2026.02.014). 전문은 로그인 필요(PAYWALL). 주의: 페이지 Change History 에 'This article has been retracted' 및 Correction 문구가 노출되나 철회일·정정일·Retraction Notice DOI 가 모두 공란 — 출판사 템플릿 잔존 문구 가능성. 철회 여부 미확정 → 인용 시 OilPrice(2026-02-04) 병기 권장, 다음 회차 출판사 공지로 재확인."
 key_finding: "AI DC 전력의 근시일(2026~2031) 최대 병목은 SMR/원전이 아니라 가스터빈 공급난. 대형 가스터빈(M501JAC 등) 대기 시간이 최대 7년·평균 ~5년(과거 1~3년)으로 급증. 신규 가스발전 원가가 $800/kW(2021)→$2,600~2,800/kW(현재)로 3배 이상, 2030~31년 가동분 터빈 가격은 +75%. Combined-cycle 리드타임 3.5년(2023)→5년(2025), 원가 +49%(2023 대비). 수주는 폭증 — GE Vernova 계약잔고 46GW→83GW(1년), Siemens Energy 판매 100→194기(2024→2025). Wood Mackenzie 세계 제조 캐파 60~70GW/년 vs 수주 ~110GW. DC 전력은 미 전력의 6.7~12.0%(2028E, 2018년 1.8%). 병목 대응으로 석탄 유지·재생 전환 지연 가능(정책 함의)."
 ---
 
