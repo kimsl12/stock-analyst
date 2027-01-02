@@ -1,6 +1,6 @@
 ---
-updated: 2026-12-26
-valid_until: 2027-01-25
+updated: 2027-01-02
+valid_until: 2027-01-31
 category: industry
 sub_category: science_tech
 topic: smr
@@ -59,8 +59,9 @@ sources:
   - [12/12 갱신] yfinance (12/4->12/10 일봉 + 12/11 1시간봉 US종가[개별주 12/11 일봉 미집계]·^SOX 12/11 일봉 교차·12/4->12/11 한국종가) / ans.org article-8658 12/11 (Nuclearelectrica NuScale 이탈) / article-8654 12/10 (텍사스 TANDF $345M) / article-8643 12/8 (Hartlepool Xe-100 英 파이프라인) / article-8651 12/10 (佛 EPR2 8기) / article-8650 12/9 (美-사우디 123·Westinghouse AP1000 2기) / article-8656 12/11 (Realta WHAM 2keV) / article-8647 12/9 (Inertia-LLNL) / tikr·stocktwits (NuScale 3년래 저점) / koalagains·stocktwits (Centrus Investor Day 12/7) / finviz·webull (Oklo-Zeno Am-241 12/7) / tradingeconomics·meltvalue (우라늄 스팟 $90.00 12/10) / uranium.info (11/30 장기가 미게시)
   - [12/19 갱신] yfinance (12/11->12/18 일봉 + 12/18 1시간봉 US종가[개별주 12/18 일봉 미집계]·^SOX 12/18 일봉·12/11->12/18 한국종가) / ans.org article-8671 12/17 (Radiant DOME 임계) / article-8677 12/18 (MARVEL 임계) / article-8678 12/18 (G20 Kazatomprom-Kairos·Holtec-Uzatom·美-폴란드) / article-8662 12/14 (美-카자흐 SMR 타당성) / article-8674 12/17 (폴란드 Pątnów BWRX-300 6기·벨기에·네덜란드) / article-8675 12/18 (PUCT Comanche Peak-Amazon) / article-8663 12/15 (General Matter Paducah) / article-8673 (Curio $5M) / article-8670·8666·8669·8664 (규제·기타) / kalkine·meltvalue (Cameco 11월말 스팟 $89.78·장기 $98.50)
   - [12/26 갱신] yfinance (12/18->12/24 일봉 US종가[12/24 단축장 일봉 존재·5분봉 교차]·^SOX·12/18->12/24 한국종가) / ans.org article-8690 12/21 (X-energy·Vistra·Amazon Beaver Valley 960MW JDA·Tract 서부) / investor.vistracorp.com·powermag·trefis 12/22 / nrc.gov 26-086 12/23 (2026 연말결산 건설허가 3건) / ans.org article-8680·world-nuclear-news·finviz (Oklo-Lightbridge MOU 2029 연장) / ans.org article-8679·world-nuclear-news (Xcimer-Platte River 400MW) / meltvalue 12/18 (우라늄)
+  - [1/2 갱신] yfinance (12/24->12/31 일봉 US종가·2025-12-31->2026-12-31 연간·12/24->12/30 한국종가·^SOX) / ans.org article-8696 12/23 (RPP 임계 6기) / article-8602 12/22 (ANS 연간 칼럼) / article-8692·8695·8693 (아르헨티나 SMR RFP·대만 Kuosheng·DOE ALARA) / tradingeconomics 12/31 (우라늄 $89.85·연 +10%) / etoday 12/28 (두산 원자력 수주 4,000억·2027E) / khan·newsis 12/28 (i-SMR 훈장) / baxtel·siliconangle·carnegie (하이퍼스케일러 PPA 결산) / world-nuclear.org (2027 촉매)
 confidence: high
-last_synced_from_db: 2026-12-26
+last_synced_from_db: 2027-01-02
 ---
 
 # SMR (소형모듈원전) & 핵융합 Knowledge Base
@@ -68,6 +69,69 @@ last_synced_from_db: 2026-12-26
 ## CURRENT
 
 > **⚠️ [2026-11-25 정정]** '美 연방 셧다운 지속·데이터 미발표' 전제는 재검증 대상이다 -- 미국 고용·물가 지표는 FRED 관측상 발표됐고(`macro/us_economy.md` 상단 2026-11-25 정정 블록), 셧다운 발생 여부·기간과 NRC 인허가 중단 여부는 [미검증 — 재수집 필요].
+
+> 이번 주(12/26 -> 1/2) 핵심 변화: **2026 마지막 주(12/28~12/31, 1/1 휴장) 美 원자력 전 종목 약세 마감 -- 신규 촉매 없이 ^SOX -4.1%에 동조, NuScale $2.86으로 $3 재하회. X-energy 12/21 Beaver Valley 딜發 차별화도 1주 만에 일부 반납(XE -3.8%·VST -6.8%)**. 연간으로는 **원자력 고베타가 반도체(^SOX +31.9%)와 디커플된 대폭락 해(OKLO -73.2%·SMR -79.8%·LEU -68.8%) -- 반면 인허가·임계·우라늄 장기가·하이퍼스케일러 PPA 등 펀더멘털은 역대급 진전**. 남은 변수는 인허가에서 FID·자본조달(희석)로 이동. **美 종목 주간(12/24 단축장 일봉 종가 -> 12/31 일봉 종가): OKLO $19.24(-7.1%)·NuScale(SMR) $2.86(-5.6%)·X-energy(XE) $10.34(-3.8%)·NANO(NNE) $7.74(-2.0%)·BWXT $137.60(-2.4%)** [^SOX 9,743.25 -> 9,339.92(-4.1%)]. **연료사이클·유틸리티: Centrus(LEU) $75.80(-4.9%)·Cameco(CCJ) $65.91(-2.6%)·URA $29.76(-3.1%)·CEG $267.20(-4.8%)·GEV $796.68(-2.1%)·Vistra(VST) $138.68(-6.8%)** [yfinance]. **한국 밸류체인(12/24 -> 12/30 종가, 12/31 휴장): 두산에너빌리티 55,800원(+1.6%)·한전기술 82,100원(-0.4%)·현대건설 90,800원(+0.3%)·HD현대중공업 281,000원(+0.9%)** [yfinance]. **펀더멘털·정책 촉매**: (1) **DOE Reactor Pilot 2026 임계 6기 확정(ANS 12/23)** -- Antares 6/4·Valar 6/18·Deployable 6/30·Aalo 7/4·Oklo Groves 8/5·Radiant 12/17. 7/4 '3기' 목표는 당일 4기로 초과 달성, Valar는 12/17 DOE 무제한 운전 승인 [ANS article-8696] (2) **두산에너빌리티 원자력 수주 급미달** -- 3Q 누적 원자력 수주 4,000억원(연간 목표 4.9조원의 ~8%)·가스·수소 3.8조·복합 3.4조는 목표 초과, 가스터빈 2031년 물량까지 예약. 2027E 연결 OP 1조4,694억원(+30.7%) [이투데이 12/28 -- 단일 언론 -> confidence medium] (3) **i-SMR** -- 원안위 표준설계인가 신청(2026-02-27) 심사 중·2028 인가 목표, 12/28 원자력의 날 사업단장 훈장 [경향 12/28·뉴시스] (4) **해외**: 아르헨티나 200~400MWe SMR RFP(12/22)·대만 Kuosheng 재가동 계획 제출(12/23)·DOE ALARA 삭제 제안(12/22) [ANS article-8692·8695·8693] (5) **우라늄: 12/31 ~US$89.85/lb(월 -0.06%·연 +10.0%)·장기 $98.50 유지** [TradingEconomics·MeltValue 2소스 일치] (6) **핵융합: 신규 메가딜 없음** (7) **무변화**: Westinghouse 공개 S-1 연내 미제출·NuScale-ENTRA1-TVA PPA 연내 미체결 확정·Cameco 12월말 지표 미게시.
+
+### 2026 연간 결산 [신규 2027-01-02]
+
+**1) 주가 -- '펀더멘털 진전 vs 가격 붕괴'의 해** [yfinance, 2025-12-31 -> 2026-12-31 종가 / 한국 2025-12-30 -> 2026-12-30]
+
+| 종목 | 2025말 | 2026말 | 연간 | 연중 고점 | 연중 저점 |
+|---|---|---|---|---|---|
+| Oklo (OKLO) | $71.76 | $19.24 | -73.2% | $105.31 (1/9) | $18.13 (12/11) |
+| NuScale (SMR) | $14.17 | $2.86 | -79.8% | $20.64 (1/22) | $2.65 (12/16) |
+| NANO Nuclear (NNE) | $24.01 | $7.74 | -67.8% | $36.09 (1/22) | $6.48 (12/16) |
+| X-energy (XE) | IPO $23 (4/24) | $10.34 | IPO 대비 -55.0% | $35.98 (4/27) | $7.41 (12/7) |
+| Centrus (LEU) | $242.76 | $75.80 | -68.8% | $337.76 (1/28) | $69.20 (12/16) |
+| Cameco (CCJ) | $91.49 | $65.91 | -28.0% | $134.09 (1/28) | $58.00 (11/20) |
+| URA | $42.73 | $29.76 | -30.4% | $61.81 (1/28) | $26.79 (11/20) |
+| BWXT | $172.84 | $137.60 | -20.4% | $238.42 (4/15) | $108.54 (11/20) |
+| Constellation (CEG) | $353.27 | $267.20 | -24.4% | $366.25 (1/2) | $225.93 (12/11) |
+| Vistra (VST) | $161.33 | $138.68 | -14.0% | $180.18 (1/15) | $112.89 (11/5) |
+| GE Vernova (GEV) | $653.57 | $796.68 | **+21.9%** | $1,174.86 (6/30) | $622.50 (1/9) |
+| ^SOX (참고) | 7,083.13 | 9,339.92 | **+31.9%** | 14,634.72 (6/22) | 7,142.33 (3/30) |
+| 두산에너빌리티 | 75,300원 | 55,800원 | -25.9% | 136,400원 (5/7) | 39,700원 (11/23) |
+| 한전기술 | 90,000원 | 82,100원 | -8.8% | 194,800원 (4/24) | 60,100원 (11/23) |
+| 현대건설 | 70,100원 | 90,800원 | **+29.5%** | 188,700원 (4/8) | 66,300원 (11/23) |
+| HD현대중공업 | 509,000원 | 281,000원 | -44.8% | 745,000원 (5/26) | 238,500원 (11/23) |
+
+- 경로: 1월 AI 전력 기대 피크 -> 4~6월 2차 고점(XE IPO·GEV·한국 밸류체인) -> 10월 금리發 장기 듀레이션 디레이팅(10/14 핫 CPI·10Y 5.26%) -> 11/20~11/23 캐피툴레이션 저점 -> 12월 바닥권 횡보. 플러스 마감은 가스터빈 수혜 GEV·국내 EPC 현대건설뿐.
+- 해석: 무매출 개발주(OKLO·SMR·NNE)와 고밸류 연료주(LEU)가 금리·AI 베타·희석(Oklo $1B ATM·Centrus 증설)에 가장 취약했음. ^SOX +31.9%와 정반대 -- '원자력 = AI 전력 프록시' 등식이 2026에 붕괴.
+
+**2) 규제·인허가 -- 병목 해소의 해** [NRC 26-086(12/23)·ANS]
+- NRC 첨단로 건설허가 3건: TerraPower Natrium(3월, 50여 년 만의 첫 상업 비경수로)·Dow/X-energy Long Mott(11월)·TVA Clinch River BWRX-300(美 최초 상업 SMR 건설허가). Part 53 최종 확정·Paducah 레이저 농축 첫 허가(11/30)·TRISO-X 상업 TRISO 공장·수명연장 11건(~11GW)·Palisades 재가동 승인.
+- DOE Reactor Pilot 임계 6기(위 참조) + MARVEL(12/17). NLIC 3개주(유타·오클라호마·테네시, 12/2).
+- 한국: SMR 특별법 9/11 시행·i-SMR 표준설계인가 신청 2/27.
+
+**3) 연료·우라늄** [TradingEconomics·Cameco·TradeTech]
+- 스팟: 2025말 $81.55(Cameco) -> 2026말 ~$89.85(+10.2%), 11월 이후 ~$90 박스권. 장기: 10/31 $99.00(1996년래 최고) -> 11월말 $98.50.
+- 주식은 실물가와 괴리: 우라늄 +10%인데 CCJ -28%·URA -30%.
+
+**4) 하이퍼스케일러 원전 딜** [ANS·Carnegie·siliconangle·baxtel]
+- Meta-TerraPower·Oklo ~4GW(1월)·Google-Constellation 890MW(10월)·Amazon-Comanche Peak 1.2GW(PUCT 12/11)·Amazon-Vistra Beaver Valley 20년 PPA + X-energy 960MW JDA(12/21). 누적 발표분 최대 ~13GW(Carnegie 6월).
+- 한계: 신규 SMR 딜은 대부분 JDA·MOU·타당성 단계 -- 확정 FID는 아직 없음.
+
+**5) 자본시장**
+- X-energy IPO(4/24, $23·$1.02B, 원자력 역대 최대) -> 연말 IPO가 -55%. Westinghouse 비공개 draft S-1(7/31) 이후 공개 전환 없음. NuScale-TVA PPA 미체결·루마니아 이탈(12/9).
+- 핵융합 민간 투자 $4.0~4.6B 역대 최고(CFS $1B·Helion $500M @ $15.5B), 연방 R&D LOI(10/28).
+
+**6) 한국 -- 원자력 수주 공백** [이투데이 12/28]
+- 두산에너빌리티 3Q 누적 원자력 수주 4,000억원(목표 4.9조원) -- 체코 두코바니 시공 재입찰(2027-07 목표) 등 해외 대형원전 지연. 가스터빈이 공백을 메움(2031년 물량까지 예약·2028년 연 12기 증설). 2027E 연결 OP 1조4,694억원(+30.7%)·에너빌리티 OPM 7.5%.
+
+### 2027년 1월 캘린더 [신규 2027-01-02]
+
+| 일자 | 이벤트 | 상태 |
+|---|---|---|
+| 1/1(금) | 美·韓 신정 휴장 | 확정 |
+| 1/4(월) | 2027 첫 거래일(美·韓) -- 연말 약세 연장 여부·1월 효과 점검 | 확정 |
+| 1월 초 | Cameco·TradeTech 12월말 우라늄 스팟·장기 지표 게시 | 관례 (미확정) |
+| 1/18(월) | 美 MLK 데이 휴장 | 확정 |
+| 1월 하순 | GEV·CEG 등 전력·원자력 4Q 실적 시즌 개시 | 관례 (일자 미확정) |
+| 1월 중 | Cameco 1/1 임원 변경 후속·2027 생산 가이던스(4Q 실적은 통상 2월) | N/A [kalkine 403, 상세 미수집] |
+
+2027 연중 추적 촉매: Palisades 재가동(2027 목표)·Crane(舊 TMI-1) 2027~2028·CFS SPARC first plasma(2027)·Blue Energy BWRX-300 FID(2027)·Deployable Unity DOME 시험·Antares Mark-1·Aalo-0(2027~2028)·TerraPower Kemmerer 운영허가 신청(2028-03까지)·체코 두코바니 시공 재입찰(2027-07)·i-SMR 원안위 인가(2028 목표)·Westinghouse IPO 공개 전환·NuScale-ENTRA1-TVA PPA·DOE $17.5B AP1000 공급망 금융 선정 [world-nuclear.org·ANS·smr_2026.jsonl]. 1월 특정 일자 SMR 촉매는 웹검색 미포착.
+
+<!-- ARCHIVE 12/26 -->
 
 > 이번 주(12/19 -> 12/26) 핵심 변화: **성탄 단축 주간(12/24 단축장·12/25 휴장)에 ^SOX가 -4.4% 되돌림하며 원자력 고베타 대부분 보합~약세(OKLO -5.3%·SMR -2.3%·NNE -1.7%)인 가운데, X-energy만 Vistra·Amazon Beaver Valley 960MW 공동개발협약(12/21)으로 +13.0% 독주 -- 섹터가 일률적으로 AI 베타에 끌려가던 패턴에서 '구체적 하이퍼스케일러 계약 보유 종목' 차별화가 처음 나타남**. 규제 측면에서는 **NRC 2026 연말결산(12/23)이 첨단로 건설허가 3건(Natrium·Long Mott·Clinch River BWRX-300)·Part 53 확정·레이저 농축 첫 허가를 공식 확인** -- 인허가 병목 서사는 사실상 해소, 남은 변수는 FID·자금조달. **美 종목 주간(12/18 일봉 종가 -> 12/24 단축장 일봉 종가, 12/24 일봉 존재·5분봉 12:55 바와 정합 확인): OKLO $20.72(-5.3%)·NuScale(SMR) $3.03(-2.3%·$3 턱걸이)·X-energy(XE) $10.75(+13.0%·12/21 하루 +9.3%·$10 회복)·NANO(NNE) $7.90(-1.7%)·BWXT $141.05(+3.7%)** [^SOX 10,194.41 -> 9,743.25(-4.4%)]. **연료사이클·유틸리티: Centrus(LEU) $79.67(0.0%)·Cameco(CCJ) $67.65(-0.2%)·URA $30.71(+1.4%)·CEG $280.65(+2.6%)·GEV $813.74(-0.5%)·Vistra(VST) $148.74(+6.5%·12/21 하루 +6.5% -- Beaver Valley 기존 2기 Amazon 20년 PPA)** [yfinance]. **한국 밸류체인(12/18 -> 12/24 종가): 두산에너빌리티 54,900원(+8.9%·12/23 55,900원 +7.7%)·한전기술 82,400원(+2.5%·12/23 +10.2% 후 반납)·현대건설 90,500원(+11.9%·9만원 회복)·HD현대중공업 278,500원(+1.3%)** -- 12/23 원전주 동반 급등 개별 촉매는 웹검색 미포착(美 X-energy·Vistra 딜 후행 반영 추정) [yfinance]. **펀더멘털·정책 촉매**: (1) **X-energy·Vistra·Amazon Beaver Valley JDA(12/21)** -- PA Shippingport Xe-100 12기(최대 960MW·PJM), Amazon이 타당성 비용 공동 부담·확인 시 장기 PPA, 이후 NRC 건설허가 신청 단계. 별도로 Amazon-Vistra 기존 Beaver Valley 2기(1,872MWe) 20년 PPA(물량·가격 비공개). X-energy-Amazon 3번째 상업 프로젝트(Cascade·인디애나 AEP 960MW에 이어)·FID 아님 [ANS article-8690·Vistra IR·trefis] (2) **X-energy-Tract(12/16)** -- 서부(NV·UT·AZ) 데이터센터 캠퍼스 Xe-100 최대 2곳(각 960MW) 예비개발협약·부지 미정. X-energy 9월말 현금+단기투자 ~$1.6B·분기 소진 ~$123M [ANS article-8690·trefis] (3) **NRC 2026 연말결산(26-086, 12/23)** -- 첨단로 건설허가 3건(TerraPower Natrium·X-energy Long Mott·TVA Clinch River=美 최초 상업 SMR 건설허가·심사 ~14개월)·TRISO-X 최초 상업 TRISO 공장·Paducah 레이저 농축(16개월)·FY2026 수명연장 11건(~11GW)·Palisades 재가동·Part 53 최종 확정 [nrc.gov 26-086] (4) **Oklo-Lightbridge MOU 2029년 말까지 연장(12/17)** -- Oklo 재활용·탈변환 우라늄 공급·Groves-1 연료 시험·2027 재활용 타당성·아이다호 공동입지 검토, 비구속. 발표일 OKLO ~+8%였으나 주간은 -5.3% [ANS article-8680·WNN·finviz] (5) **핵융합: Xcimer-Platte River(콜로라도 공영전력) MOU** -- Rawhide 부지 400MW 레이저 관성핵융합 상업 플랜트 입지 검토·건설약정/PPA 아님. 신규 메가딜 없음(2026 $4.0~4.6B 역대 최고 유지) [ANS article-8679·WNN] (6) **우라늄: MeltValue 12/18 ~US$89.85/lb 보합(MTD -0.33%)·장기 Cameco 11월말 $98.50 유지** -- 성탄 주간 신규 시세 미수집 [meltvalue -- 애그리게이터 -> confidence medium] (7) **무변화·미수집** -- Westinghouse 공개 S-1 미확인·NuScale-ENTRA1-TVA PPA 미체결 지속·TerraPower Kemmerer 신규 뉴스 없음(NRC 결산 재확인만)·두산 12월 수주 공시 미확인.
 

@@ -1,6 +1,6 @@
 ---
-updated: 2026-12-26
-valid_until: 2027-01-25
+updated: 2027-01-02
+valid_until: 2027-01-31
 category: industry
 sub_category: telecom
 topic: telecom_next
@@ -262,14 +262,65 @@ sources:
   - Zawya
   - Legis1
   - Manufacturing Dive
+  - AP
+  - Realtid
+  - Rosenblatt
+  - Orbitalradar
+  - itechpost
+  - CES
+  - ATIS
+  - yfinance
+  - 뉴데일리
 confidence: high
-last_synced_from_db: 2026-12-26
+last_synced_from_db: 2027-01-02
 ---
 
 # Telecom Next (6G / 5G Advanced / Open RAN / 위성통신 / NTN / AI-RAN) Knowledge Base
 
 ## CURRENT
 
+> **2027.01.02 핵심 변화 요약 (12/26 이후 델타, 커버리지 윈도우 12/26~12/31 -- 美 4거래일(12/28~31, 1/1 신정 휴장)·한국 3거래일(12/28~30, 12/31 연말 휴장). 가격은 美 12/24->12/31·한국 12/24->12/30 일봉 종가[yfinance]. 굵은 델타 1건: 美 수출통제 현대화법이 트럼프 무서명으로 2027.01.01 발효 확정(12/27 선회). 나머지는 연말 휴회로 얇음 -- AST BlueBird 14~16 발사(12/30 예정) 결과 미확인, AI-RAN 신규 상용딜·한국 종합대책 연내 발표 미확인. 연말 4거래일 광통신·위성주 동반 약세(AAOI 연중 최저 종가·ASTS 7연속 하락). 종합 confidence medium~high)**:
+>
+> 1. **★광통신 -- 수출통제 현대화법 2027.01.01 무서명 발효: 트럼프 12/24 '서명' -> 12/27 '서명도 거부권도 안 함'으로 선회, 10일(일요일 제외) 경과로 자동 발효(2기 통산 3번째 무서명 입법). 대상 중국·쿠바·이란·러시아·북한향 첨단칩 수출허가 제한+위치기반 보안장치. Rosenblatt "광섹터 직접영향 없음, 중국 보복이 위험 -- 노출도 COHR>AAOI>LITE". 주간 COHR -7.0%($239.46)·AAOI -9.5%($29.13, 연중 최저 종가)·CIEN -4.8%($254.40)·LITE -4.3%($605.44)·GLW -4.4%·MRVL -3.2%($155.54)·AVGO -2.9%·^SOX -4.1%(9,339.92)** -- **★델타(confidence high). 12/22 충격 이후 2주 연속 하락. Marvell-Lumentum $115B 딜 종결 시점은 Stocktwits 'H1 2028' vs 12/05 KB '2027말로 앞당김' 상충, 미해결.** [AP 경유 KUTV·KPTV·WECT 12/27; stockanalysis.com; Broadband Breakfast; itechpost 12/29; Stocktwits(Rosenblatt); yfinance]
+> 2. **★위성직결 D2C -- AST BlueBird 14~16(Block 2) Falcon 9 발사가 12/30 19시(텍사스)/12/31 00:00 UTC SLC-40으로 예정돼 있었으나 결과 보도 미확인 -> N/A[사후 보도 미수집] + ASTS 주간 -10.8%($24.83, 12/22 이후 7연속 하락) + SPCX -1.8%($152.34, IPO가 $135 대비 +12.8%)** -- **★델타(예정 confidence high·결과 미확인). 성공 시 궤도 BlueBird 통산 16기. 이후 배치는 New Glenn 복귀에 의존(Q1 초 3기), 45기 목표는 2027 중반(Q3 실적). 발사 임박인데 주가가 하락한 이유가 '재료 소멸 매도'인지 발사 지연 반영인지 미확인. Starship 다음 일정은 KSC 첫 발사 '이르면 1월'(승계).** [Advanced Television 12/01; Orbitalradar; Light Reading; yfinance]
+> 3. **★AI-RAN -- 신규 대형 운영사 상용계약 없음(12/26~31). 최신 관련 딜은 12/17 AT&T의 600MHz(EchoStar 인수 대역) Nokia 무선장비 복귀로, Ericsson 베이스밴드와 개방형 인터페이스로 연동하는 Open RAN 공급이며 AI-RAN 딜이 아님. Ericsson ADR -2.3%($10.52)·Nokia ADR -1.4%($8.16)·NVDA -4.9%($134.85)·QCOM -4.0%** -- **★델타 얇음(시장 confidence high·딜 무변화 medium). Realtid 'Ericsson-AT&T 1,460억 SEK' 헤드라인은 2023.12 $14B 계약과 규모가 같고 발행 연도를 확인하지 못해 배제. 2027 첫 분기점은 MWC27에서 Nokia 상용 AI-RAN 약속(2027)을 이행하는지.** [Light Reading; RCR Wireless 12/14; Fierce Network; yfinance]
+> 4. **★6G -- 연말 휴회로 신규 결정 없음. 2027 일정 확정: RAN#115(2027.03) 6G WI 승인 예정·SA#115(2027.03) FS_6G_ARC 완료 목표·WG 6G 스터디 전체 종료 2027.06·Rel-20 5G-A Stage-3 freeze 2027.03/ASN.1 2027.06·Rel-21 Stage-3 freeze 2028.12 무변동** -- **★델타 없음(타임라인 confidence high). TSG#114 결과(MRSS 본류+축소형 Option 1 과도기) 승계.** [3GPP news; ATIS Rel-20 webinar; Qualcomm Rel-20]
+> 5. **★한국통신 -- '차세대 통신망 투자·규제개선 종합대책' 연내 발표 약속(8/27 민관협의체)은 12/31 기준 발표 보도가 확인되지 않아 미이행으로 추정(과기정통부 보도자료 직접 확인은 못 함). 12월 5G SA 시범측정 결과도 미공개. 증권가 2026E 통신3사 합산 영업이익 약 5.16조원, '사상 첫 5조원'(SKT +84%·LGU+ +28%·KT -17%). 주가 SKT -2.0%(₩74,500)·KT -1.4%(₩47,000)·LGU+ -0.7%(₩14,960)·KOSPI -1.3%, 美 TMUS -2.4%·T -0.7%·VZ -0.3%** -- **★델타(뉴스 confidence medium·가격 high). 직전 주 방어주 순환 랠리가 소폭 되돌려짐. 2027 AIDC 순차 가동(SKT 울산·KT 부천·LGU+ 파주). KT는 2031년까지 1GW+ AIDC 확보 계획(KT클라우드 합병 검토), LGU+는 2030년까지 400MW 목표. SKT는 MNO/AI 2CIC 체제를 폐지하고 사업총괄을 신설.** [전자신문 12/27·12/16; CEO스코어데일리 12/15; 뉴데일리 12/23; 디지털데일리 8/27; 뉴스토마토; yfinance]
+>
+> ### 2026 연간 결산 (2027.01.02 신규)
+>
+> | 구분 | 2025말 -> 2026말 종가 | 연간 | 연중 고점 대비 | 2026 핵심 사건 |
+> |---|---|---|---|---|
+> | MRVL | $84.98 -> $155.54 | +83.0% | -51%(고점 $316.43) | Lumentum 전액주식 인수 $115B 발표 [yfinance; Marvell IR] |
+> | LITE | $368.59 -> $605.44 | +64.3% | -47%($1,133.40) | AI 광트랜시버 수요, Marvell 피인수 [yfinance] |
+> | COHR | $184.57 -> $239.46 | +29.7% | -44%($426.89) | 중국 보복 노출도 최고(Rosenblatt) [yfinance; Stocktwits] |
+> | GLW / CIEN | $87.56->$102.44 / $233.87->$254.40 | +17.0% / +8.8% | -60% / -59% | 12월 CIEN 실적 급락 후 회복 실패 [yfinance] |
+> | AAOI | $34.86 -> $29.13 | -16.4% | -87%($223.10) | 12/31 연중 최저 종가 [yfinance] |
+> | ^SOX / NVDA | 7,083->9,340 / $186.50->$134.85 | +31.9% / -27.7% | -36% / -44% | 젠슨 황 사임(11/12), 수출통제법(12/21 가결) [yfinance] |
+> | ERIC / NOK | $9.65->$10.52 / $6.47->$8.16 | +9.0% / +26.1% | -23% / -52% | NVIDIA의 Nokia $1B 지분, Ericsson AI-RAN 6만+ 사이트 [yfinance; RCR] |
+> | SPCX | IPO $135(6월) -> $152.34 | IPO가 +12.8% | -28%($211.39) | 6월 IPO·시총 $2.5T+ 피크, 12/8 최종 락업 통과, Starship F16 2단 완전 회수(12/21~22) [yfinance; SpaceX S-1] |
+> | ASTS | $72.63 -> $24.83 | -65.8% | -81%($133.09) | New Glenn 폭발(6월) -> 45기 목표 2027 중반으로 연기 [yfinance; Light Reading] |
+> | SKT / KT / LGU+ | ₩53,500->₩74,500 / ₩52,600->₩47,000 / ₩14,720->₩14,960 | +39.3% / -10.6% / +1.6% | -40% / -32% / -16% | 3사 5G SA 전국망 체제 완성(LGU+ 11/30·SKT 12/01), 2026E 합산 OP 5.16조원 [yfinance; 전자신문] |
+> | VZ / T / TMUS | $40.73->$51.16 / $24.84->$24.27 / $203.04->$168.82 | +25.6% / -2.3% / -16.9% | 연중 최고권 / -17% / -24% | 방어 통신주 차별화 [yfinance] |
+>
+> 한국 종목과 KOSPI(+22.9%)는 2025-12-30 -> 2026-12-30 종가 기준(양년 12/31 휴장). 정리하면 광통신·반도체는 연초 대비로는 올랐지만 하반기 고점 대비 -36~-87% 되돌린 채 해를 마쳤다. 위성 D2C는 SpaceX(상장·재사용 이정표)와 AST(발사체 지연)로 갈렸다. AI-RAN은 '약정은 늘고 유료 상용계약은 미확인'인 상태로 해를 넘겼다. 6G는 2027.03 WI 승인을 앞두고 마이그레이션 논쟁(MRSS 대 Option 1)을 절충안으로 정리했다. 한국 통신은 SA 전국망과 AIDC 실적으로 이익 사상 최대를 기록했지만, 정부 종합대책은 연내 발표되지 않은 채 해를 넘겼다.
+>
+> ### 2027년 1월 캘린더 (2027.01.02 신규, 일부 2~3월 포함)
+>
+> | 일자 | 이벤트 | 관전 포인트 | 확정도 |
+> |---|---|---|---|
+> | 1/1 | 美 수출통제 현대화법 발효(무서명) | BIS 시행세칙, 중국의 광부품·희토류 보복 여부 -> COHR·AAOI·LITE | 확정 [AP] |
+> | 1/6~9 | CES 2027 라스베이거스 | Qualcomm 아몬 CEO 첫 'CES Foundry' 기조연설(Fontainebleau, 1/6~8, AI·양자 중심). Nokia·Samsung 6G/AI-RAN 발표는 N/A[사전 미공개] | 확정 [CES 보도자료] |
+> | 1월 | KSC 첫 Starship 발사 | '이르면 1월', V3 재비행·D2C 2세대 원가 | medium [12/26 KB 승계] |
+> | 1월 | AST BlueBird 14~16 결과 확인 | 12/30 발사 예정분의 성공/연기 여부 | 미확인 |
+> | 1월 | 한국 '차세대 통신망 종합대책' | 연내 약속 미이행분이 발표되는지, 세제·주파수 인센티브 | 미확인 |
+> | 1월 말~2월 초 | 4Q 실적 시즌(Ericsson·Nokia·통신3사·LITE/COHR FQ2) | 일정은 각사 IR 미확인 -> N/A | 미확인 |
+> | Q1 초 | New Glenn 복귀 후 AST BlueBird 3기 | 45기(2027 중반) 경로 | medium [Light Reading] |
+> | 3/1~4 | MWC27 바르셀로나(Fira Gran Via+Montjuïc 등 확장) | Nokia 2027 상용 AI-RAN 제품, 6G 프리-상용 시연 | 확정 [GSMA] |
+> | 3월 | 3GPP RAN#115·SA#115 | 6G WI 승인, FS_6G_ARC 완료, Rel-20 5G-A Stage-3 freeze | 확정 [3GPP] |
+>
+> **(이전 갱신 -- 12/26 핵심 요약, 참고용)**:
+>
 > **2026.12.26 핵심 변화 요약 (12/19 이후 델타, 커버리지 윈도우 12/19~12/25 -- 美 4거래일(12/24 단축장·12/25 성탄절 휴장)·한국 12/25 휴장, 가격은 12/18->12/24 일봉 종가[yfinance]. 이번 주 굵은 델타는 2건: 위성 D2C의 Starship Flight 16 궤도급 첫 2단 완전 회수(12/21 V3 부스터 캐치·12/22 Ship 43 캐치·Starlink V3 24기 배치)와 6G의 보스턴 TSG#114 결과 공개(MRSS 본류 유지+축소형 Option 1 과도기 추가). 광통신은 美 '수출통제 현대화법' 하원 331-0 가결(12/21) 충격으로 12/22 COHR -12.6% 등 직전 주 랠리 절반 반납, 통신주는 방어 순환으로 SKT +4.8%·TMUS +4.8%. AI-RAN 신규 상용딜·한국 종합대책은 여전 미확인. 종합 confidence medium~high)**:
 >
 > 1. **★위성직결 D2C -- Starship Flight 16 궤도급 로켓 첫 2단 완전 회수: 12/21 16:14 ET 발사(12/20 지상설비 추진제 누설로 1일 연기)·V3 Super Heavy 첫 타워 캐치(통산 4번째)·Ship 43 22시간+/14바퀴 궤도에서 Starlink V3 24기 전량 배치 후 12/22 타워 캐치 + SPCX 주간 +0.7%($155.15, 이정표에 무반응) + ASTS 12/21 +16.7%($32.83) 급등 후 3연속 하락(주간 -1.0%, $27.83)** -- **★델타(confidence high, 다수 매체·SpaceX 공식 성명 대신 TPR·Zawya·Space.com 경유·Musk '양 단 양호·재비행'). 다음=케네디 우주센터 첫 Starship 발사 '이르면 다음 달'. V3 용량(기당 +1Tbps)+완전 재사용이 Starlink D2C 2세대(2027 Q4 발사 계획 승계) 원가 곡선의 핵심 이정표. 'V3 3번째 배치' 서술과 직전 KB 'Group 30 셸 첫 배치' 상충은 미해결. ASTS 12/21 급등 촉매 검색 미확인 -- BlueBird 14~16 Falcon 9 12/30 발사(미확정) D-9 기대 추정(confidence low). VSAT 12/24 -4.6%($60.96)·GSAT 보합·IRDM 일봉 미집계.** [SpacePolicyOnline 12/21~22; Texas Public Radio 12/22; Zawya; Space.com(NeoTeo 경유); yfinance]

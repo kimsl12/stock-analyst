@@ -367,6 +367,12 @@ SUPPLY_CHAIN_PLACEHOLDER
 > **[2026-11-25 정정 안내]** 아래 KB 업데이트 이력 표의 과거 날짜 행은 이력 보존 원문이다. 이 가운데 '셧다운 블랙아웃·9·10월 BLS 미발표' 서술은 `macro/us_economy.md` 상단 2026-11-25 정정 블록으로 대체됨.
 
 | 날짜 | 파일 | 변경 | 레코드 |
+| 2027-01-02 | `industry/quantum.md` | **NIST PQC 전환 가속(P-256 2027말 금지·2032 일반 금지) + 2026 양자주 연간 전원 하락** -- 12-31 IONQ $32.49(연 -27.6%)·RGTI $9.90(-55.3%)·QBTS $8.45(-67.7%)·QNT $57.79(공모가 -3.7%) vs SOX +31.9%, Rigetti C-DAC 108Q $8.4M·EigenQ Nasdaq 상장·서울시 631억·이스라엘 NIS 250M, 2026 연간 결산·2027년 1월 캘린더 신설 | +12 |
+| 2027-01-02 | `industry/space.md` | **2026 우주 결산: 하반기 급락으로 고베타 우주주 동반 약세, RKLB 기록 26회 발사** -- RKLB -25.5%·ASTS -65.8%·LUNR -44.9% vs S&P +6.1%, SPCX 12/31 $152.34(첫 종가 대비 -5.3%), Starship F17 첫 LC-39A 1/27~31 후보, New Glenn 복귀비행 2월 연기 신호, Amazon Leo 궤도 450기+·서비스 개시 미발표 | +14 |
+| 2027-01-02 | `industry/smr.md` | **2026 결산: 원자력 고베타 대폭락 vs 펀더멘털 진전, 연말 주간 전면 약세** -- OKLO $19.24(연 -73.2%)·SMR $2.86(-79.8%)·LEU -68.8%·CCJ -28.0%·GEV +21.9% vs ^SOX +31.9%, DOE RPP 임계 6기, 우라늄 $89.85(연 +10%)·장기 $98.50, 두산 원자력 수주 4,000억원(목표 4.9조), 2027년 1월 캘린더 신설 | +14 |
+| 2027-01-02 | `industry/telecom_next.md` | **수출통제법 1/1 무서명 발효 + 2026 연간 결산·2027 1월 캘린더 신설** -- COHR -7.0%·AAOI -9.5%(연중 최저)·ASTS -10.8%($24.83), 연간 MRVL +83%·LITE +64%·ASTS -66%·SKT +39%, 통신3사 2026E 영업이익 5.16조원(사상 첫 5조원), RAN#115(3월) 6G WI 승인 예정 | +9 |
+| 2027-01-02 | `industry/advanced_materials.md` | **부산 휴전 7/10 연장·1/10 희토 유예 리스크 하향(MOFCOM 공고 미확인)** -- 트럼프 칩법 미서명·법률화 허용, NdPr $97.34/kg 보합, 탄산리튬 ¥88,600(-3.1%), 12/31 LYC +6.8%·LS에코 +30%·SOX -4.1%, 2026 연간 MP -16.6%·QS -75.7% vs LYC +38.3% | +15 |
+| 2027-01-02 | `industry/capex.md` | **수출통제법 서명 없이 법률화(1/1 시행)·연말 SOX -4.14%·MU -10.54%·2026 연간 결산 신설** -- SOX 2026 +31.86%/MU +138%/NVDA -27.7%/ORCL -43.0%, TrendForce 1Q27 DRAM +3~8%(둔화), 2027 capex 컨센 S&P $878B~Visible Alpha $1.2T, CoreWeave DDTL 4.5 $4.3B(Baa1/A-) 정정, DGS10 5.06%·HY OAS 3.56%, TSMC 실적 1/14 | +11 |
 | 2027-01-01 | `industry/consumer_retail.md` | **소비재·유통 2026 결산: 필수·가치 승, 연말 시즌 최종 집계 대기** -- 2026연간 XLP +16.5%/XLY -1.3%, TGT +66%·NKE -49%; 반품률 18.6% 전망; 한국 12월 CCSI 102.0·11월 소매판매 -1.8%; 과잉생산 301 발효 대기; NRF 빅쇼 1/10~12·미 12월 소매판매 1/15 (2027 jsonl 신규 13행) | +13 |
 | 2027-01-01 | `industry/luxury.md` | **럭셔리 2026 결산: 빅3 -41~-50% vs Swatch +35%, Kering Valentino 손상** -- 2026 연간 LVMH -40.8%·Hermès -42.9%·Kering -50.4%·Swatch +34.8%(조정); Kering €1.2B 손상·02-10 풋옵션 재평가; LV CEO 교체 1/1; 10Y 5.20%; 中 단체 무비자 2027말 연장 보도; 1월 캘린더(Richemont 01-14 전후) | +17 |
 | 2027-01-01 | `industry/food_agriculture.md` | **식품·농업 2026 결산 — 코코아 주간 -9.2%·돈육 -5.5%, 대두 연간 +23%** -- 연간: 대두 +23.1%·CF +45%·DE +33.6% vs 돈육 -34.5%·GIS -30.7%·한국 식품주 KOSPI(+22.9%) 소외. 중국 연말 대두 70만t+ 매입, DTN 요소 $636(+12%). 1월 Conagra 1/6·WASDE 1/12 | +17 |
@@ -470,12 +476,6 @@ SUPPLY_CHAIN_PLACEHOLDER
 | 2026-12-12 | `industry/telecom_next.md` | SPCX 최종 락업 무난 통과(+5.4%)·Tesla-SpaceX 합병 종료·Equatys 설립(Viasat $2.6B), Ciena EPS 미스 -11.6%·Broadcom AI $22.3B, Ericsson AI-RAN 6만+ 사이트, 6G RAN#114 결과 미공개·한국 종합대책 미발표 | +5 (telecom_next_2026.jsonl) |
 | 2026-12-12 | `industry/advanced_materials.md` | 펜타곤 DFARS 1/1 긴급 waiver 방침으로 美 희토주 급락(MP -11.2%), 알버말 Kemerton 영구포기($2.3-2.6B 상각), 탄산리튬 ¥85,600 연저점 하회권, CREIA 265.9, 中 유예(희토 1/10·Ga/Ge/Sb 1/27) 유지 | +10 (advanced_materials_2026.jsonl) |
 | 2026-12-12 | `industry/capex.md` | FOMC 25bp 인상 주간에 SOX가 11/24 저점을 종가 기준 하회했다가 재회복했고, Broadcom AI 반도체 +245%(ASIC 강세)와 Nvidia 10-Q 공시통제 비효과적, 네오클라우드·DC 전력장비 급락, HY OAS 3.76% 재확대로 갈렸으며 다음 분기점은 Oracle 12/14 실적 | +5 (capex_2026.jsonl) |
-| 2026-12-11 | `industry/consumer_retail.md` | 주간 증분: 미 11월 CPI 3.73%(MoM -0.08%)·미시간 12월 55.7 반등·COST 11월 조정 comp +8.0%·DG/DLTR comp +3.1/+4.6% vs LULU 미주 -16%·XLY YTD -4.2% 전환·한국 11월 CPI 2.7% | +16 |
-| 2026-12-11 | `industry/luxury.md` | 주간 증분: 12-10 AI 매도로 TPR -5.1%·EL -4.6%, Hermès 주간 -4.2%(€1,247), Richemont YTD -0.9% 전환, Kering 주얼리 €1.2B→€2.4B(2030), Signet 동일점 -2.2%, 한국 10월 백화점 +1.0% | +15 |
-| 2026-12-11 | `industry/food_agriculture.md` | 주간 증분: 12월 WASDE 옥수수 재고 1,858mn(+100, 예상 상회)·대두 300mn 동결, FAO 11월 132.0(-1.3%), 미국 가정내 식품 CPI 11월 YoY +3.1%(전월비 +0.65%), 순농가소득 $143.6B(-11.8%), CPB 조정 EPS -42%, AGCO 주간 -10% | +10 |
-| 2026-12-11 | `industry/logistics.md` | 주간 증분: Xeneta 12/3 북유럽 +13.9%·지중해 +17.2%·미 서안 ~$7,484, BDI 3,298p, 클락슨 11월 中81%/韓14%, 다우운송 주간 −6.0%(UPS −8.3%·SYM −18.7%) vs ZIM 52주 고점권 | +12 |
-| 2026-12-11 | `industry/infrastructure.md` | 주간 증분: DC 자금 경색(Nscale Monarch 축소)에 GEV -18%·VRT -17%·CAT 고점 -50%, IIJA 하원 3월 연장안 계류, 모기지 7.23%, Dodge 11월 +6.8%, 국토부 2027 예산 69.4조(도로 -15.1%) | +13 |
-| 2026-12-11 | `industry/education.md` | 주간 증분: WLY Q2 매출 +8%(유기적 +3%)·AI $26M, GOTU Q3 첫 영업흑자에도 주간 -16.9%, NSC 석사 -3.7%, COUR YTD -49.2%·CHGG $0.48, 메가스터디 +6.6% | +10 |
 
 <!-- blackout-check: end -->
 
